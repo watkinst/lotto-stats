@@ -1,8 +1,11 @@
 # Lotto Stats
 [![CI](https://github.com/watkinst/lotto-stats/actions/workflows/ci.yml/badge.svg)](https://github.com/watkinst/lotto-stats/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node.js 26+](https://img.shields.io/badge/node-%3E%3D26-brightgreen.svg)](.nvmrc)
 
 Unofficial results, statistics and odds for lotteries sold in Atlantic Canada: Lotto Max, Lotto 6/49, Daily Grand and Atlantic 49. In English and French. Includes a ticket check and a draw simulator, and is built with plain HTML, CSS and JavaScript: no framework, and nothing to build when it's deployed.
+
+**Live site: [lottery.tdub.ca](https://lottery.tdub.ca)** (en français : [lottery.tdub.ca/fr/](https://lottery.tdub.ca/fr/))
 
 > This is an unofficial project. It is not affiliated with or endorsed by Atlantic Lottery.
 

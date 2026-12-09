@@ -3,6 +3,29 @@
   "version": "1.0.0",
   "private": true,
   "description": "Unofficial results, statistics and odds for lotteries sold in Atlantic Canada: Lotto Max, Lotto 6/49, Daily Grand and Atlantic 49, built without a framework",
+  "keywords": [
+    "atlantic-lottery",
+    "atlantic-canada",
+    "lottery",
+    "lottery-results",
+    "lottery-statistics",
+    "lotto-max",
+    "lotto-649",
+    "daily-grand",
+    "atlantic-49",
+    "lottery-simulator",
+    "bilingual",
+    "vanilla-javascript",
+    "static-site"
+  ],
+  "homepage": "https://lottery.tdub.ca",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/watkinst/lotto-stats.git"
+  },
+  "bugs": {
+    "url": "https://github.com/watkinst/lotto-stats/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev-server.js",
