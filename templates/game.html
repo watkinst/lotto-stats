@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{lang}}" data-game="{{gameId}}">
+<html lang="{{lang}}" data-game="{{gameId}}" data-latest-draw="{{latestDrawDate}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,9 +36,7 @@
         </nav>
         <h1 id="latest-heading" class="hero__title">{{t.heading}}</h1>
         <p class="hero__intro">{{t.intro}}</p>
-        <div id="latest-draw" aria-live="polite">
-          <p class="status">{{t.loadingLatest}}</p>
-        </div>
+        <div id="latest-draw" aria-live="polite">{{{latestHtml}}}</div>
       </div>
     </section>
 
@@ -136,7 +134,7 @@
     <section id="statistics" class="section" aria-labelledby="statistics-heading">
       <div class="container">
         <h2 id="statistics-heading">{{t.statisticsHeading}}</h2>
-        <p class="section__intro" id="statistics-intro">{{t.loadingDraws}}</p>
+        <p class="section__intro" id="statistics-intro">{{statisticsIntro}}</p>
 
         <div class="card">
           <div class="card__header">
@@ -147,9 +145,9 @@
               <label><input type="radio" name="frequency-source" value="all"> {{t.allDraws}}</label>
             </div>
           </div>
-          <div id="frequency-chart" class="frequency-chart"></div>
+          <div id="frequency-chart" class="frequency-chart" style="{{frequencyChartStyle}}">{{{frequencyChartHtml}}}</div>
           <p class="legend"><span class="legend__swatch legend__swatch--picked"></span> {{t.yourNumbersLegend}}</p>
-          <div id="hot-cold" class="hot-cold"></div>
+          <div id="hot-cold" class="hot-cold">{{{hotColdHtml}}}</div>
         </div>
 
         <div class="card">
@@ -165,8 +163,8 @@
                   <th scope="col" class="numeric">{{t.totalPaid}}</th>
                 </tr>
               </thead>
-              <tbody id="prize-rows"></tbody>
-              <tfoot id="prize-totals"></tfoot>
+              <tbody id="prize-rows">{{{prizeRowsHtml}}}</tbody>
+              <tfoot id="prize-totals">{{{prizeTotalsHtml}}}</tfoot>
             </table>
           </div>
         </div>
@@ -181,9 +179,7 @@
       <div class="container">
         <h2 id="atlantic-heading">{{t.atlanticHeading}}</h2>
         <p class="section__intro">{{t.atlanticIntro}}</p>
-        <div id="atlantic-list" class="card">
-          <p class="status">{{t.loadingDraws}}</p>
-        </div>
+        <div id="atlantic-list" class="card">{{{atlanticHtml}}}</div>
       </div>
     </section>
 

@@ -30,13 +30,16 @@ Each game's rules are described in `public/js/games.js`: how many numbers to pic
 The app is in `public/` and is served as is: the browser loads the JavaScript as ES modules. Types are checked with TypeScript using JSDoc comments, so there's nothing to compile.
 
 ### Pages
-Each game has its own page so that search engines can find it, with the game's name in its title, headings and FAQ. The pages are made from the templates in `templates/`, the game definitions and the text by `npm run pages`, which writes, in English and in French:
+Each game has its own page so that search engines can find it, with the game's name in its title, headings and FAQ. The pages are made from the templates in `templates/`, the game definitions and the text by `npm run build`, which writes, in English and in French:
 
 - `public/index.html` and `public/fr/index.html`, the home pages
 - `public/<game id>/index.html` and `public/fr/<game id>/index.html` for each game
+- `public/404.html`, the page for addresses with nothing at them, in both languages
 - `public/sitemap.xml`, which `public/robots.txt` points search engines to
 
-The generated files are committed, so the site still deploys without a build step. Run `npm run pages` after changing a template, a game's definition or the text; CI fails if the committed pages are out of date. The game pages share the same scripts, which read the game from the `data-game` attribute on the page's `<html>` element, and the language from its `lang` attribute, and fill in the latest results.
+Each game's page is built with its latest results: the winning numbers, the next jackpot, the frequency chart, the hot and cold numbers, the prizes won and the Atlantic Canada winners. The build gets them from the hosted proxy and renders them with the same views the browser uses, through a small stand-in for the browser's `document` (`scripts/static-dom.js`). Search engines and link previews, which may not run JavaScript, see the results in the HTML. If the proxy can't be reached or its results look wrong, the build fails rather than write pages without them.
+
+The generated pages aren't committed: the host builds them on every deploy, and a scheduled GitHub Action redeploys after each draw (see [Deployment](#deployment)). The game pages share the same scripts, which read the game from the `data-game` attribute on the page's `<html>` element and the language from its `lang` attribute, then load the latest results again and add the countdown to the next draw. If the results can't be loaded, the ones the page was built with stay.
 
 Each page has a canonical URL, `hreflang` links to its other language, and Open Graph tags, so links shared on social media and in messages show a title, a summary and a preview image. The images are in `public/images/og/`, with the French ones in `public/images/og/fr/`; `npm run og-images` remakes them with Google Chrome (set `CHROME_PATH` if it isn't installed in the usual place for macOS).
 
@@ -51,13 +54,16 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | Path | Contents |
 |---|---|
 | `templates/` | Templates for the home page and the game pages, with placeholders for the text in each language |
-| `scripts/build-pages.js` | Makes the pages and the sitemap from the templates (`npm run pages`) |
+| `scripts/build-pages.js` | Makes the pages and the sitemap from the templates, with the latest results (`npm run build`) |
+| `scripts/static-dom.js` | Lets the page's views run in Node, so the build can render the results |
+| `scripts/check-live.js` | Checks whether the live pages show each game's latest draw, for the scheduled deploy |
 | `scripts/build-og-images.js` | Makes the link preview images (`npm run og-images`) |
 | `public/index.html` | The home page (generated) |
 | `public/<game id>/index.html` | Each game's page (generated) |
 | `public/fr/` | The same pages in French (generated), and the French privacy policy |
+| `public/404.html` | The page for addresses with nothing at them (generated) |
 | `public/sitemap.xml`, `public/robots.txt` | For search engines (the sitemap is generated) |
-| `public/images/og/` | Link preview images (generated) |
+| `public/images/og/` | Link preview images (generated, and committed, since they're made with Chrome) |
 | `public/privacy.html` | The privacy policy (and `public/fr/confidentialite.html` in French) |
 | `public/css/styles.css` | Styles |
 | `public/js/main.js` | Entry point for a game's page: loads the game's results and connects the parts of the page |
@@ -75,23 +81,38 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `public/js/simulator.js` | Starts, stops and resets the worker for the page |
 | `public/js/views/` | Code that displays each section of the page |
 | `test/` | Tests for the code that doesn't need a browser |
+| `.github/workflows/` | CI (types, tests and a build), and the deploy after each draw |
 
 ## Development
 Requires Node.js 26. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm use`.
 
 1. Run `npm install`.
 1. Start the [proxy](https://github.com/watkinst/atlantic-lottery-node-proxy-server) on port 3001.
-1. Run `npm run dev` and open http://localhost:8080.
+1. Run `npm run dev` and open http://localhost:8080. It builds the pages first, with results from the hosted proxy, so it needs an internet connection.
 
 - `npm test` runs the tests with Node's built-in test runner.
 - `npm run typecheck` checks the JavaScript's types.
-- `npm run pages` remakes the home pages, the game pages and the sitemap, in both languages.
+- `npm run build` remakes the pages and the sitemap, in both languages, with the latest results. Run it after changing a template, a game's definition or the text.
 - `npm run og-images` remakes the link preview images.
 
 ## Deployment
-Any static host can serve the `public` folder, such as GitHub Pages, Netlify or Cloudflare Pages. There's no build command.
+The site is a static site: the host runs `npm run build` and serves the `public` folder. It's hosted on DigitalOcean App Platform, as a static site component with:
 
-If the site moves to another address, change `SITE_URL` in `public/js/config.js` and the sitemap line in `public/robots.txt`, then run `npm run pages` and `npm run og-images`.
+- **Build command:** `npm run build`
+- **Output directory:** `public`
+- **Autodeploy** on, so every push to `main` is built and deployed.
+
+Any static host that runs a build command works the same way, such as Netlify or Cloudflare Pages.
+
+### Deploying after each draw
+The pages hold the results they were built with, so the site has to be rebuilt when a new draw comes out. The `Deploy after draws` workflow does that: every 15 minutes during the evening draws, it runs `scripts/check-live.js`, and asks App Platform to rebuild and deploy if a live page is older than the latest draw. It also redeploys every morning, so the next jackpots stay current, and you can run it from the Actions tab to redeploy at once. A failed build doesn't replace the live site, and the next run tries again.
+
+It needs, in the repository's **Settings → Secrets and variables → Actions**:
+
+- a **secret** `DIGITALOCEAN_TOKEN`: a DigitalOcean personal access token with custom scopes limited to apps (read and update), and an expiry date you'll remember to renew;
+- a **variable** `DIGITALOCEAN_APP_ID`: the app's ID, from its address in the DigitalOcean control panel (`cloud.digitalocean.com/apps/<app ID>`).
+
+If the site moves to another address, change `SITE_URL` in `public/js/config.js` and the sitemap line in `public/robots.txt`, then run `npm run og-images`.
 
 To help search engines find the site, add it to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), and submit `sitemap.xml` in each.
 
@@ -116,7 +137,7 @@ The privacy policy (`public/privacy.html`) describes how the ads use cookies, as
 A spot without an ad unit ID stays empty, and a spot AdSense has no ad for collapses.
 
 ## Supported games
-The app supports games where players pick a set of numbers, plus a bonus number that's either drawn from the remaining numbers (Lotto Max, Lotto 6/49, Atlantic 49) or picked from its own range (Daily Grand's Grand Number). To add another game like these, add its definition to `GAMES` in `public/js/games.js`, with its French text, then run `npm run pages` and `npm run og-images`. The proxy's `/latest` endpoint shows the prize types the definition needs.
+The app supports games where players pick a set of numbers, plus a bonus number that's either drawn from the remaining numbers (Lotto Max, Lotto 6/49, Atlantic 49) or picked from its own range (Daily Grand's Grand Number). To add another game like these, add its definition to `GAMES` in `public/js/games.js`, with its French text, then run `npm run build` and `npm run og-images`. The proxy's `/latest` endpoint shows the prize types the definition needs.
 
 Atlantic Lottery's other games, such as Keno Atlantic, Lotto 4, Poker Lotto, Bucko and Salsa Bingo, are played differently, so the number picker, the checker and the simulator don't apply to them.
 

@@ -121,7 +121,6 @@ export const FR = {
     faqNav: 'FAQ',
     heading: `Numéros gagnants ${of(game)}`,
     intro: `Les derniers résultats, les probabilités et les statistiques ${of(game)}, dont les tirages ont lieu chaque ${game.drawDays}.`,
-    loadingLatest: 'Chargement du dernier tirage…',
     yourNumbersHeading: `Vérifiez vos numéros ${of(game)}`,
     yourNumbersIntro: `${game.description} Choisissez vos numéros ou utilisez la Mise-éclair. Ils servent à la vérification de billet, à la vérification ci-dessous et au simulateur, et sont enregistrés dans ce navigateur pour votre prochaine visite.`,
     quickPick: 'Mise-éclair',

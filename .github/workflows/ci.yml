@@ -17,5 +17,5 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - name: Check the generated pages are up to date
-        run: npm run pages -- --check
+      - name: Build the pages, with the latest results from the proxy
+        run: npm run build

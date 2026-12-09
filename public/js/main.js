@@ -90,10 +90,13 @@ createSimulatorView(game, picks, (running) => {
   for (const id of ['#quick-pick', '#clear-picks']) find(id).toggleAttribute('disabled', running)
 })
 
+// The page is built with the results as they were after the last draw. If they can't be loaded now, those stay,
+// rather than an error in their place.
+
 // The latest draw is a small request, so it's shown without waiting for the full history
 const latestLoaded = getLatestDraw(game)
   .then(draw => renderLatest(find('#latest-draw'), game, draw))
-  .catch(error => showError(find('#latest-draw'), error))
+  .catch(error => console.warn('Showing the latest draw from when the page was built:', error))
 
 const ticketChecker = createTicketChecker(game, { select: find('#ticket-date'), result: find('#ticket-result') })
 
@@ -110,7 +113,7 @@ const renderPicksAndDraws = () => {
   if (!draws.length) return
   ticketChecker.update(picks.player, draws)
   renderChecker(find('#checker'), game, picks.player, draws)
-  renderFrequency(game, draws, frequencySource(), picks.player)
+  renderFrequency({ chart: find('#frequency-chart'), hotCold: find('#hot-cold') }, game, draws, frequencySource(), picks.player)
 }
 
 const drawsLoaded = getRecentDraws(game)
@@ -125,7 +128,8 @@ const drawsLoaded = getRecentDraws(game)
     renderPicksAndDraws()
   })
   .catch(error => {
-    for (const id of ['#ticket-result', '#checker', '#statistics-intro', '#atlantic-list']) showError(find(id), error)
+    // Checking the player's numbers needs the draws themselves, which the page doesn't hold
+    for (const id of ['#ticket-result', '#checker']) showError(find(id), error)
   })
 
 picks.subscribe(renderPicksAndDraws)

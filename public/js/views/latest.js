@@ -82,8 +82,10 @@ const countdown = (drawDate) => {
  * @param {HTMLElement} container
  * @param {Game} game
  * @param {Draw} latest
+ * @param {{ live?: boolean }} [options] live: false when building the page, which leaves out the countdown to the next
+ *   draw, since it would be out of date by the time anyone reads it. The page's script adds it.
  */
-export const renderLatest = (container, game, latest) => {
+export const renderLatest = (container, game, latest, { live = true } = {}) => {
   const { draw, draw_date: drawDate, next_draw: next } = latest
   const prizeDraws = countPrizeDraws(game, latest)
 
@@ -96,7 +98,7 @@ export const renderLatest = (container, game, latest) => {
     prizeDraws.length > 0 && el('p', { class: 'hero__note' }, describePrizeDraws(prizeDraws)),
     next && el('div', { class: 'next-draw' },
       el('span', { class: 'next-draw__label' }, t.latest.nextDraw(formatLongDate(next.draw_date))),
-      countdown(next.draw_date),
+      live && countdown(next.draw_date),
       el('div', { class: 'next-draw__prizes' }, nextPrizes(next))
     )
   )

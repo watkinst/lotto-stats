@@ -1,3 +1,10 @@
 node_modules
 .DS_Store
 .vscode
+
+# Written by `npm run build` on every deploy, with the latest results
+/public/index.html
+/public/404.html
+/public/sitemap.xml
+/public/*/index.html
+/public/fr/*/index.html

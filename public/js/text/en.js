@@ -108,7 +108,6 @@ export const EN = {
     faqNav: 'FAQ',
     heading: `${game.name} winning numbers`,
     intro: `The latest results, the odds and statistics for ${game.name}, drawn every ${game.drawDays}.`,
-    loadingLatest: 'Loading the latest draw…',
     yourNumbersHeading: `Check your ${game.name} numbers`,
     yourNumbersIntro: `${game.description} Pick your numbers or use Quick Pick. They’re used by the ticket check, the checker below and the simulator, and saved in this browser for your next visit.`,
     quickPick: 'Quick Pick',

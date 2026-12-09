@@ -28,8 +28,8 @@
   },
   "type": "module",
   "scripts": {
-    "dev": "node scripts/dev-server.js",
-    "pages": "node scripts/build-pages.js",
+    "dev": "npm run build && node scripts/dev-server.js",
+    "build": "node scripts/build-pages.js",
     "og-images": "node scripts/build-og-images.js",
     "test": "node --test \"test/**/*.test.js\"",
     "typecheck": "tsc --noEmit"

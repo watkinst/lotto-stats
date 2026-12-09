@@ -2,7 +2,7 @@
 /** @import { PlayerNumbers } from '../lotto.js' */
 /** @import { NumberCount, NumberSource } from '../stats.js' */
 /** @import { Draw } from '../types.js' */
-import { ball, el, find, replaceContents } from '../dom.js'
+import { ball, el, replaceContents } from '../dom.js'
 import { formatCount, formatDecimal, formatMoney } from '../format.js'
 import { bonusFrequency, hottestAndColdest, numberFrequency, prizeSummary } from '../stats.js'
 import { t } from '../text.js'
@@ -54,20 +54,21 @@ const numberList = (title, numbers, bonusName) => el('div', { class: 'hot-cold__
 /**
  * Shows the frequency chart and the hottest and coldest numbers for a set of draws. For games where the player
  * picks a bonus number, also shows how often each bonus number was drawn.
+ * @param {{ chart: HTMLElement, hotCold: HTMLElement }} containers
  * @param {Game} game
  * @param {readonly Draw[]} draws
  * @param {NumberSource} source
  * @param {PlayerNumbers} player
  */
-export const renderFrequency = (game, draws, source, player) => {
+export const renderFrequency = ({ chart, hotCold }, game, draws, source, player) => {
   const counts = numberFrequency(game, draws, source)
   const { hottest, coldest } = hottestAndColdest(counts, game.pickCount)
 
   // Bonus numbers only come from the main draw
   const bonusCounts = source === 'extra' ? [] : bonusFrequency(game, draws)
 
-  renderFrequencyChart(find('#frequency-chart'), counts, player.numbers)
-  replaceContents(find('#hot-cold'),
+  renderFrequencyChart(chart, counts, player.numbers)
+  replaceContents(hotCold,
     numberList(t.statistics.mostOften, hottest),
     numberList(t.statistics.leastOften, coldest),
     bonusCounts.length > 0 && numberList(game.bonusNamePlural, bonusCounts.slice(1).map((count, i) => ({ number: i + 1, count })), game.bonusName)

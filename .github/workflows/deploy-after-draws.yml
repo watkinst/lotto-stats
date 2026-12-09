@@ -1,0 +1,49 @@
+name: Deploy after draws
+
+# The pages hold each game's latest results, written in when the site is built. App Platform builds and deploys the
+# site on every push; this redeploys it when a new draw comes out, and every morning so the next jackpots stay current.
+# It needs a DIGITALOCEAN_TOKEN secret and a DIGITALOCEAN_APP_ID variable: see the README's Deployment section.
+
+on:
+  schedule:
+    # Every 15 minutes from 10 pm to 3:45 am Atlantic standard time (an hour later in summer; GitHub uses UTC),
+    # covering the evening draws and the time Atlantic Lottery takes to publish them. A run only deploys if a live
+    # page is out of date.
+    - cron: '*/15 2-7 * * *'
+    # Every morning at 7 am Atlantic standard time, whatever the pages show
+    - cron: '0 11 * * *'
+  workflow_dispatch: # Run it from the Actions tab to redeploy now
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-after-draws
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check whether the live pages show the latest draws
+        id: check
+        if: github.event_name == 'schedule' && github.event.schedule != '0 11 * * *'
+        run: node scripts/check-live.js
+
+      - name: Ask App Platform to rebuild and deploy the site
+        if: steps.check.outputs.outdated == 'true' || github.event.schedule == '0 11 * * *' || github.event_name == 'workflow_dispatch'
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          APP_ID: ${{ vars.DIGITALOCEAN_APP_ID }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request POST "https://api.digitalocean.com/v2/apps/$APP_ID/deployments" \
+            --header "Authorization: Bearer $DIGITALOCEAN_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data '{"force_build": true}'
+          echo
+          echo "Deployment started"

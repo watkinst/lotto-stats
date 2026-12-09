@@ -3,17 +3,29 @@
 // page is written in English, at the site's root, and in French, under fr/; 404.html has both languages on one page.
 // Each game gets its own page so that search engines see its title, headings and text without running any JavaScript.
 //
-// The pages it writes are committed, so the site can be hosted from public/ with no build step. Run it after
-// changing a template, a game or the text: `npm run pages`. `npm run pages -- --check` only reports whether the
-// pages are up to date, and is run by the tests' CI workflow.
+// Each game's page also holds its latest results: the winning numbers, the next jackpot, how often each number was
+// drawn, the prizes won and the Atlantic Canada winners. The build gets them from the proxy and renders them with the
+// same views the browser uses, so search engines and link previews see them too. The page's script then updates
+// them as usual. If the proxy can't be reached or its results look wrong, the build fails rather than write pages
+// without them, so the host keeps serving the last good version.
+//
+// The pages aren't committed: the host runs this on every deploy (`npm run build`), and a scheduled GitHub Action
+// redeploys after each draw. Run it locally before `npm run dev`, which does so for you.
 /** @import { Game } from '../public/js/games.js' */
 /** @import { Language } from '../public/js/languages.js' */
+/** @import { Draw } from '../public/js/types.js' */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { dirname, join, relative } from 'node:path'
-import { SITE_URL } from '../public/js/config.js'
+import { dirname, join } from 'node:path'
+import { getLatestDraw, getRecentDraws } from '../public/js/api.js'
+import { API_BASE_URL, SITE_URL } from '../public/js/config.js'
+import { formatShortDate } from '../public/js/format.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
 import { LANGUAGES, LOCALES } from '../public/js/languages.js'
 import { setLanguage, t, TEXTS } from '../public/js/text.js'
+import { renderAtlanticWinners } from '../public/js/views/atlantic.js'
+import { renderLatest } from '../public/js/views/latest.js'
+import { renderFrequency, renderPrizes } from '../public/js/views/statistics.js'
+import { htmlOf, installStaticDocument, staticContainer, styleOf } from './static-dom.js'
 
 const ROOT = join(import.meta.dirname, '..')
 const PUBLIC = join(ROOT, 'public')
@@ -133,13 +145,76 @@ const footerHtml = (language, root) => indent(`<footer class="site-footer">
 </footer>`, 2)
 
 /**
+ * @typedef {object} Results A game's results, as the page's script gets them from the proxy
+ * @property {Draw} latest
+ * @property {Draw[]} draws Every draw the proxy has, newest first
+ */
+
+/**
+ * Checks that a draw has the numbers the game draws
+ * @param {Game} game
+ * @param {Draw} draw
+ * @returns {boolean}
+ */
+const isComplete = (game, draw) => draw?.draw?.winning_numbers?.length === game.pickCount && typeof draw.draw_date === 'string'
+
+/**
+ * Gets a game's results from the proxy
+ * @param {Game} game
+ * @returns {Promise<Results>}
+ * @throws {Error} If they can't be loaded, or a draw is missing its numbers
+ */
+const loadResults = async (game) => {
+  const [latest, draws] = await Promise.all([getLatestDraw(game), getRecentDraws(game)])
+
+  if (!isComplete(game, latest)) throw new Error(`The latest ${game.name} draw has no winning numbers`)
+  if (!draws.length || !draws.every(draw => isComplete(game, draw))) throw new Error(`Some past ${game.name} draws have no winning numbers`)
+
+  return { latest, draws }
+}
+
+/**
+ * Renders a game's results in the current language, with the views the page's script uses
+ * @param {Game} game Localized
+ * @param {Results} results
+ * @returns {Record<string, string>} HTML for each of the template's result placeholders
+ */
+const resultsHtml = (game, { latest, draws }) => {
+  const latestDraw = staticContainer()
+  const chart = staticContainer()
+  const hotCold = staticContainer()
+  const prizeRows = staticContainer('tbody')
+  const prizeTotals = staticContainer('tfoot')
+  const atlantic = staticContainer()
+
+  renderLatest(latestDraw, game, latest, { live: false })
+  // Counted from the main draw, with no numbers picked, as the page first shows it
+  renderFrequency({ chart, hotCold }, game, draws, 'main', { numbers: new Set(), bonus: null })
+  renderPrizes(prizeRows, prizeTotals, game, draws)
+  renderAtlanticWinners(atlantic, game, draws)
+
+  return {
+    latestDrawDate: latest.draw_date.slice(0, 10),
+    latestHtml: htmlOf(latestDraw),
+    statisticsIntro: t.statisticsIntro(game, draws.length, formatShortDate(draws.at(-1)?.draw_date ?? ''), formatShortDate(draws[0]?.draw_date ?? '')),
+    frequencyChartStyle: styleOf(chart),
+    frequencyChartHtml: htmlOf(chart),
+    hotColdHtml: htmlOf(hotCold),
+    prizeRowsHtml: htmlOf(prizeRows),
+    prizeTotalsHtml: htmlOf(prizeTotals),
+    atlanticHtml: htmlOf(atlantic)
+  }
+}
+
+/**
  * Builds a game's page in the current language
  * @param {string} template
  * @param {Language} language
  * @param {Game} englishGame
+ * @param {Results} results
  * @returns {string}
  */
-const gamePage = (template, language, englishGame) => {
+const gamePage = (template, language, englishGame, results) => {
   const game = localizeGame(englishGame, language)
   const text = t.gamePage(game)
   const root = language === 'en' ? '../' : '../../'
@@ -147,6 +222,7 @@ const gamePage = (template, language, englishGame) => {
   const note = t.checkerNote(game)
 
   return fill(template, {
+    ...resultsHtml(game, results),
     t: text,
     p: t.page,
     lang: LOCALES[language],
@@ -285,11 +361,19 @@ ${entries.join('\n')}
 `
 }
 
-const [gameTemplate, homeTemplate, notFoundTemplate] = await Promise.all([
+installStaticDocument()
+
+const [gameTemplate, homeTemplate, notFoundTemplate, ...gameResults] = await Promise.all([
   readFile(join(TEMPLATES, 'game.html'), 'utf8'),
   readFile(join(TEMPLATES, 'home.html'), 'utf8'),
-  readFile(join(TEMPLATES, '404.html'), 'utf8')
-])
+  readFile(join(TEMPLATES, '404.html'), 'utf8'),
+  ...GAMES.map(loadResults)
+]).catch(error => {
+  throw new Error(`Couldn't get the results from ${API_BASE_URL}, so no pages were written: ${error.message}`, { cause: error })
+})
+
+/** @type {Map<Game, Results>} */
+const RESULTS = new Map(GAMES.map((game, i) => [game, /** @type {Results} */ (gameResults[i])]))
 
 /** @type {Map<string, string>} Contents by path */
 const pages = new Map()
@@ -299,30 +383,18 @@ for (const language of LANGUAGES) {
   const folder = join(PUBLIC, PREFIXES[language])
 
   pages.set(join(folder, 'index.html'), homePage(homeTemplate, language))
-  for (const game of GAMES) pages.set(join(folder, game.id, 'index.html'), gamePage(gameTemplate, language, game))
+  for (const game of GAMES) {
+    pages.set(join(folder, game.id, 'index.html'), gamePage(gameTemplate, language, game, /** @type {Results} */ (RESULTS.get(game))))
+  }
 }
 
 pages.set(join(PUBLIC, '404.html'), notFoundPage(notFoundTemplate))
 setLanguage('en')
 pages.set(join(PUBLIC, 'sitemap.xml'), sitemap())
 
-const checkOnly = process.argv.includes('--check')
-const outdated = []
-
 for (const [path, contents] of pages) {
-  const current = await readFile(path, 'utf8').catch(() => null)
-  if (current === contents) continue
-
-  outdated.push(relative(ROOT, path))
-  if (!checkOnly) {
-    await mkdir(dirname(path), { recursive: true })
-    await writeFile(path, contents)
-  }
+  await mkdir(dirname(path), { recursive: true })
+  await writeFile(path, contents)
 }
 
-if (checkOnly && outdated.length) {
-  console.error(`These pages are out of date. Run \`npm run pages\` to update them:\n${outdated.map(path => `  ${path}`).join('\n')}`)
-  process.exitCode = 1
-} else {
-  console.log(outdated.length ? `${checkOnly ? 'Out of date' : 'Wrote'}: ${outdated.join(', ')}` : 'All pages are up to date.')
-}
+console.log(`Wrote ${pages.size} pages, with results up to ${GAMES.map(game => `${game.name} ${RESULTS.get(game)?.latest.draw_date.slice(0, 10)}`).join(', ')}`)
