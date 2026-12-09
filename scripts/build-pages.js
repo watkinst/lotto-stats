@@ -1,6 +1,7 @@
-// Writes the home page, a page for each game, the page for missing addresses (404.html) and the sitemap into public/,
-// from the templates in templates/, the game definitions in public/js/games.js and the text in public/js/text/. Each
-// page is written in English, at the site's root, and in French, under fr/; 404.html has both languages on one page.
+// Writes the home page, a page for each game, the About and privacy pages, the page for missing addresses (404.html)
+// and the sitemap into public/, from the templates in templates/, the game definitions in public/js/games.js and the
+// text in public/js/text/. The About and privacy pages' text is written by hand, in templates/prose/. Each page is
+// written in English, at the site's root, and in French, under fr/; 404.html has both languages on one page.
 // Each game gets its own page so that search engines see its title, headings and text without running any JavaScript.
 //
 // Each game's page also holds its latest results: the winning numbers, the next jackpot, how often each number was
@@ -35,6 +36,33 @@ const OG_IMAGE_HEIGHT = 630
 
 /** @type {Record<Language, string>} Where each language's pages are, from the site's root */
 const PREFIXES = { en: '', fr: 'fr/' }
+
+/** Who the footer's copyright notice names, and the year the site was first published */
+const COPYRIGHT_OWNER = 'Trevor Watkinson'
+const COPYRIGHT_START = 2026
+
+/** The pages written by hand in templates/prose/, one file per language, e.g. about.fr.html */
+const PROSE_PAGES = /** @type {const} */ (['privacy', 'about'])
+
+/** @typedef {typeof PROSE_PAGES[number]} ProsePage */
+
+/**
+ * A page's path in each language, within that language's folder
+ * @param {string} path The same in both languages, e.g. 'lotto-649/'
+ * @returns {Record<Language, string>}
+ */
+const samePath = (path) => ({ en: path, fr: path })
+
+/**
+ * A prose page's path in each language, within that language's folder
+ * @param {ProsePage} page
+ * @returns {Record<Language, string>} e.g. { en: 'about.html', fr: 'a-propos.html' }
+ */
+const prosePaths = (page) => {
+  /** @param {Language} language */
+  const path = (language) => page === 'privacy' ? TEXTS[language].page.privacyPath : TEXTS[language].page.aboutPath
+  return { en: path('en'), fr: path('fr') }
+}
 
 /**
  * Escapes text for use in HTML, including in attribute values
@@ -82,16 +110,16 @@ const otherLanguage = (language) => language === 'en' ? 'fr' : 'en'
  * shared links
  * @param {object} page
  * @param {Language} page.language
- * @param {string} page.path The page's path within its language, e.g. 'lotto-649/'
+ * @param {Record<Language, string>} page.paths The page's path in each language, within that language's folder
  * @param {string} page.title
  * @param {string} page.description
  * @param {string} page.image The preview image's path from the site's root
  * @param {string} page.imageAlt
  * @returns {string}
  */
-const headHtml = ({ language, path, title, description, image, imageAlt }) => {
+const headHtml = ({ language, paths, title, description, image, imageAlt }) => {
   /** @param {Language} lang */
-  const url = (lang) => `${SITE_URL}/${PREFIXES[lang]}${path}`
+  const url = (lang) => `${SITE_URL}/${PREFIXES[lang]}${paths[lang]}`
 
   return indent([
     `<link rel="canonical" href="${escapeHtml(url(language))}">`,
@@ -116,16 +144,23 @@ const headHtml = ({ language, path, title, description, image, imageAlt }) => {
  * A link to the same page in the other language
  * @param {Language} language The page's language
  * @param {string} root The path from the page to the site's root, e.g. '../'
- * @param {string} path The page's path within its language, e.g. 'lotto-649/'
+ * @param {Record<Language, string>} paths The page's path in each language, within that language's folder
  * @returns {string}
  */
-const languageSwitchHtml = (language, root, path) => {
+const languageSwitchHtml = (language, root, paths) => {
   const other = otherLanguage(language)
 
   return indent(`<nav class="language-switch" aria-label="${escapeHtml(t.page.languageNav)}">
-  <a href="${root}${PREFIXES[other]}${path}" lang="${LOCALES[other]}" hreflang="${LOCALES[other]}">${escapeHtml(TEXTS[other].language)}</a>
+  <a href="${root}${PREFIXES[other]}${paths[other]}" lang="${LOCALES[other]}" hreflang="${LOCALES[other]}">${escapeHtml(TEXTS[other].language)}</a>
 </nav>`, 6)
 }
+
+/**
+ * The years for the copyright notice, from when the site was first published to the year it's built
+ * @param {number} [year] The current year
+ * @returns {string} e.g. '2026' or '2026–2028'
+ */
+const copyrightYears = (year = new Date().getFullYear()) => year > COPYRIGHT_START ? `${COPYRIGHT_START}–${year}` : String(COPYRIGHT_START)
 
 /**
  * The page footer
@@ -137,10 +172,12 @@ const footerHtml = (language, root) => indent(`<footer class="site-footer">
   <div class="container">
     <p>${escapeHtml(t.tagline)}. ${escapeHtml(t.page.notAffiliated)}</p>
     <p>
+      <a href="${root}${PREFIXES[language]}${t.page.aboutPath}">${escapeHtml(t.page.about)}</a> ·
       <a href="${root}${PREFIXES[language]}${t.page.privacyPath}">${escapeHtml(t.page.privacyPolicy)}</a> ·
       <a href="https://github.com/watkinst/lotto-stats">${escapeHtml(t.page.sourceCode)}</a> ·
       <a href="https://github.com/watkinst/atlantic-lottery-node-proxy-server">${escapeHtml(t.page.proxy)}</a>
     </p>
+    <p>© ${copyrightYears()} ${COPYRIGHT_OWNER}</p>
   </div>
 </footer>`, 2)
 
@@ -231,13 +268,13 @@ const gamePage = (template, language, englishGame, results) => {
     gameId: game.id,
     socialHtml: headHtml({
       language,
-      path,
+      paths: samePath(path),
       title: text.ogTitle,
       description: text.description,
       image: `images/og/${PREFIXES[language]}${game.id}.png`,
       imageAlt: text.imageAlt
     }),
-    languageSwitchHtml: languageSwitchHtml(language, root, path),
+    languageSwitchHtml: languageSwitchHtml(language, root, samePath(path)),
     tabsHtml: indent(GAMES.map(other =>
       `<a class="game-tabs__tab" href="../${other.id}/"${other === englishGame ? ' aria-current="page"' : ''}>${escapeHtml(localizeGame(other, language).name)}</a>`
     ).join('\n'), 10),
@@ -273,13 +310,13 @@ const homePage = (template, language) => {
     description: home.description(games),
     socialHtml: headHtml({
       language,
-      path: '',
+      paths: samePath(''),
       title: home.title,
       description: home.description(games),
       image: `images/og/${PREFIXES[language]}home.png`,
       imageAlt: home.imageAlt
     }),
-    languageSwitchHtml: languageSwitchHtml(language, root, ''),
+    languageSwitchHtml: languageSwitchHtml(language, root, samePath('')),
     gameCardsHtml: indent(games.map(game => `<a class="game-card" href="${game.id}/">
   <h3 class="game-card__name">${escapeHtml(game.name)}</h3>
   <p class="game-card__description">${escapeHtml(game.description)}</p>
@@ -336,6 +373,32 @@ ${indent(links.join('\n'), 4)}
 }
 
 /**
+ * Builds a page written by hand in templates/prose/, in the current language, with the site's header and footer
+ * @param {string} template The prose pages' shared template
+ * @param {string} article The page's own text, as HTML
+ * @param {Language} language
+ * @param {ProsePage} page
+ * @returns {string}
+ */
+const prosePage = (template, article, language, page) => {
+  const root = language === 'en' ? '' : '../'
+  const paths = prosePaths(page)
+  const { title, description } = t.prosePages[page]
+
+  return fill(template, {
+    p: t.page,
+    lang: LOCALES[language],
+    root,
+    title,
+    description,
+    socialHtml: headHtml({ language, paths, title, description, image: `images/og/${PREFIXES[language]}home.png`, imageAlt: t.home.imageAlt }),
+    languageSwitchHtml: languageSwitchHtml(language, root, paths),
+    articleHtml: fill(article, { privacyHref: t.page.privacyPath }).trimEnd(),
+    footerHtml: footerHtml(language, root)
+  })
+}
+
+/**
  * Lists every page for search engines, with each page's other language
  * @returns {string}
  */
@@ -344,7 +407,10 @@ const sitemap = () => {
   const pages = [
     { en: '', fr: 'fr/' },
     ...GAMES.map(game => ({ en: `${game.id}/`, fr: `fr/${game.id}/` })),
-    { en: TEXTS.en.page.privacyPath, fr: `fr/${TEXTS.fr.page.privacyPath}` }
+    ...PROSE_PAGES.map(page => {
+      const paths = prosePaths(page)
+      return { en: paths.en, fr: `fr/${paths.fr}` }
+    })
   ]
 
   const entries = pages.flatMap(paths => LANGUAGES.map(language => [
@@ -363,12 +429,16 @@ ${entries.join('\n')}
 
 installStaticDocument()
 
-const [gameTemplate, homeTemplate, notFoundTemplate, ...gameResults] = await Promise.all([
-  readFile(join(TEMPLATES, 'game.html'), 'utf8'),
-  readFile(join(TEMPLATES, 'home.html'), 'utf8'),
-  readFile(join(TEMPLATES, '404.html'), 'utf8'),
-  ...GAMES.map(loadResults)
-]).catch(error => {
+const [gameTemplate, homeTemplate, notFoundTemplate, proseTemplate] = await Promise.all(
+  ['game.html', 'home.html', '404.html', 'prose.html'].map(name => readFile(join(TEMPLATES, name), 'utf8'))
+)
+
+/** @type {Map<string, string>} Each prose page's own text, by its name and language, e.g. 'about.fr' */
+const ARTICLES = new Map(await Promise.all(PROSE_PAGES.flatMap(page => LANGUAGES.map(async language =>
+  /** @type {[string, string]} */ ([`${page}.${language}`, await readFile(join(TEMPLATES, 'prose', `${page}.${language}.html`), 'utf8')])
+))))
+
+const gameResults = await Promise.all(GAMES.map(loadResults)).catch(error => {
   throw new Error(`Couldn't get the results from ${API_BASE_URL}, so no pages were written: ${error.message}`, { cause: error })
 })
 
@@ -385,6 +455,9 @@ for (const language of LANGUAGES) {
   pages.set(join(folder, 'index.html'), homePage(homeTemplate, language))
   for (const game of GAMES) {
     pages.set(join(folder, game.id, 'index.html'), gamePage(gameTemplate, language, game, /** @type {Results} */ (RESULTS.get(game))))
+  }
+  for (const page of PROSE_PAGES) {
+    pages.set(join(folder, prosePaths(page)[language]), prosePage(proseTemplate, /** @type {string} */ (ARTICLES.get(`${page}.${language}`)), language, page))
   }
 }
 

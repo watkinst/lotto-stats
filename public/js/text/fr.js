@@ -72,12 +72,27 @@ export const FR = {
     sectionsNav: 'Sections',
     languageNav: 'Langue',
     notAffiliated: `Ni affilié à ${ALC}, ni approuvé par elle. Jouez de façon responsable.`,
+    siteNav: 'Site',
+    backToSite: 'Retour à Lotto Stats',
     privacyPolicy: 'Politique de confidentialité',
     privacyPath: 'confidentialite.html',
+    about: 'À propos',
+    aboutPath: 'a-propos.html',
     sourceCode: 'Code source',
     proxy: 'Proxy de l’API de la Société des loteries de l’Atlantique',
     advertisement: 'Publicité',
     ogLocale: 'fr_CA'
+  },
+
+  prosePages: {
+    privacy: {
+      title: 'Politique de confidentialité | Lotto Stats',
+      description: 'Comment Lotto Stats traite vos renseignements, y compris les numéros enregistrés dans votre navigateur et les témoins utilisés par Google pour afficher des publicités.'
+    },
+    about: {
+      title: 'À propos de Lotto Stats',
+      description: `Qui fait Lotto Stats, d’où viennent ses résultats de loterie et en quoi il est indépendant de ${ALC}.`
+    }
   },
 
   notFound: {

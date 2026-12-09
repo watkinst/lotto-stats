@@ -51,12 +51,28 @@ export const EN = {
     sectionsNav: 'Sections',
     languageNav: 'Language',
     notAffiliated: 'Not affiliated with or endorsed by Atlantic Lottery. Please play responsibly.',
+    siteNav: 'Site',
+    backToSite: 'Back to Lotto Stats',
     privacyPolicy: 'Privacy policy',
     privacyPath: 'privacy.html',
+    about: 'About',
+    aboutPath: 'about.html',
     sourceCode: 'Source code',
     proxy: 'Atlantic Lottery API Proxy',
     advertisement: 'Advertisement',
     ogLocale: 'en_CA'
+  },
+
+  // The pages written by hand in templates/prose/, with the text for their head
+  prosePages: {
+    privacy: {
+      title: 'Privacy policy | Lotto Stats',
+      description: 'How Lotto Stats handles your information, including the numbers saved in your browser and the cookies Google uses to show ads.'
+    },
+    about: {
+      title: 'About Lotto Stats',
+      description: 'Who makes Lotto Stats, where its lottery results come from, and how it’s independent of Atlantic Lottery.'
+    }
   },
 
   // The page shown for an address with nothing at it. It has both languages on it, since it can't tell which one

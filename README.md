@@ -34,6 +34,7 @@ Each game has its own page so that search engines can find it, with the game's n
 
 - `public/index.html` and `public/fr/index.html`, the home pages
 - `public/<game id>/index.html` and `public/fr/<game id>/index.html` for each game
+- `public/about.html` and `public/fr/a-propos.html`, the About pages, and `public/privacy.html` and `public/fr/confidentialite.html`, the privacy policies
 - `public/404.html`, the page for addresses with nothing at them, in both languages
 - `public/sitemap.xml`, which `public/robots.txt` points search engines to
 
@@ -46,25 +47,26 @@ Each page has a canonical URL, `hreflang` links to its other language, and Open 
 ### Languages
 All of the site's text is in `public/js/text/en.js` and `public/js/text/fr.js`. The type check makes sure the French has everything the English has. Each game's own text, such as its prize names and FAQ, is in `public/js/games.js`, with the French under `french`. Numbers, money and dates are formatted for each language with the browser's `Intl` formatters.
 
-The privacy policies, `public/privacy.html` and `public/fr/confidentialite.html`, are written by hand rather than generated, so change both when one changes.
+The About pages and the privacy policies are written by hand, in `templates/prose/` (`about.en.html`, `about.fr.html`, `privacy.en.html` and `privacy.fr.html`), so change both languages when one changes. The build adds the site's header, footer and the tags for search engines and shared links. Every page's footer ends with a copyright notice, whose years run from 2026 to the year the page was built.
 
 The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éclair and so on) follow Loto-Québec's French pages, since Atlantic Lottery's French pages couldn't be checked when they were written. Atlantic 49 keeps its English name. The site's address is `SITE_URL` in `public/js/config.js`, and `public/robots.txt` and the preview images have it too.
 
 ### Project structure
 | Path | Contents |
 |---|---|
-| `templates/` | Templates for the home page and the game pages, with placeholders for the text in each language |
+| `templates/` | Templates for the home page, the game pages, the 404 page and the hand-written pages, with placeholders for the text in each language |
+| `templates/prose/` | The About pages' and the privacy policies' own text, in each language |
 | `scripts/build-pages.js` | Makes the pages and the sitemap from the templates, with the latest results (`npm run build`) |
 | `scripts/static-dom.js` | Lets the page's views run in Node, so the build can render the results |
 | `scripts/check-live.js` | Checks whether the live pages show each game's latest draw, for the scheduled deploy |
 | `scripts/build-og-images.js` | Makes the link preview images (`npm run og-images`) |
 | `public/index.html` | The home page (generated) |
 | `public/<game id>/index.html` | Each game's page (generated) |
-| `public/fr/` | The same pages in French (generated), and the French privacy policy |
+| `public/fr/` | The same pages in French (generated) |
 | `public/404.html` | The page for addresses with nothing at them (generated) |
 | `public/sitemap.xml`, `public/robots.txt` | For search engines (the sitemap is generated) |
 | `public/images/og/` | Link preview images (generated, and committed, since they're made with Chrome) |
-| `public/privacy.html` | The privacy policy (and `public/fr/confidentialite.html` in French) |
+| `public/about.html`, `public/privacy.html` | The About page and the privacy policy (generated), and in French `public/fr/a-propos.html` and `public/fr/confidentialite.html` |
 | `public/css/styles.css` | Styles |
 | `public/js/main.js` | Entry point for a game's page: loads the game's results and connects the parts of the page |
 | `public/js/config.js` | Site URL, proxy URL, request timeout and AdSense IDs |
@@ -132,7 +134,7 @@ Until AdSense is set up, the spots are hidden, or show as labelled placeholders 
 1. Put your publisher ID in `ADSENSE_CLIENT` and each ad unit's ID in `AD_SLOTS`, in `public/js/config.js`.
 1. In AdSense, under Privacy & messaging, publish Google's consent message for visitors in the European Economic Area, the UK and Switzerland. AdSense's script shows it, so there's no code to add.
 
-The privacy policy (`public/privacy.html`) describes how the ads use cookies, as AdSense requires. Update it if the site starts collecting anything else.
+The privacy policy (`templates/prose/privacy.en.html`, and `privacy.fr.html` in French) describes how the ads use cookies, as AdSense requires. Update it if the site starts collecting anything else.
 
 A spot without an ad unit ID stays empty, and a spot AdSense has no ad for collapses.
 
