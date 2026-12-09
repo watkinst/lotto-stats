@@ -1,7 +1,7 @@
-// Writes the home page, a page for each game, and the sitemap into public/, from the templates in templates/, the
-// game definitions in public/js/games.js and the text in public/js/text/. Each page is written in English, at the
-// site's root, and in French, under fr/. Each game gets its own page so that search engines see its title, headings
-// and text without running any JavaScript.
+// Writes the home page, a page for each game, the page for missing addresses (404.html) and the sitemap into public/,
+// from the templates in templates/, the game definitions in public/js/games.js and the text in public/js/text/. Each
+// page is written in English, at the site's root, and in French, under fr/; 404.html has both languages on one page.
+// Each game gets its own page so that search engines see its title, headings and text without running any JavaScript.
 //
 // The pages it writes are committed, so the site can be hosted from public/ with no build step. Run it after
 // changing a template, a game or the text: `npm run pages`. `npm run pages -- --check` only reports whether the
@@ -222,6 +222,44 @@ const homePage = (template, language) => {
 }
 
 /**
+ * Builds the page shown for an address with nothing at it. The host serves it at whatever address was asked for, so
+ * its links start at the site's root, and it has both languages on it, English first, since it can't tell which one
+ * the visitor reads.
+ * @param {string} template
+ * @returns {string}
+ */
+const notFoundPage = (template) => {
+  const parts = LANGUAGES.map((language, index) => {
+    setLanguage(language)
+    const { notFound } = t
+    const heading = index === 0 ? 'h1' : 'h2'
+    const links = [
+      `<a class="game-tabs__tab" href="/${PREFIXES[language]}">${escapeHtml(notFound.home)}</a>`,
+      ...GAMES.map(game =>
+        `<a class="game-tabs__tab" href="/${PREFIXES[language]}${game.id}/">${escapeHtml(localizeGame(game, language).name)}</a>`)
+    ]
+
+    return indent(`<section class="not-found__part" lang="${LOCALES[language]}">
+  <${heading} class="hero__title">${escapeHtml(notFound.heading)}</${heading}>
+  <p class="hero__intro">${escapeHtml(notFound.intro)}</p>
+  <nav class="game-tabs" aria-label="${escapeHtml(notFound.nav)}">
+${indent(links.join('\n'), 4)}
+  </nav>
+</section>`, 6)
+  })
+
+  setLanguage('en')
+
+  return fill(template, {
+    p: t.page,
+    lang: LOCALES.en,
+    title: `${LANGUAGES.map(language => TEXTS[language].notFound.heading).join(' · ')} | ${t.siteName}`,
+    partsHtml: parts.join('\n\n'),
+    footerHtml: footerHtml('en', '/')
+  })
+}
+
+/**
  * Lists every page for search engines, with each page's other language
  * @returns {string}
  */
@@ -247,9 +285,10 @@ ${entries.join('\n')}
 `
 }
 
-const [gameTemplate, homeTemplate] = await Promise.all([
+const [gameTemplate, homeTemplate, notFoundTemplate] = await Promise.all([
   readFile(join(TEMPLATES, 'game.html'), 'utf8'),
-  readFile(join(TEMPLATES, 'home.html'), 'utf8')
+  readFile(join(TEMPLATES, 'home.html'), 'utf8'),
+  readFile(join(TEMPLATES, '404.html'), 'utf8')
 ])
 
 /** @type {Map<string, string>} Contents by path */
@@ -263,6 +302,7 @@ for (const language of LANGUAGES) {
   for (const game of GAMES) pages.set(join(folder, game.id, 'index.html'), gamePage(gameTemplate, language, game))
 }
 
+pages.set(join(PUBLIC, '404.html'), notFoundPage(notFoundTemplate))
 setLanguage('en')
 pages.set(join(PUBLIC, 'sitemap.xml'), sitemap())
 

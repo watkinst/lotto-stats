@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1526">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">{{p.skipLink}}</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">Lotto <span>Stats</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="hero not-found">
+    <div class="container">
+{{{partsHtml}}}
+    </div>
+  </main>
+
+{{{footerHtml}}}
+</body>
+</html>

@@ -6,6 +6,7 @@ import { extname, join, normalize, sep } from 'node:path'
 
 const PORT = Number(process.env.PORT) || 8080
 const ROOT = join(import.meta.dirname, '..', 'public')
+const NOT_FOUND_PAGE = join(ROOT, '404.html')
 
 /** @type {Record<string, string>} */
 const CONTENT_TYPES = {
@@ -45,7 +46,9 @@ createServer(async (req, res) => {
   const file = await resolveFile(pathname)
 
   if (!file) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found')
+    // Like the host, show the site's own page for addresses with nothing at them
+    res.writeHead(404, { 'Content-Type': CONTENT_TYPES['.html'], 'Cache-Control': 'no-store' })
+    createReadStream(NOT_FOUND_PAGE).pipe(res)
     return
   }
 

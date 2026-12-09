@@ -80,6 +80,13 @@ export const FR = {
     ogLocale: 'fr_CA'
   },
 
+  notFound: {
+    heading: 'Page introuvable',
+    intro: `Il n’y a aucune page à cette adresse. Elle a peut-être été mal saisie, ou la page a été déplacée. Essayez l’une de celles-ci${NBSP}:`,
+    nav: 'Pages',
+    home: 'Accueil'
+  },
+
   home: {
     title: `Lotto Stats${NBSP}: résultats, probabilités et statistiques de loterie au Canada atlantique`,
     description: (games) => `Résultats, statistiques et probabilités non officiels des loteries vendues au Canada atlantique${NBSP}: les derniers numéros gagnants ${list(games.map(game => game.name))}, les probabilités de gagner, les statistiques des numéros, les gagnants du Canada atlantique et un simulateur de tirages.`,

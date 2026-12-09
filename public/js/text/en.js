@@ -59,6 +59,15 @@ export const EN = {
     ogLocale: 'en_CA'
   },
 
+  // The page shown for an address with nothing at it. It has both languages on it, since it can't tell which one
+  // the visitor reads
+  notFound: {
+    heading: 'Page not found',
+    intro: 'There’s no page at this address. It may have been mistyped, or the page may have moved. Try one of these:',
+    nav: 'Pages',
+    home: 'Home'
+  },
+
   home: {
     title: 'Lotto Stats: lottery results, odds and statistics for Atlantic Canada',
     /** @param {readonly Game[]} games */

@@ -455,6 +455,21 @@ input {
   color: var(--text-muted);
 }
 
+/* The page for an address with nothing at it, in English and then French */
+.not-found {
+  min-height: 60vh;
+}
+
+.not-found__part + .not-found__part {
+  margin-top: 1rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.not-found .game-tabs {
+  margin-bottom: 0;
+}
+
 .section {
   padding-block: 4rem;
 }
