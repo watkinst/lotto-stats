@@ -1,0 +1,288 @@
+// Writes the home page, a page for each game, and the sitemap into public/, from the templates in templates/, the
+// game definitions in public/js/games.js and the text in public/js/text/. Each page is written in English, at the
+// site's root, and in French, under fr/. Each game gets its own page so that search engines see its title, headings
+// and text without running any JavaScript.
+//
+// The pages it writes are committed, so the site can be hosted from public/ with no build step. Run it after
+// changing a template, a game or the text: `npm run pages`. `npm run pages -- --check` only reports whether the
+// pages are up to date, and is run by the tests' CI workflow.
+/** @import { Game } from '../public/js/games.js' */
+/** @import { Language } from '../public/js/languages.js' */
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, join, relative } from 'node:path'
+import { SITE_URL } from '../public/js/config.js'
+import { GAMES, localizeGame } from '../public/js/games.js'
+import { LANGUAGES, LOCALES } from '../public/js/languages.js'
+import { setLanguage, t, TEXTS } from '../public/js/text.js'
+
+const ROOT = join(import.meta.dirname, '..')
+const PUBLIC = join(ROOT, 'public')
+const TEMPLATES = join(ROOT, 'templates')
+const OG_IMAGE_WIDTH = 1200
+const OG_IMAGE_HEIGHT = 630
+
+/** @type {Record<Language, string>} Where each language's pages are, from the site's root */
+const PREFIXES = { en: '', fr: 'fr/' }
+
+/**
+ * Escapes text for use in HTML, including in attribute values
+ * @param {string | number} text
+ * @returns {string}
+ */
+const escapeHtml = (text) => String(text)
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;')
+
+/**
+ * Fills in a template's placeholders: {{name}} with escaped text, and {{{name}}} with HTML as is. A name can be a
+ * path into an object, e.g. {{t.heading}}.
+ * @param {string} template
+ * @param {Record<string, unknown>} values
+ * @returns {string}
+ * @throws {Error} If the template uses a placeholder that has no text
+ */
+const fill = (template, values) => template.replace(/\{\{(\{?)([\w.]+)\}?\}\}/g, (_match, raw, name) => {
+  /** @type {unknown} */
+  const value = name.split('.').reduce((/** @type {any} */ object, /** @type {string} */ key) => object?.[key], values)
+  if (typeof value !== 'string' && typeof value !== 'number') throw new Error(`No text for the template placeholder ${name}`)
+  return raw ? String(value) : escapeHtml(value)
+})
+
+/**
+ * Indents each line of some HTML
+ * @param {string} html
+ * @param {number} spaces
+ * @returns {string}
+ */
+const indent = (html, spaces) => html.split('\n').map(line => line ? ' '.repeat(spaces) + line : line).join('\n')
+
+/**
+ * The other language
+ * @param {Language} language
+ * @returns {Language}
+ */
+const otherLanguage = (language) => language === 'en' ? 'fr' : 'en'
+
+/**
+ * The tags that tell search engines a page's one true address and its other languages, and describe it for
+ * shared links
+ * @param {object} page
+ * @param {Language} page.language
+ * @param {string} page.path The page's path within its language, e.g. 'lotto-649/'
+ * @param {string} page.title
+ * @param {string} page.description
+ * @param {string} page.image The preview image's path from the site's root
+ * @param {string} page.imageAlt
+ * @returns {string}
+ */
+const headHtml = ({ language, path, title, description, image, imageAlt }) => {
+  /** @param {Language} lang */
+  const url = (lang) => `${SITE_URL}/${PREFIXES[lang]}${path}`
+
+  return indent([
+    `<link rel="canonical" href="${escapeHtml(url(language))}">`,
+    ...LANGUAGES.map(lang => `<link rel="alternate" hreflang="${LOCALES[lang]}" href="${escapeHtml(url(lang))}">`),
+    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(url('en'))}">`,
+    '<meta property="og:type" content="website">',
+    `<meta property="og:site_name" content="${escapeHtml(t.siteName)}">`,
+    `<meta property="og:title" content="${escapeHtml(title)}">`,
+    `<meta property="og:description" content="${escapeHtml(description)}">`,
+    `<meta property="og:url" content="${escapeHtml(url(language))}">`,
+    `<meta property="og:image" content="${escapeHtml(`${SITE_URL}/${image}`)}">`,
+    `<meta property="og:image:width" content="${OG_IMAGE_WIDTH}">`,
+    `<meta property="og:image:height" content="${OG_IMAGE_HEIGHT}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}">`,
+    `<meta property="og:locale" content="${TEXTS[language].page.ogLocale}">`,
+    `<meta property="og:locale:alternate" content="${TEXTS[otherLanguage(language)].page.ogLocale}">`,
+    '<meta name="twitter:card" content="summary_large_image">'
+  ].join('\n'), 2)
+}
+
+/**
+ * A link to the same page in the other language
+ * @param {Language} language The page's language
+ * @param {string} root The path from the page to the site's root, e.g. '../'
+ * @param {string} path The page's path within its language, e.g. 'lotto-649/'
+ * @returns {string}
+ */
+const languageSwitchHtml = (language, root, path) => {
+  const other = otherLanguage(language)
+
+  return indent(`<nav class="language-switch" aria-label="${escapeHtml(t.page.languageNav)}">
+  <a href="${root}${PREFIXES[other]}${path}" lang="${LOCALES[other]}" hreflang="${LOCALES[other]}">${escapeHtml(TEXTS[other].language)}</a>
+</nav>`, 6)
+}
+
+/**
+ * The page footer
+ * @param {Language} language
+ * @param {string} root The path from the page to the site's root, e.g. '../'
+ * @returns {string}
+ */
+const footerHtml = (language, root) => indent(`<footer class="site-footer">
+  <div class="container">
+    <p>${escapeHtml(t.tagline)}. ${escapeHtml(t.page.notAffiliated)}</p>
+    <p>
+      <a href="${root}${PREFIXES[language]}${t.page.privacyPath}">${escapeHtml(t.page.privacyPolicy)}</a> ·
+      <a href="https://github.com/watkinst/lotto-stats">${escapeHtml(t.page.sourceCode)}</a> ·
+      <a href="https://github.com/watkinst/atlantic-lottery-node-proxy-server">${escapeHtml(t.page.proxy)}</a>
+    </p>
+  </div>
+</footer>`, 2)
+
+/**
+ * Builds a game's page in the current language
+ * @param {string} template
+ * @param {Language} language
+ * @param {Game} englishGame
+ * @returns {string}
+ */
+const gamePage = (template, language, englishGame) => {
+  const game = localizeGame(englishGame, language)
+  const text = t.gamePage(game)
+  const root = language === 'en' ? '../' : '../../'
+  const path = `${game.id}/`
+  const note = t.checkerNote(game)
+
+  return fill(template, {
+    t: text,
+    p: t.page,
+    lang: LOCALES[language],
+    root,
+    homeHref: '../',
+    gameId: game.id,
+    socialHtml: headHtml({
+      language,
+      path,
+      title: text.ogTitle,
+      description: text.description,
+      image: `images/og/${PREFIXES[language]}${game.id}.png`,
+      imageAlt: text.imageAlt
+    }),
+    languageSwitchHtml: languageSwitchHtml(language, root, path),
+    tabsHtml: indent(GAMES.map(other =>
+      `<a class="game-tabs__tab" href="../${other.id}/"${other === englishGame ? ' aria-current="page"' : ''}>${escapeHtml(localizeGame(other, language).name)}</a>`
+    ).join('\n'), 10),
+    bonusName: game.bonusName,
+    bonusHiddenAttribute: game.bonus.kind === 'separate' ? '' : ' hidden',
+    checkerNoteHtml: note ? indent(`<p class="section__intro">${escapeHtml(note)}</p>`, 8) : '',
+    frequencyHiddenAttribute: game.extraDraws.length ? '' : ' hidden',
+    faqHtml: indent(t.faq(game).map(({ question, answer }) => `<details>
+  <summary>${escapeHtml(question)}</summary>
+  <p>${escapeHtml(answer)}</p>
+</details>`).join('\n\n'), 10),
+    footerHtml: footerHtml(language, root)
+  })
+}
+
+/**
+ * Builds the home page in the current language
+ * @param {string} template
+ * @param {Language} language
+ * @returns {string}
+ */
+const homePage = (template, language) => {
+  const games = GAMES.map(game => localizeGame(game, language))
+  const root = language === 'en' ? '' : '../'
+  const { home } = t
+
+  return fill(template, {
+    t: home,
+    p: t.page,
+    lang: LOCALES[language],
+    root,
+    title: home.title,
+    description: home.description(games),
+    socialHtml: headHtml({
+      language,
+      path: '',
+      title: home.title,
+      description: home.description(games),
+      image: `images/og/${PREFIXES[language]}home.png`,
+      imageAlt: home.imageAlt
+    }),
+    languageSwitchHtml: languageSwitchHtml(language, root, ''),
+    gameCardsHtml: indent(games.map(game => `<a class="game-card" href="${game.id}/">
+  <h3 class="game-card__name">${escapeHtml(game.name)}</h3>
+  <p class="game-card__description">${escapeHtml(game.description)}</p>
+  <dl class="game-card__facts">
+    <div><dt>${escapeHtml(home.drawn)}</dt><dd>${escapeHtml(game.drawDays)}</dd></div>
+    <div><dt>${escapeHtml(home.jackpotOdds)}</dt><dd>${escapeHtml(t.jackpotOdds(game))}</dd></div>
+  </dl>
+  <span class="game-card__link">${escapeHtml(home.gameLink(game))} <span aria-hidden="true">→</span></span>
+</a>`).join('\n'), 10),
+    featuresHtml: indent(home.features.map(feature => `<li class="feature">
+  <h3 class="feature__name">${escapeHtml(feature.name)}</h3>
+  <p class="feature__description">${escapeHtml(feature.description)}</p>
+</li>`).join('\n'), 10),
+    footerHtml: footerHtml(language, root)
+  })
+}
+
+/**
+ * Lists every page for search engines, with each page's other language
+ * @returns {string}
+ */
+const sitemap = () => {
+  /** @type {Record<Language, string>[]} Each page's path in each language */
+  const pages = [
+    { en: '', fr: 'fr/' },
+    ...GAMES.map(game => ({ en: `${game.id}/`, fr: `fr/${game.id}/` })),
+    { en: TEXTS.en.page.privacyPath, fr: `fr/${TEXTS.fr.page.privacyPath}` }
+  ]
+
+  const entries = pages.flatMap(paths => LANGUAGES.map(language => [
+    '  <url>',
+    `    <loc>${escapeHtml(`${SITE_URL}/${paths[language]}`)}</loc>`,
+    ...LANGUAGES.map(lang => `    <xhtml:link rel="alternate" hreflang="${LOCALES[lang]}" href="${escapeHtml(`${SITE_URL}/${paths[lang]}`)}"/>`),
+    '  </url>'
+  ].join('\n')))
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
+</urlset>
+`
+}
+
+const [gameTemplate, homeTemplate] = await Promise.all([
+  readFile(join(TEMPLATES, 'game.html'), 'utf8'),
+  readFile(join(TEMPLATES, 'home.html'), 'utf8')
+])
+
+/** @type {Map<string, string>} Contents by path */
+const pages = new Map()
+
+for (const language of LANGUAGES) {
+  setLanguage(language)
+  const folder = join(PUBLIC, PREFIXES[language])
+
+  pages.set(join(folder, 'index.html'), homePage(homeTemplate, language))
+  for (const game of GAMES) pages.set(join(folder, game.id, 'index.html'), gamePage(gameTemplate, language, game))
+}
+
+setLanguage('en')
+pages.set(join(PUBLIC, 'sitemap.xml'), sitemap())
+
+const checkOnly = process.argv.includes('--check')
+const outdated = []
+
+for (const [path, contents] of pages) {
+  const current = await readFile(path, 'utf8').catch(() => null)
+  if (current === contents) continue
+
+  outdated.push(relative(ROOT, path))
+  if (!checkOnly) {
+    await mkdir(dirname(path), { recursive: true })
+    await writeFile(path, contents)
+  }
+}
+
+if (checkOnly && outdated.length) {
+  console.error(`These pages are out of date. Run \`npm run pages\` to update them:\n${outdated.map(path => `  ${path}`).join('\n')}`)
+  process.exitCode = 1
+} else {
+  console.log(outdated.length ? `${checkOnly ? 'Out of date' : 'Wrote'}: ${outdated.join(', ')}` : 'All pages are up to date.')
+}

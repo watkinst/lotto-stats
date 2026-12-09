@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-game="{{gameId}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{t.title}}</title>
+  <meta name="description" content="{{t.description}}">
+{{{socialHtml}}}
+  <meta name="theme-color" content="#0b1526">
+  <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{root}}css/styles.css">
+  <script type="module" src="{{root}}js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">{{p.skipLink}}</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="{{homeHref}}">Lotto <span>Stats</span></a>
+      <nav class="site-nav" aria-label="{{p.sectionsNav}}">
+        <a href="#your-numbers">{{t.yourNumbersNav}}</a>
+        <a href="#simulator">{{t.simulatorNav}}</a>
+        <a href="#statistics">{{t.statisticsNav}}</a>
+        <a href="#atlantic-winners">{{t.atlanticNav}}</a>
+        <a href="#faq">{{t.faqNav}}</a>
+      </nav>
+{{{languageSwitchHtml}}}
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="latest-heading">
+      <div class="container">
+        <nav class="game-tabs" aria-label="{{t.gamesNav}}">
+{{{tabsHtml}}}
+        </nav>
+        <h1 id="latest-heading" class="hero__title">{{t.heading}}</h1>
+        <p class="hero__intro">{{t.intro}}</p>
+        <div id="latest-draw" aria-live="polite">
+          <p class="status">{{t.loadingLatest}}</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ad-slot ad-slot--band container" data-ad-spot="top" data-ad-size="leaderboard" aria-label="Advertisement" hidden>
+      <p class="ad-slot__label">{{p.advertisement}}</p>
+    </aside>
+
+    <section id="your-numbers" class="section" aria-labelledby="your-numbers-heading">
+      <div class="container">
+        <h2 id="your-numbers-heading">{{t.yourNumbersHeading}}</h2>
+        <p class="section__intro">{{t.yourNumbersIntro}}</p>
+
+        <div class="card">
+          <div class="picker-header">
+            <div id="pick-summary" class="pick-summary" aria-live="polite"></div>
+            <div class="button-row">
+              <button type="button" id="quick-pick" class="button button--primary">{{t.quickPick}}</button>
+              <button type="button" id="clear-picks" class="button">{{t.clear}}</button>
+            </div>
+          </div>
+          <div id="picker" class="picker" role="group" aria-label="{{t.numbersGroup}}"></div>
+          <div id="bonus-picker-section" class="picker-bonus"{{{bonusHiddenAttribute}}}>
+            <h3 id="bonus-picker-heading" class="picker-bonus__heading">{{bonusName}}</h3>
+            <div id="bonus-picker" class="picker" role="group" aria-labelledby="bonus-picker-heading"></div>
+          </div>
+        </div>
+
+        <h3>{{t.ticketHeading}}</h3>
+        <p class="section__note">{{t.ticketNote}}</p>
+        <div class="card ticket">
+          <label class="ticket__date">
+            <span>{{t.drawDate}}</span>
+            <select id="ticket-date" class="select" disabled>
+              <option>{{t.loadingDraws}}</option>
+            </select>
+          </label>
+          <div id="ticket-result" class="ticket__result" aria-live="polite"></div>
+          <p class="ticket__disclaimer">{{t.disclaimer}}</p>
+        </div>
+
+        <h3>{{t.pastDrawsHeading}}</h3>
+{{{checkerNoteHtml}}}
+        <div id="checker" aria-live="polite">
+          <p class="status">{{t.loadingDraws}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section section--alt" aria-labelledby="simulator-heading">
+      <div class="container">
+        <h2 id="simulator-heading">{{t.simulatorHeading}}</h2>
+        <p class="section__intro">{{t.simulatorIntro}}</p>
+
+        <div class="card simulator">
+          <div id="shared-notice" class="notice" hidden>
+            <p>{{t.sharedNotice}}</p>
+            <button type="button" id="restore-picks" class="button" hidden>{{t.useMyNumbers}}</button>
+          </div>
+
+          <div class="simulator__controls">
+            <div id="sim-picks" class="balls"></div>
+            <div class="button-row">
+              <button type="button" id="sim-toggle" class="button button--primary">{{t.start}}</button>
+              <button type="button" id="sim-reset" class="button">{{t.reset}}</button>
+              <button type="button" id="sim-share" class="button" hidden>{{t.share}}</button>
+            </div>
+          </div>
+
+          <div class="simulator__totals">
+            <div class="stat">
+              <span class="stat__value" id="sim-draws">0</span>
+              <span class="stat__label">{{t.drawsPlayed}}</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="sim-years">0</span>
+              <span class="stat__label">{{t.yearsPlayed}}</span>
+            </div>
+          </div>
+
+          <p id="sim-message" class="simulator__message" role="status"></p>
+
+          <h3 class="simulator__odds-heading">{{t.oddsHeading}}</h3>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr><th scope="col">{{t.prize}}</th><th scope="col" class="numeric">{{t.timesWon}}</th><th scope="col" class="numeric">{{t.oddsPerDraw}}</th></tr>
+              </thead>
+              <tbody id="sim-results"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="statistics" class="section" aria-labelledby="statistics-heading">
+      <div class="container">
+        <h2 id="statistics-heading">{{t.statisticsHeading}}</h2>
+        <p class="section__intro" id="statistics-intro">{{t.loadingDraws}}</p>
+
+        <div class="card">
+          <div class="card__header">
+            <h3>{{t.frequencyHeading}}</h3>
+            <div id="frequency-source" class="segmented" role="radiogroup" aria-label="{{t.drawsToCount}}"{{{frequencyHiddenAttribute}}}>
+              <label><input type="radio" name="frequency-source" value="main" checked> {{t.mainDraw}}</label>
+              <label><input type="radio" name="frequency-source" value="extra"> {{t.extraDraws}}</label>
+              <label><input type="radio" name="frequency-source" value="all"> {{t.allDraws}}</label>
+            </div>
+          </div>
+          <div id="frequency-chart" class="frequency-chart"></div>
+          <p class="legend"><span class="legend__swatch legend__swatch--picked"></span> {{t.yourNumbersLegend}}</p>
+          <div id="hot-cold" class="hot-cold"></div>
+        </div>
+
+        <div class="card">
+          <h3>{{t.prizesHeading}}</h3>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">{{t.prize}}</th>
+                  <th scope="col" class="numeric">{{t.winners}}</th>
+                  <th scope="col" class="numeric">{{t.perDraw}}</th>
+                  <th scope="col" class="numeric">{{t.averagePrize}}</th>
+                  <th scope="col" class="numeric">{{t.totalPaid}}</th>
+                </tr>
+              </thead>
+              <tbody id="prize-rows"></tbody>
+              <tfoot id="prize-totals"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <aside class="ad-slot ad-slot--section" data-ad-spot="middle" data-ad-size="leaderboard" aria-label="Advertisement" hidden>
+          <p class="ad-slot__label">{{p.advertisement}}</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="atlantic-winners" class="section section--alt" aria-labelledby="atlantic-heading">
+      <div class="container">
+        <h2 id="atlantic-heading">{{t.atlanticHeading}}</h2>
+        <p class="section__intro">{{t.atlanticIntro}}</p>
+        <div id="atlantic-list" class="card">
+          <p class="status">{{t.loadingDraws}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container faq-layout">
+        <div class="faq-layout__main">
+          <h2 id="faq-heading">{{t.faqHeading}}</h2>
+
+{{{faqHtml}}}
+        </div>
+
+        <aside class="ad-slot ad-slot--faq" data-ad-spot="faq" data-ad-size="rectangle" aria-label="Advertisement" hidden>
+          <p class="ad-slot__label">{{p.advertisement}}</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+{{{footerHtml}}}
+</body>
+</html>

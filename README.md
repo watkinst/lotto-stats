@@ -1,0 +1,136 @@
+# Lotto Stats
+[![CI](https://github.com/watkinst/lotto-stats/actions/workflows/ci.yml/badge.svg)](https://github.com/watkinst/lotto-stats/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Unofficial results, statistics and odds for lotteries sold in Atlantic Canada: Lotto Max, Lotto 6/49, Daily Grand and Atlantic 49. In English and French. Includes a ticket check and a draw simulator, and is built with plain HTML, CSS and JavaScript: no framework, and nothing to build when it's deployed.
+
+> This is an unofficial project. It is not affiliated with or endorsed by Atlantic Lottery.
+
+## Features
+The home page links to a page for each game, e.g. `/lotto-649/`, with:
+
+- **Latest draw:** the winning numbers, any extra draws (Maxmillions and MaxPlus, Daily Grand Bonus Draws, Lotto 6/49's Gold Ball draw), the next jackpot, and a countdown to the next draw.
+- **Your numbers:** pick your numbers (or use Quick Pick). They're saved in the browser, separately for each game.
+- **Ticket check:** choose a draw date to see that draw's numbers with yours highlighted, and what your ticket won, including any extra draws.
+- **Past draws:** what your numbers would have won in every draw Atlantic Lottery has results for.
+- **Draw simulator:** plays your numbers in millions of simulated draws until you stop it or they win the jackpot, with the exact odds of each prize alongside. **Share** sends the result with a link that opens the simulator with the same numbers: the device's share sheet where there is one, otherwise the clipboard.
+- **Statistics:** how often each number was drawn, the most and least drawn numbers, and the prizes won.
+- **Atlantic Canada winners:** where in Atlantic Canada the bigger prizes were won.
+
+Every page is also in French, under `/fr/`, e.g. `/fr/lotto-649/`. Each page links to the other language.
+
+## How it works
+The results come from the [Atlantic Lottery API Proxy](https://github.com/watkinst/atlantic-lottery-node-proxy-server), which makes Atlantic Lottery's winning numbers API usable from a web page. The pages use a local copy of the proxy when it runs on `localhost`, and the hosted one otherwise (see `public/js/config.js`).
+
+Each game's rules are described in `public/js/games.js`: how many numbers to pick, the range, how the bonus number works, the prize levels and the extra draws. The rest of the code works from those descriptions, so it has nothing specific to any one game.
+
+The app is in `public/` and is served as is: the browser loads the JavaScript as ES modules. Types are checked with TypeScript using JSDoc comments, so there's nothing to compile.
+
+### Pages
+Each game has its own page so that search engines can find it, with the game's name in its title, headings and FAQ. The pages are made from the templates in `templates/`, the game definitions and the text by `npm run pages`, which writes, in English and in French:
+
+- `public/index.html` and `public/fr/index.html`, the home pages
+- `public/<game id>/index.html` and `public/fr/<game id>/index.html` for each game
+- `public/sitemap.xml`, which `public/robots.txt` points search engines to
+
+The generated files are committed, so the site still deploys without a build step. Run `npm run pages` after changing a template, a game's definition or the text; CI fails if the committed pages are out of date. The game pages share the same scripts, which read the game from the `data-game` attribute on the page's `<html>` element, and the language from its `lang` attribute, and fill in the latest results.
+
+Each page has a canonical URL, `hreflang` links to its other language, and Open Graph tags, so links shared on social media and in messages show a title, a summary and a preview image. The images are in `public/images/og/`, with the French ones in `public/images/og/fr/`; `npm run og-images` remakes them with Google Chrome (set `CHROME_PATH` if it isn't installed in the usual place for macOS).
+
+### Languages
+All of the site's text is in `public/js/text/en.js` and `public/js/text/fr.js`. The type check makes sure the French has everything the English has. Each game's own text, such as its prize names and FAQ, is in `public/js/games.js`, with the French under `french`. Numbers, money and dates are formatted for each language with the browser's `Intl` formatters.
+
+The privacy policies, `public/privacy.html` and `public/fr/confidentialite.html`, are written by hand rather than generated, so change both when one changes.
+
+The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éclair and so on) follow Loto-Québec's French pages, since Atlantic Lottery's French pages couldn't be checked when they were written. Atlantic 49 keeps its English name. The site's address is `SITE_URL` in `public/js/config.js`, and `public/robots.txt` and the preview images have it too.
+
+### Project structure
+| Path | Contents |
+|---|---|
+| `templates/` | Templates for the home page and the game pages, with placeholders for the text in each language |
+| `scripts/build-pages.js` | Makes the pages and the sitemap from the templates (`npm run pages`) |
+| `scripts/build-og-images.js` | Makes the link preview images (`npm run og-images`) |
+| `public/index.html` | The home page (generated) |
+| `public/<game id>/index.html` | Each game's page (generated) |
+| `public/fr/` | The same pages in French (generated), and the French privacy policy |
+| `public/sitemap.xml`, `public/robots.txt` | For search engines (the sitemap is generated) |
+| `public/images/og/` | Link preview images (generated) |
+| `public/privacy.html` | The privacy policy (and `public/fr/confidentialite.html` in French) |
+| `public/css/styles.css` | Styles |
+| `public/js/main.js` | Entry point for a game's page: loads the game's results and connects the parts of the page |
+| `public/js/config.js` | Site URL, proxy URL, request timeout and AdSense IDs |
+| `public/js/ads.js` | Fills the ad spots with AdSense ads, or placeholders when running locally |
+| `public/js/games.js` | Each game's rules, prize levels, extra draws and FAQ, in English and French |
+| `public/js/text.js`, `public/js/text/` | The site's text in each language, used both on the pages and when making them |
+| `public/js/languages.js` | The languages and their locales |
+| `public/js/format.js` | Formats numbers, money, dates, odds and places for the page's language |
+| `public/js/share.js` | Links that open the simulator with someone's numbers |
+| `public/js/lotto.js` | Rules that apply to any game: matching numbers to prizes, the odds and Quick Pick |
+| `public/js/stats.js` | Statistics from past draws, and checking numbers against them |
+| `public/js/simulation.js` | The draw simulation, with no browser dependencies |
+| `public/js/simulator-worker.js` | Runs the simulation in a Web Worker, off the page's main thread |
+| `public/js/simulator.js` | Starts, stops and resets the worker for the page |
+| `public/js/views/` | Code that displays each section of the page |
+| `test/` | Tests for the code that doesn't need a browser |
+
+## Development
+Requires Node.js 26. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm use`.
+
+1. Run `npm install`.
+1. Start the [proxy](https://github.com/watkinst/atlantic-lottery-node-proxy-server) on port 3001.
+1. Run `npm run dev` and open http://localhost:8080.
+
+- `npm test` runs the tests with Node's built-in test runner.
+- `npm run typecheck` checks the JavaScript's types.
+- `npm run pages` remakes the home pages, the game pages and the sitemap, in both languages.
+- `npm run og-images` remakes the link preview images.
+
+## Deployment
+Any static host can serve the `public` folder, such as GitHub Pages, Netlify or Cloudflare Pages. There's no build command.
+
+If the site moves to another address, change `SITE_URL` in `public/js/config.js` and the sitemap line in `public/robots.txt`, then run `npm run pages` and `npm run og-images`.
+
+To help search engines find the site, add it to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), and submit `sitemap.xml` in each.
+
+## Ads
+Each game's page has three spots for Google AdSense ads, placed between sections and away from the number picker and the simulator, so they don't get in the way or invite accidental clicks:
+
+| Spot | Where | Size |
+|---|---|---|
+| `top` | Between the latest draw and "Your numbers" | 728 × 90, or 320 × 100 on phones |
+| `middle` | At the end of the statistics | 728 × 90, or 320 × 100 on phones |
+| `faq` | Beside the FAQ, or below it on phones | 300 × 250 |
+
+Until AdSense is set up, the spots are hidden, or show as labelled placeholders when running locally. To set it up:
+
+1. Once your site is approved for AdSense, create a display ad unit for each spot, with its size set to **Responsive**. The page's styles give each spot an exact standard size for the screen, which AdSense reads when it requests an ad, so one ad unit serves 728 × 90 ads on wider screens and 320 × 100 ads on phones. The size is chosen when the page loads.
+1. Put your publisher ID in `ADSENSE_CLIENT` and each ad unit's ID in `AD_SLOTS`, in `public/js/config.js`.
+1. In AdSense, under Privacy & messaging, publish Google's consent message for visitors in the European Economic Area, the UK and Switzerland. AdSense's script shows it, so there's no code to add.
+
+The privacy policy (`public/privacy.html`) describes how the ads use cookies, as AdSense requires. Update it if the site starts collecting anything else.
+
+A spot without an ad unit ID stays empty, and a spot AdSense has no ad for collapses.
+
+## Supported games
+The app supports games where players pick a set of numbers, plus a bonus number that's either drawn from the remaining numbers (Lotto Max, Lotto 6/49, Atlantic 49) or picked from its own range (Daily Grand's Grand Number). To add another game like these, add its definition to `GAMES` in `public/js/games.js`, with its French text, then run `npm run pages` and `npm run og-images`. The proxy's `/latest` endpoint shows the prize types the definition needs.
+
+Atlantic Lottery's other games, such as Keno Atlantic, Lotto 4, Poker Lotto, Bucko and Salsa Bingo, are played differently, so the number picker, the checker and the simulator don't apply to them.
+
+Some prizes are left out:
+
+- **Selection-number draws**, such as Lotto 6/49's Gold Ball draw and Atlantic 49's guaranteed prize, are won by the number printed on a ticket. They're included in the statistics and the Atlantic winners, but the checker and the simulator can't include them.
+- **Lotto Max Twist**, an add-on with its own prizes, isn't shown.
+
+## Game changes
+Lotto Max changed on April 14, 2026: numbers now go up to 52, MaxPlus draws were added, and the Atlantic Lottery API lists the game as `LottoMax30` instead of `LottoMax`. If a game changes, update its definition in `public/js/games.js`: its `apiName` if the API renames it, and its rules and text if they change.
+
+The proxy's `/games` endpoint is the quickest way to spot a change. It lists every game with its status and the date of its latest draw, so a renamed game shows up as a new name with recent draws, while the old name's latest draw stops moving:
+
+```
+curl https://lottery-api.tdub.ca/games
+```
+
+The game's page keeps showing a renamed game's last results until the proxy marks it `discontinued`, 90 days after its last draw. After that, it shows the proxy's error in place of the results, e.g. `Invalid game! LottoMax30 is discontinued: use /discontinued/latest/LottoMax30.`
+
+## License
+[MIT](LICENSE)

@@ -1,0 +1,38 @@
+/** @import { Game } from '../games.js' */
+/** @import { Draw } from '../types.js' */
+import { el, replaceContents } from '../dom.js'
+import { formatLocation, formatMoney, formatShortDate } from '../format.js'
+import { atlanticWinners } from '../stats.js'
+import { t } from '../text.js'
+
+/**
+ * Lists the prizes won in Atlantic Canada
+ * @param {HTMLElement} container
+ * @param {Game} game
+ * @param {readonly Draw[]} draws
+ */
+export const renderAtlanticWinners = (container, game, draws) => {
+  const wins = atlanticWinners(game, draws)
+
+  if (!wins.length) {
+    replaceContents(container, el('p', { class: 'status' }, t.atlantic.none))
+    return
+  }
+
+  replaceContents(container, el('div', { class: 'table-wrapper' },
+    el('table', { class: 'table' },
+      el('thead', {}, el('tr', {},
+        el('th', { scope: 'col' }, t.atlantic.draw),
+        el('th', { scope: 'col' }, t.atlantic.prize),
+        el('th', { scope: 'col', class: 'numeric' }, t.atlantic.amount),
+        el('th', { scope: 'col' }, t.atlantic.soldIn)
+      )),
+      el('tbody', {}, wins.map(win => el('tr', { class: win.jackpot ? 'table__row--highlight' : null },
+        el('td', {}, formatShortDate(win.drawDate)),
+        el('td', {}, win.jackpot ? t.atlantic.jackpot(win.prizeLabel) : win.prizeLabel),
+        el('td', { class: 'numeric' }, win.paidOverTime ?? formatMoney(win.amount)),
+        el('td', {}, formatLocation(win.location) + (win.location.number_of_prizes > 1 ? t.atlantic.winners(win.location.number_of_prizes) : ''))
+      )))
+    )
+  ))
+}

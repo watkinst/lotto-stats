@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://lottery.tdub.ca/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/lotto-max/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/lotto-max/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/lotto-max/"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/fr/lotto-max/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/lotto-max/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/lotto-max/"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/lotto-649/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/lotto-649/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/lotto-649/"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/fr/lotto-649/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/lotto-649/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/lotto-649/"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/daily-grand/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/daily-grand/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/daily-grand/"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/fr/daily-grand/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/daily-grand/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/daily-grand/"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/atlantic-49/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/atlantic-49/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/atlantic-49/"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/fr/atlantic-49/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/atlantic-49/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/atlantic-49/"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://lottery.tdub.ca/fr/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/confidentialite.html"/>
+  </url>
+</urlset>

@@ -1,0 +1,1099 @@
+/* Colours match the Atlantic Lottery API Proxy's social preview: deep navy, teal accents, white balls and a gold bonus ball */
+:root {
+  --bg: #0b1526;
+  --bg-alt: #0f1f38;
+  --surface: #132744;
+  --surface-raised: #1a3254;
+  --border: rgb(255 255 255 / 0.1);
+  --text: #f4f7fb;
+  --text-muted: #a9b7cc;
+  --accent: #5eead4;
+  --accent-strong: #2dd4bf;
+  --gold: #fbbf24;
+  --error: #fca5a5;
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Some components set display, which would otherwise override the hidden attribute */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+h3 {
+  margin: 2rem 0 1rem;
+  font-size: 1.2rem;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: min(1100px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* Home page */
+
+.game-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+/* Cards side by side share the heights of their name, description, facts and link rows, so the facts line up */
+@supports (grid-template-rows: subgrid) {
+  .game-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+}
+
+.game-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card {
+    transition: none;
+  }
+
+  .game-card:hover {
+    transform: none;
+  }
+}
+
+.game-card__name {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.game-card__description {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.game-card__facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+/* Each label sits above its value: the cards are too narrow to fit both on one line */
+.game-card__facts div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.game-card__facts dt {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.game-card__facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.game-card__link {
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* A grid of features: two columns where there's room, each kept to a comfortable line length */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.75rem 3rem;
+  margin: 1.5rem 0 2.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.feature__name {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.feature__description {
+  max-width: 55ch;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Long-form text, such as the privacy policy */
+
+.prose {
+  max-width: 70ch;
+}
+
+.prose h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.prose h2 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.prose p,
+.prose li {
+  color: var(--text-muted);
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+.prose__updated {
+  margin: 0 0 2rem;
+  font-size: 0.9rem;
+}
+
+/* Ads. Each spot reserves its ad's exact size, so the page doesn't move when the ad loads. */
+
+.ad-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.ad-slot--band {
+  padding-top: 2.5rem;
+}
+
+.ad-slot--section {
+  margin-top: 2.5rem;
+}
+
+.ad-slot--faq {
+  margin-top: 2.5rem;
+}
+
+/* AdSense marks a spot it has no ad for, which then takes up no space */
+.ad-slot:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}
+
+.ad-slot__label {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.ad-unit {
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.ad-unit--leaderboard {
+  width: 320px;
+  height: 100px;
+}
+
+@media (min-width: 800px) {
+  .ad-unit--leaderboard {
+    width: 728px;
+    height: 90px;
+  }
+}
+
+.ad-unit--rectangle {
+  width: 300px;
+  height: 250px;
+}
+
+.ad-unit--placeholder {
+  display: grid;
+  padding: 0.5rem;
+  border: 1px dashed var(--border);
+  place-items: center;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: rgb(255 255 255 / 0.03);
+}
+
+/* The FAQ is narrow, so on wide screens its ad sits beside it rather than below */
+.faq-layout {
+  width: min(760px, 100% - 2.5rem);
+}
+
+@media (min-width: 1180px) {
+  .faq-layout:has(> .ad-slot:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) 300px;
+    gap: 3rem;
+    align-items: start;
+    justify-content: center;
+    width: min(1100px, 100% - 2.5rem);
+  }
+
+  .ad-slot--faq {
+    margin-top: 3.4rem; /* Lines the ad up with the first question, below the heading */
+  }
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--border);
+  background: rgb(11 21 38 / 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.9rem;
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-header nav a {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--text);
+}
+
+/* The sections sit at the right, just before the link to the page in the other language */
+.site-nav {
+  margin-left: auto;
+}
+
+.site-header .language-switch a {
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.site-header .language-switch a:hover {
+  border-color: var(--accent);
+}
+
+/* Sections */
+
+.hero {
+  padding-block: 3.5rem 4rem;
+  text-align: center;
+  background:
+    radial-gradient(700px 380px at 85% 0%, rgb(45 212 191 / 0.16), transparent 60%),
+    radial-gradient(600px 380px at 0% 100%, rgb(56 132 255 / 0.18), transparent 60%),
+    linear-gradient(160deg, var(--bg) 0%, var(--bg-alt) 100%);
+}
+
+.hero__title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.game-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.game-tabs__tab {
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: rgb(255 255 255 / 0.04);
+  text-decoration: none;
+}
+
+.game-tabs__tab:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.game-tabs__tab[aria-current="page"] {
+  border-color: transparent;
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.hero__intro {
+  max-width: 60ch;
+  margin: 0 auto 2rem;
+  color: var(--text-muted);
+}
+
+.hero__note {
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
+}
+
+.section {
+  padding-block: 4rem;
+}
+
+.section--alt {
+  background: var(--bg-alt);
+}
+
+.section__intro {
+  max-width: 70ch;
+  margin: 0 0 1.75rem;
+  color: var(--text-muted);
+}
+
+.eyebrow {
+  margin: 0 0 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card {
+  margin-bottom: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.card__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.card__header h3 {
+  margin: 0;
+}
+
+.status {
+  display: block;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.status--error {
+  color: var(--error);
+}
+
+/* Lottery balls */
+
+.balls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.balls--large {
+  gap: clamp(0.4rem, 1.5vw, 1rem);
+  justify-content: center;
+}
+
+.ball {
+  display: inline-grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+  color: var(--bg-alt);
+  background: radial-gradient(circle at 32% 28%, #fff 0%, #eef2f7 38%, #b8c3d3 100%);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35), inset 0 -3px 6px rgb(0 0 0 / 0.12);
+  font-variant-numeric: tabular-nums;
+}
+
+.balls--large .ball {
+  width: clamp(2.9rem, 9vw, 4.75rem);
+  height: clamp(2.9rem, 9vw, 4.75rem);
+  font-size: clamp(1.15rem, 3.4vw, 1.9rem);
+}
+
+.ball--small {
+  width: 2.1rem;
+  height: 2.1rem;
+  font-size: 0.85rem;
+}
+
+.ball--bonus {
+  color: #3a2400;
+  background: radial-gradient(circle at 32% 28%, #fff6d6 0%, var(--gold) 45%, #c98a06 100%);
+}
+
+.balls__plus {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+.next-draw {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-top: 2.25rem;
+  padding: 1rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.05);
+}
+
+.next-draw__prizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  justify-content: center;
+}
+
+.next-draw__prize {
+  display: flex;
+  flex-direction: column;
+}
+
+.next-draw__note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.next-draw__label {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.next-draw__countdown {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.next-draw__jackpot {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.button {
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-raised);
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.button--primary {
+  border-color: transparent;
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Number picker */
+
+.picker-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.pick-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  min-height: 2.1rem;
+}
+
+.pick-summary__text {
+  color: var(--text-muted);
+}
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 0.5rem;
+}
+
+@media (max-width: 560px) {
+  .picker {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+.picker__number {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-raised);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  /* Picking and unpicking are animated in picker.js; this softens the other buttons dimming when all are picked */
+  transition: opacity 150ms ease, border-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picker__number {
+    transition: none;
+  }
+}
+
+.picker__number:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.picker__number[aria-pressed="true"] {
+  border-color: transparent;
+  color: var(--bg-alt);
+  background: radial-gradient(circle at 32% 28%, #fff 0%, #eef2f7 38%, #b8c3d3 100%);
+}
+
+.picker__number:disabled:not([aria-pressed="true"]) {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.picker__number--bonus[aria-pressed="true"] {
+  color: #3a2400;
+  background: radial-gradient(circle at 32% 28%, #fff6d6 0%, var(--gold) 45%, #c98a06 100%);
+}
+
+/* More specific than .card h3, which removes the top margin of a card's first heading */
+.card .picker-bonus__heading {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1rem;
+}
+
+.picker__number[aria-pressed="true"]:disabled {
+  cursor: not-allowed;
+}
+
+/* Checking a ticket against one draw */
+
+.section__note {
+  max-width: 70ch;
+  margin: -0.25rem 0 1rem;
+  color: var(--text-muted);
+}
+
+.ticket {
+  display: grid;
+  gap: 1rem;
+}
+
+.ticket__date {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  font-weight: 600;
+}
+
+.select {
+  min-width: 16rem;
+  padding: 0.55rem 2.25rem 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9b7cc' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 0.9rem center;
+  appearance: none;
+  cursor: pointer;
+}
+
+.select:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ticket__result {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ticket__result p {
+  margin: 0;
+}
+
+.ticket__note,
+.ticket__disclaimer {
+  color: var(--text-muted);
+}
+
+.ticket__disclaimer {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.ball--matched {
+  box-shadow: 0 0 0 3px var(--accent), 0 6px 14px rgb(0 0 0 / 0.35);
+}
+
+.ball--unmatched {
+  opacity: 0.4;
+}
+
+.checker__summary {
+  margin: 0 0 1rem;
+}
+
+/* Simulator */
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(94 234 212 / 0.35);
+  border-radius: 10px;
+  background: rgb(94 234 212 / 0.08);
+}
+
+.notice p {
+  margin: 0;
+}
+
+.simulator__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.simulator__totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background: var(--surface-raised);
+}
+
+.stat__value {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__label {
+  color: var(--text-muted);
+}
+
+.card .simulator__odds-heading {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1rem;
+}
+
+.simulator__message {
+  min-height: 1.55em;
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* Tables */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table thead th {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table tfoot th,
+.table tfoot td {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.table .numeric {
+  text-align: right;
+}
+
+.table__row--highlight td {
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Frequency chart */
+
+.segmented {
+  display: inline-flex;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-raised);
+}
+
+.segmented label {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+}
+
+.segmented label:has(input:checked) {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.segmented label:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.frequency-chart {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 52), 1fr);
+  gap: 3px;
+}
+
+.frequency-chart__column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: center;
+}
+
+.frequency-chart__count {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.frequency-chart__track {
+  position: relative;
+  height: 180px;
+}
+
+.frequency-chart__bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--height);
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(to top, #1f6f8b, var(--accent));
+}
+
+.frequency-chart__column--picked .frequency-chart__bar {
+  background: linear-gradient(to top, #b7791f, var(--gold));
+}
+
+.frequency-chart__number {
+  padding-top: 4px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Below 800px the header wraps onto several lines, so it scrolls away instead of covering the sections */
+@media (max-width: 799px) {
+  html {
+    scroll-padding-top: 1rem;
+  }
+
+  .site-header {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Two rows of 26 bars keep each bar wide enough to read */
+  .frequency-chart {
+    grid-template-columns: repeat(var(--half-columns, 26), 1fr);
+    row-gap: 1.5rem;
+  }
+
+  .frequency-chart__track {
+    height: 140px;
+  }
+}
+
+.legend {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.legend__swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+}
+
+.legend__swatch--picked {
+  background: var(--gold);
+}
+
+.hot-cold {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.hot-cold__group h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.hot-cold__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hot-cold__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+.hot-cold__count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* FAQ */
+
+details {
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+summary {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details p {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+
+.site-footer {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}

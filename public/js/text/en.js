@@ -1,0 +1,344 @@
+// The site's English text. fr.js has the same text in French, and must have every key this has.
+/** @import { FaqItem, Game, PrizeDrawType } from '../games.js' */
+/** @import { SimulationResults } from '../simulation.js' */
+import { formatCount, formatOdds, formatYears } from '../format.js'
+import { tierProbability } from '../lotto.js'
+
+/**
+ * Joins words into a list
+ * @param {readonly string[]} words
+ * @returns {string} e.g. 'A, B and C'
+ */
+const list = (words) => words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
+
+/**
+ * Counts draws of one kind
+ * @param {PrizeDrawType} kind
+ * @param {number} count
+ * @returns {string} e.g. '6 Maxmillions draws'
+ */
+const drawCount = (kind, count) => `${formatCount(count)} ${count === 1 ? kind.drawName : kind.drawNamePlural}`
+
+/**
+ * @param {Game} game
+ * @returns {string} e.g. 'all 5 numbers and a Grand Number'
+ */
+const allNumbers = (game) => `all ${game.pickCount} numbers${game.bonus.kind === 'separate' ? ` and a ${game.bonusName}` : ''}`
+
+/**
+ * @param {Game} game
+ * @returns {string} e.g. '1 in 13,983,816'
+ */
+const jackpotOdds = (game) => formatOdds(tierProbability(game, game.tiers[0]))
+
+/**
+ * @param {Game} game
+ * @returns {string}
+ */
+const pageDescription = (game) => `The latest ${game.name} winning numbers, the odds of winning each prize, the most and least drawn numbers, ${game.name} winners in Atlantic Canada, and a draw simulator that shows how long your numbers would take to win. Unofficial.`
+
+export const EN = {
+  language: 'English',
+  siteName: 'Lotto Stats',
+  tagline: 'Unofficial results, statistics and odds for lotteries sold in Atlantic Canada',
+  list,
+  allNumbers,
+  jackpotOdds,
+
+  // Text shared by every page
+  page: {
+    skipLink: 'Skip to content',
+    sectionsNav: 'Sections',
+    languageNav: 'Language',
+    notAffiliated: 'Not affiliated with or endorsed by Atlantic Lottery. Please play responsibly.',
+    privacyPolicy: 'Privacy policy',
+    privacyPath: 'privacy.html',
+    sourceCode: 'Source code',
+    proxy: 'Atlantic Lottery API Proxy',
+    advertisement: 'Advertisement',
+    ogLocale: 'en_CA'
+  },
+
+  home: {
+    title: 'Lotto Stats: lottery results, odds and statistics for Atlantic Canada',
+    /** @param {readonly Game[]} games */
+    description: (games) => `Unofficial results, statistics and odds for lotteries sold in Atlantic Canada: the latest ${games.map(game => game.name).join(', ')} winning numbers, the odds of winning, number statistics, Atlantic Canada winners and a draw simulator.`,
+    imageAlt: 'Lotto Stats: lottery results, odds and statistics for Atlantic Canada',
+    gamesNav: 'Games',
+    featuresNav: 'What you can do',
+    heading: 'Lottery results, odds and statistics for Atlantic Canada',
+    intro: 'Unofficial results, statistics and odds for lotteries sold in Atlantic Canada. Check your numbers against past draws, see how often each number comes up, and find out how long a simulated player would wait for a jackpot.',
+    chooseGame: 'Choose a game',
+    drawn: 'Drawn',
+    jackpotOdds: 'Jackpot odds',
+    /** @param {Game} game */
+    gameLink: (game) => `${game.name} results, odds and statistics`,
+    features: [
+      { name: 'See the latest winning numbers', description: 'The winning numbers and the next jackpot, including extra draws like Maxmillions, MaxPlus and the Lotto 6/49 Gold Ball draw.' },
+      { name: 'Check your tickets', description: 'Check a ticket against any recent draw, or see what your numbers would have won in every draw Atlantic Lottery has results for.' },
+      { name: 'Run the draw simulator', description: 'Play your numbers in millions of simulated draws until they win the jackpot, with the exact odds of every prize alongside. Then share how it went.' },
+      { name: 'Explore the statistics', description: 'How often each number has been drawn, the hot and cold numbers, the prizes won, and where in Atlantic Canada the bigger ones were won.' }
+    ],
+    responsibly: 'Every draw is random, so the statistics describe the past rather than predict the future. Please play responsibly.'
+  },
+
+  /**
+   * The text of a game's page that's written into it when it's generated
+   * @param {Game} game
+   */
+  gamePage: (game) => ({
+    title: `${game.name} winning numbers, odds and statistics | Lotto Stats`,
+    description: pageDescription(game),
+    ogTitle: `${game.name} winning numbers, odds and statistics`,
+    imageAlt: `${game.name}: winning numbers, odds, statistics and a draw simulator`,
+    gamesNav: 'Games',
+    yourNumbersNav: 'Your numbers',
+    simulatorNav: 'Simulator',
+    statisticsNav: 'Statistics',
+    atlanticNav: 'Atlantic winners',
+    faqNav: 'FAQ',
+    heading: `${game.name} winning numbers`,
+    intro: `The latest results, the odds and statistics for ${game.name}, drawn every ${game.drawDays}.`,
+    loadingLatest: 'Loading the latest draw…',
+    yourNumbersHeading: `Check your ${game.name} numbers`,
+    yourNumbersIntro: `${game.description} Pick your numbers or use Quick Pick. They’re used by the ticket check, the checker below and the simulator, and saved in this browser for your next visit.`,
+    quickPick: 'Quick Pick',
+    clear: 'Clear',
+    numbersGroup: `Numbers 1 to ${game.maxNumber}`,
+    ticketHeading: 'Check a ticket',
+    ticketNote: 'Pick the numbers on your ticket above, then choose the draw date printed on it. If your ticket has more than one set of numbers, check each one in turn.',
+    drawDate: 'Draw date',
+    loadingDraws: 'Loading past draws…',
+    disclaimer: 'Unofficial. Always check your ticket with Atlantic Lottery or a retailer.',
+    pastDrawsHeading: 'How would they have done in past draws?',
+    simulatorHeading: `${game.name} draw simulator`,
+    simulatorIntro: `Plays your numbers in simulated ${game.name} draws, as fast as your device can, until you stop it or they win the jackpot. How long would you have to play to win?`,
+    sharedNotice: 'These numbers came from a shared link.',
+    useMyNumbers: 'Use my own numbers',
+    start: 'Start',
+    reset: 'Reset',
+    share: 'Share',
+    drawsPlayed: 'draws played',
+    yearsPlayed: `years of playing every ${game.drawDays}`,
+    oddsHeading: `Odds of winning each ${game.name} prize`,
+    prize: 'Prize',
+    timesWon: 'Times won',
+    oddsPerDraw: 'Odds per draw',
+    statisticsHeading: `${game.name} statistics`,
+    frequencyHeading: `How often each ${game.name} number was drawn`,
+    drawsToCount: 'Draws to count',
+    mainDraw: 'Main draw',
+    extraDraws: game.extraDrawsLabel || 'Extra draws',
+    allDraws: 'All',
+    yourNumbersLegend: 'Your numbers',
+    prizesHeading: game.region === 'atlantic' ? `${game.name} prizes won` : `${game.name} prizes won across Canada`,
+    winners: 'Winners',
+    perDraw: 'Per draw',
+    averagePrize: 'Average prize',
+    totalPaid: 'Total paid',
+    atlanticHeading: `${game.name} winners in Atlantic Canada`,
+    atlanticIntro: `${game.name} prizes won in New Brunswick, Nova Scotia, Prince Edward Island and Newfoundland and Labrador.`,
+    faqHeading: `${game.name} FAQ`
+  }),
+
+  /**
+   * Explains which of a game's prizes the checkers can't check, if any
+   * @param {Game} game
+   * @returns {string | null}
+   */
+  checkerNote: (game) => {
+    if (!game.selectionDraws.length) return null
+
+    const draws = list(game.selectionDraws.map(kind => kind.drawNamePlural))
+    return `${draws.charAt(0).toUpperCase()}${draws.slice(1)} are won by the selection number printed on a ticket, so they aren’t checked here.`
+  },
+
+  /**
+   * Every question and answer on a game's page
+   * @param {Game} game
+   * @returns {FaqItem[]}
+   */
+  faq: (game) => {
+    const { name, pickCount, maxNumber, bonus, bonusName } = game
+    const bonusDraw = bonus.kind === 'separate'
+      ? `a ${bonusName} from 1 to ${bonus.maxNumber}`
+      : `a bonus number from the ${maxNumber - pickCount} that remain`
+    const ways = `the number of different ways to choose ${pickCount} numbers from ${maxNumber}${bonus.kind === 'separate' ? `, times the ${bonus.maxNumber} possible ${game.bonusNamePlural}` : ''}`
+
+    return [
+      {
+        question: 'Where do the results come from?',
+        answer: 'From Atlantic Lottery’s public winning numbers API, through an open-source proxy that makes it usable from a web page. Atlantic Lottery only provides recent draws, so the statistics cover those draws rather than each game’s whole history.'
+      },
+      ...game.faq,
+      {
+        question: `How does the ${name} simulator work?`,
+        answer: `For each simulated draw it picks ${pickCount} random numbers from 1 to ${maxNumber}, plus ${bonusDraw}, the same way the real draw works. It runs in a background thread (a Web Worker), so it can simulate millions of draws a second without slowing down the page. It then compares them with your numbers and counts the prizes you’d have won. The odds in its table are calculated exactly, so you can compare them with what the simulation actually produced.`
+      },
+      {
+        question: `What are the odds of winning the ${name} jackpot?`,
+        answer: `With one set of numbers, ${jackpotOdds(game)}: ${ways}. Run the simulator for a while to get a feel for how long that is.`
+      },
+      {
+        question: 'Can the statistics help me pick winning numbers?',
+        answer: 'No. Every draw is random and independent, so a number that came up often recently is no more or less likely to come up next time. “Hot” and “cold” numbers describe the past, not the future.'
+      },
+      {
+        question: 'Is this an official Atlantic Lottery site?',
+        answer: 'No. It’s an unofficial project and isn’t affiliated with or endorsed by Atlantic Lottery. Always check your tickets with Atlantic Lottery or a retailer.'
+      }
+    ]
+  },
+
+  errors: {
+    unreachable: 'The lottery results server could not be reached. Please try again later.',
+    /** @param {number} status */
+    server: (status) => `The lottery results server returned an error (${status}).`,
+    unknown: 'Something went wrong.'
+  },
+
+  /**
+   * @param {Game} game
+   * @param {number} count
+   * @param {string} from The first draw's date
+   * @param {string} to The last draw's date
+   */
+  statisticsIntro: (game, count, from, to) => `Based on the ${formatCount(count)} ${game.name} draws Atlantic Lottery has results for, from ${from} to ${to}.`,
+
+  latest: {
+    /** @param {string} date */
+    latestDraw: (date) => `Latest draw · ${date}`,
+    /** @param {string} date */
+    nextDraw: (date) => `Next draw · ${date}`,
+    /** @param {string} timeUntil e.g. '2 days, 5 hours' */
+    countdown: (timeUntil) => `In ${timeUntil}`,
+    drawClosed: 'Draw closed. The results will be here once they’re published.',
+    /** @param {{ kind: PrizeDrawType, count: number, prizes: string }[]} prizeDraws prizes, e.g. '$100,000' */
+    prizeDraws: (prizeDraws) => `Plus ${list(prizeDraws.map(({ kind, count, prizes }) => `${drawCount(kind, count)} of ${prizes}`))}`,
+    /** @param {string} lowest @param {string} highest */
+    prizeRange: (lowest, highest) => `${lowest} to ${highest}`,
+    classicJackpot: 'Classic jackpot',
+    goldBallJackpot: 'Gold Ball jackpot',
+    /** @param {number} balls */
+    goldBallOdds: (balls) => `1 gold ball among ${formatCount(balls)}`,
+    topPrize: 'top prize',
+    jackpot: 'jackpot'
+  },
+
+  picker: {
+    /** @param {Game} game @param {number} numbers @param {boolean} bonus */
+    remaining: (game, numbers, bonus) => {
+      const parts = [
+        numbers > 0 && `${numbers} more ${numbers === 1 ? 'number' : 'numbers'}`,
+        bonus && `a ${game.bonusName}`
+      ].filter(part => typeof part === 'string')
+
+      return parts.length ? `Pick ${list(parts)}` : 'All picked'
+    }
+  },
+
+  ticket: {
+    /** @param {Game} game */
+    pickNumbers: (game) => `Pick ${allNumbers(game)} from your ticket above to check it.`,
+    matchedLabel: 'matched',
+    wonBefore: 'This ticket won the ',
+    wonAfter: ' prize: ',
+    /** @param {Game} game @param {number} matches @param {boolean} bonus */
+    noPrize: (game, matches, bonus) => {
+      const numbers = matches ? `${formatCount(matches)} of your ${formatCount(game.pickCount)} numbers matched` : 'none of your numbers matched'
+      const bonusMatch = game.bonus.kind === 'separate'
+        ? (matches ? `, and so did your ${game.bonusName}` : `, but your ${game.bonusName} did`)
+        : (matches ? ', and another matched the bonus number' : ', but one matched the bonus number')
+      return `No prize in the main draw: ${numbers}${bonus ? bonusMatch : ''}.`
+    },
+    /** @param {readonly string[]} labels */
+    alsoWon: (labels) => `It also won ${list(labels)}: `,
+    /** @param {{ kind: PrizeDrawType, count: number }[]} extraDraws */
+    noExtras: (extraDraws) => `It didn’t match any of the ${list(extraDraws.map(({ kind, count }) => drawCount(kind, count)))}.`
+  },
+
+  checker: {
+    /** @param {number} count @param {string} from @param {string} to */
+    period: (count, from, to) => `the last ${formatCount(count)} draws (${from} to ${to})`,
+    /** @param {Game} game @param {string} period */
+    pickNumbers: (game, period) => `Pick ${allNumbers(game)} to see what they would have won in ${period}.`,
+    /** @param {string} period @param {number} best */
+    noWins: (period, best) => `Playing these numbers in ${period} wouldn’t have won anything. The most that matched in one draw was ${best}.`,
+    /** @param {string} period */
+    wonIntro: (period) => `Playing these numbers in ${period} would have won `,
+    /** @param {number} count @param {string} total */
+    wonTotal: (count, total) => `${formatCount(count)} ${count === 1 ? 'prize' : 'prizes'} worth ${total}`,
+    draw: 'Draw',
+    prize: 'Prize',
+    amount: 'Amount',
+    /** @param {readonly string[]} labels */
+    prizes: (labels) => labels.join(' and ')
+  },
+
+  simulator: {
+    start: 'Start',
+    stop: 'Stop',
+    resume: 'Resume',
+    share: 'Share',
+    copied: 'Copied',
+    copiedMessage: 'Copied your result and a link to it. Paste it anywhere to share it.',
+    paused: 'Paused.',
+    noNumbers: 'No numbers picked yet',
+    /** @param {Game} game */
+    pickNumbers: (game) => `Pick ${allNumbers(game)} above to start.`,
+    /** @param {Game} game @param {number} draws */
+    jackpot: (game, draws) => `Jackpot! It took ${formatCount(draws)} draws: about ${formatCount(Math.round(draws / game.drawsPerYear))} years of playing every ${game.drawDays}. Reset to play again.`,
+    unsupported: 'The simulator couldn’t run in this browser. Please try a current version of Chrome, Edge, Firefox or Safari.',
+    /** @param {string} text */
+    copyThis: (text) => `Copy this to share it: ${text}`,
+
+    /**
+     * The message shared with a simulator result
+     * @param {Game} game
+     * @param {SimulationResults} results
+     * @returns {string}
+     */
+    shareText: (game, results) => {
+      const played = `${formatCount(results.draws)} simulated ${game.name} draws, about ${formatYears(results.draws / game.drawsPerYear)} years of playing every ${game.drawDays}`
+
+      if (results.jackpot) return `My numbers won the ${game.name} jackpot after ${played}. How long would yours take?`
+
+      const best = results.wins.findIndex(wins => wins > 0)
+      if (best === -1) return `I played my numbers in ${played}, and didn’t win a single prize. How would yours do?`
+
+      return `I played my numbers in ${played}. The best prize they won was ${game.tiers[best].label}. How would yours do?`
+    }
+  },
+
+  statistics: {
+    /** @param {number} number @param {number} count */
+    drawn: (number, count) => `${number}: drawn ${formatCount(count)} ${count === 1 ? 'time' : 'times'}`,
+    mostOften: 'Drawn most often',
+    leastOften: 'Drawn least often',
+    total: 'Total'
+  },
+
+  atlantic: {
+    none: 'No large prizes have been won in Atlantic Canada in these draws.',
+    draw: 'Draw',
+    prize: 'Prize',
+    amount: 'Amount',
+    soldIn: 'Sold in',
+    /** @param {string} label */
+    jackpot: (label) => `Jackpot (${label})`,
+    /** @param {number} count */
+    winners: (count) => ` (${formatCount(count)} winners)`
+  },
+
+  /** For the preview images shown with shared links */
+  ogImage: {
+    eyebrow: 'UNOFFICIAL · ATLANTIC CANADA',
+    homeSubtitle: 'Lottery results, odds and statistics for Atlantic Canada',
+    homeFact: 'Plus a draw simulator',
+    gameSubtitle: 'Winning numbers, odds, statistics and a draw simulator',
+    /** @param {string} odds */
+    jackpotOdds: (odds) => `Jackpot odds: <strong>${odds}</strong>`
+  }
+}
+
+/** @typedef {typeof EN} Text */

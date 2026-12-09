@@ -1,0 +1,147 @@
+import assert from 'node:assert/strict'
+import { afterEach, describe, it } from 'node:test'
+import { GAMES, localizeGame } from '../public/js/games.js'
+import { EN } from '../public/js/text/en.js'
+import { FR } from '../public/js/text/fr.js'
+import { setLanguage } from '../public/js/text.js'
+import { ATLANTIC_49, DAILY_GRAND, LOTTO_649, LOTTO_MAX } from './fixtures.js'
+
+const NBSP = ' '
+
+describe('English text', () => {
+  it('joins lists with a final "and"', () => {
+    assert.equal(EN.list([]), '')
+    assert.equal(EN.list(['A']), 'A')
+    assert.equal(EN.list(['A', 'B', 'C']), 'A, B and C')
+  })
+
+  it('mentions a bonus number only when the player picks one', () => {
+    assert.equal(EN.allNumbers(LOTTO_MAX), 'all 7 numbers')
+    assert.equal(EN.allNumbers(DAILY_GRAND), 'all 5 numbers and a Grand Number')
+  })
+
+  it("leads each game page's title with the game's name", () => {
+    assert.equal(EN.gamePage(LOTTO_649).title, 'Lotto 6/49 winning numbers, odds and statistics | Lotto Stats')
+  })
+
+  it('gives the jackpot odds for one set of numbers', () => {
+    assert.equal(EN.jackpotOdds(LOTTO_649), '1 in 13,983,816')
+    // A $5 Lotto Max play has three sets, so its published odds are a third of this: 1 in 44,594,853
+    assert.equal(EN.jackpotOdds(LOTTO_MAX), '1 in 133,784,560')
+    assert.equal(EN.jackpotOdds(DAILY_GRAND), '1 in 13,348,188')
+  })
+
+  it("notes the draws the checkers can't check, capitalizing only the first word", () => {
+    assert.equal(EN.checkerNote(LOTTO_MAX), null)
+    assert.equal(EN.checkerNote(LOTTO_649), 'Gold Ball draws and extra guaranteed prizes are won by the selection number printed on a ticket, so they aren’t checked here.')
+    assert.equal(EN.checkerNote(ATLANTIC_49), 'Guaranteed prizes are won by the selection number printed on a ticket, so they aren’t checked here.')
+  })
+
+  it("puts each game's own questions among the ones every game has", () => {
+    for (const game of GAMES) {
+      const questions = EN.faq(game).map(item => item.question)
+      assert.deepEqual(questions, [
+        'Where do the results come from?',
+        ...game.faq.map(item => item.question),
+        `How does the ${game.name} simulator work?`,
+        `What are the odds of winning the ${game.name} jackpot?`,
+        'Can the statistics help me pick winning numbers?',
+        'Is this an official Atlantic Lottery site?'
+      ])
+    }
+  })
+
+  it('describes how the bonus number is drawn', () => {
+    const faq = EN.faq(DAILY_GRAND)
+    assert.match(faq[3].answer, /plus a Grand Number from 1 to 7,/)
+    assert.match(faq[4].answer, /1 in 13,348,188: .* times the 7 possible Grand Numbers\./)
+    assert.match(EN.faq(LOTTO_649)[3].answer, /plus a bonus number from the 43 that remain,/)
+  })
+
+  it('says how close a ticket came when it won nothing', () => {
+    assert.equal(EN.ticket.noPrize(LOTTO_MAX, 0, true), 'No prize in the main draw: none of your numbers matched, but one matched the bonus number.')
+    assert.equal(EN.ticket.noPrize(LOTTO_MAX, 2, true), 'No prize in the main draw: 2 of your 7 numbers matched, and another matched the bonus number.')
+    assert.equal(EN.ticket.noPrize(DAILY_GRAND, 1, false), 'No prize in the main draw: 1 of your 5 numbers matched.')
+    assert.equal(EN.ticket.noPrize(DAILY_GRAND, 1, true), 'No prize in the main draw: 1 of your 5 numbers matched, and so did your Grand Number.')
+  })
+
+  it("says what's left to pick", () => {
+    assert.equal(EN.picker.remaining(DAILY_GRAND, 3, true), 'Pick 3 more numbers and a Grand Number')
+    assert.equal(EN.picker.remaining(LOTTO_MAX, 1, false), 'Pick 1 more number')
+    assert.equal(EN.picker.remaining(LOTTO_MAX, 0, false), 'All picked')
+  })
+})
+
+describe('simulator share text', () => {
+  /**
+   * Lotto Max results, with wins at the given prize levels
+   * @param {number} draws
+   * @param {Record<number, number>} wins Wins by tier index
+   * @param {boolean} [jackpot]
+   */
+  const results = (draws, wins, jackpot = false) => ({ draws, wins: LOTTO_MAX.tiers.map((_, i) => wins[i] ?? 0), jackpot })
+
+  it('names the best prize won', () => {
+    assert.equal(
+      EN.simulator.shareText(LOTTO_MAX, results(52_000, { 3: 1, 6: 40, 8: 900 })),
+      'I played my numbers in 52,000 simulated Lotto Max draws, about 500 years of playing every Tuesday and Friday. The best prize they won was 5/7 + Bonus. How would yours do?'
+    )
+  })
+
+  it('says when nothing was won', () => {
+    assert.equal(
+      EN.simulator.shareText(LOTTO_MAX, results(26, {})),
+      'I played my numbers in 26 simulated Lotto Max draws, about 0.3 years of playing every Tuesday and Friday, and didn’t win a single prize. How would yours do?'
+    )
+  })
+
+  it('celebrates the jackpot', () => {
+    assert.equal(
+      EN.simulator.shareText(LOTTO_MAX, results(104_000_000, { 0: 1 }, true)),
+      'My numbers won the Lotto Max jackpot after 104,000,000 simulated Lotto Max draws, about 1,000,000 years of playing every Tuesday and Friday. How long would yours take?'
+    )
+  })
+})
+
+describe('French text', () => {
+  afterEach(() => setLanguage('en'))
+
+  it('has French text for every part of every game', () => {
+    for (const game of GAMES) {
+      const { french } = game
+      assert.equal(french.tierLabels.length, game.tiers.length, `${game.id} tier labels`)
+      assert.equal(french.extraDraws.length, game.extraDraws.length, `${game.id} extra draws`)
+      assert.equal(french.selectionDraws.length, game.selectionDraws.length, `${game.id} selection draws`)
+    }
+  })
+
+  it('puts the French text in place of the English, keeping the rules', () => {
+    const grandeVie = localizeGame(DAILY_GRAND, 'fr')
+
+    assert.equal(grandeVie.name, 'Grande Vie')
+    assert.equal(grandeVie.tiers[0].label, '5/5 + Grand Numéro')
+    assert.equal(grandeVie.tiers[0].type, DAILY_GRAND.tiers[0].type)
+    assert.deepEqual(grandeVie.bonus, DAILY_GRAND.bonus)
+    assert.equal(localizeGame(DAILY_GRAND, 'fr'), grandeVie, 'made once')
+    assert.equal(localizeGame(DAILY_GRAND, 'en'), DAILY_GRAND)
+  })
+
+  it('formats numbers and odds the French Canadian way', () => {
+    setLanguage('fr')
+    assert.match(FR.jackpotOdds(LOTTO_649), /^1 sur 13\s983\s816$/)
+  })
+
+  it('uses French grammar and punctuation', () => {
+    const lottoMax = localizeGame(LOTTO_MAX, 'fr')
+    const grandeVie = localizeGame(DAILY_GRAND, 'fr')
+
+    assert.equal(FR.list(['A', 'B', 'C']), 'A, B et C')
+    assert.equal(FR.gamePage(lottoMax).heading, 'Numéros gagnants du Lotto Max')
+    assert.equal(FR.gamePage(grandeVie).heading, 'Numéros gagnants de Grande Vie')
+    assert.equal(FR.allNumbers(grandeVie), 'les 5 numéros et un Grand Numéro')
+    assert.equal(FR.picker.remaining(grandeVie, 1, true), 'Choisissez 1 autre numéro et un Grand Numéro')
+    assert.equal(FR.ticket.wonAfter, `${NBSP}: `)
+    assert.equal(FR.ticket.noPrize(grandeVie, 0, true), `Aucun lot au tirage principal${NBSP}: aucun de vos numéros ne correspond, mais votre Grand Numéro, oui.`)
+    assert.equal(FR.checkerNote(localizeGame(LOTTO_649, 'fr')), 'Les tirages Boule d’or et lots garantis supplémentaires se gagnent avec le numéro de sélection imprimé sur un billet, donc ils ne sont pas vérifiés ici.')
+  })
+})

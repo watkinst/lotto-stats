@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr-CA" data-game="lotto-649">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Numéros gagnants du Lotto 6/49, probabilités et statistiques | Lotto Stats</title>
+  <meta name="description" content="Les derniers numéros gagnants du Lotto 6/49, les probabilités de gagner chaque lot, les numéros les plus et les moins tirés, les gagnants du Lotto 6/49 au Canada atlantique et un simulateur qui montre combien de temps vos numéros prendraient à gagner. Non officiel.">
+  <link rel="canonical" href="https://lottery.tdub.ca/fr/lotto-649/">
+  <link rel="alternate" hreflang="en-CA" href="https://lottery.tdub.ca/lotto-649/">
+  <link rel="alternate" hreflang="fr-CA" href="https://lottery.tdub.ca/fr/lotto-649/">
+  <link rel="alternate" hreflang="x-default" href="https://lottery.tdub.ca/lotto-649/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lotto Stats">
+  <meta property="og:title" content="Numéros gagnants du Lotto 6/49, probabilités et statistiques">
+  <meta property="og:description" content="Les derniers numéros gagnants du Lotto 6/49, les probabilités de gagner chaque lot, les numéros les plus et les moins tirés, les gagnants du Lotto 6/49 au Canada atlantique et un simulateur qui montre combien de temps vos numéros prendraient à gagner. Non officiel.">
+  <meta property="og:url" content="https://lottery.tdub.ca/fr/lotto-649/">
+  <meta property="og:image" content="https://lottery.tdub.ca/images/og/fr/lotto-649.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lotto 6/49 : numéros gagnants, probabilités, statistiques et simulateur de tirages">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:locale:alternate" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b1526">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <script type="module" src="../../js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../">Lotto <span>Stats</span></a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#your-numbers">Vos numéros</a>
+        <a href="#simulator">Simulateur</a>
+        <a href="#statistics">Statistiques</a>
+        <a href="#atlantic-winners">Gagnants de l’Atlantique</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav class="language-switch" aria-label="Langue">
+        <a href="../../lotto-649/" lang="en-CA" hreflang="en-CA">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="latest-heading">
+      <div class="container">
+        <nav class="game-tabs" aria-label="Jeux">
+          <a class="game-tabs__tab" href="../lotto-max/">Lotto Max</a>
+          <a class="game-tabs__tab" href="../lotto-649/" aria-current="page">Lotto 6/49</a>
+          <a class="game-tabs__tab" href="../daily-grand/">Grande Vie</a>
+          <a class="game-tabs__tab" href="../atlantic-49/">Atlantic 49</a>
+        </nav>
+        <h1 id="latest-heading" class="hero__title">Numéros gagnants du Lotto 6/49</h1>
+        <p class="hero__intro">Les derniers résultats, les probabilités et les statistiques du Lotto 6/49, dont les tirages ont lieu chaque mercredi et samedi.</p>
+        <div id="latest-draw" aria-live="polite">
+          <p class="status">Chargement du dernier tirage…</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ad-slot ad-slot--band container" data-ad-spot="top" data-ad-size="leaderboard" aria-label="Advertisement" hidden>
+      <p class="ad-slot__label">Publicité</p>
+    </aside>
+
+    <section id="your-numbers" class="section" aria-labelledby="your-numbers-heading">
+      <div class="container">
+        <h2 id="your-numbers-heading">Vérifiez vos numéros du Lotto 6/49</h2>
+        <p class="section__intro">Choisissez 6 numéros de 1 à 49 pour le tirage classique. Un numéro complémentaire est tiré parmi les autres et compte pour certains lots inférieurs. Choisissez vos numéros ou utilisez la Mise-éclair. Ils servent à la vérification de billet, à la vérification ci-dessous et au simulateur, et sont enregistrés dans ce navigateur pour votre prochaine visite.</p>
+
+        <div class="card">
+          <div class="picker-header">
+            <div id="pick-summary" class="pick-summary" aria-live="polite"></div>
+            <div class="button-row">
+              <button type="button" id="quick-pick" class="button button--primary">Mise-éclair</button>
+              <button type="button" id="clear-picks" class="button">Effacer</button>
+            </div>
+          </div>
+          <div id="picker" class="picker" role="group" aria-label="Numéros de 1 à 49"></div>
+          <div id="bonus-picker-section" class="picker-bonus" hidden>
+            <h3 id="bonus-picker-heading" class="picker-bonus__heading">numéro complémentaire</h3>
+            <div id="bonus-picker" class="picker" role="group" aria-labelledby="bonus-picker-heading"></div>
+          </div>
+        </div>
+
+        <h3>Vérifier un billet</h3>
+        <p class="section__note">Choisissez ci-dessus les numéros de votre billet, puis la date du tirage qui y est imprimée. Si votre billet comporte plusieurs sélections de numéros, vérifiez-les une à la fois.</p>
+        <div class="card ticket">
+          <label class="ticket__date">
+            <span>Date du tirage</span>
+            <select id="ticket-date" class="select" disabled>
+              <option>Chargement des tirages passés…</option>
+            </select>
+          </label>
+          <div id="ticket-result" class="ticket__result" aria-live="polite"></div>
+          <p class="ticket__disclaimer">Non officiel. Vérifiez toujours votre billet auprès de la Société des loteries de l’Atlantique ou d’un détaillant.</p>
+        </div>
+
+        <h3>Qu’auraient-ils gagné aux tirages passés?</h3>
+        <p class="section__intro">Les tirages Boule d’or et lots garantis supplémentaires se gagnent avec le numéro de sélection imprimé sur un billet, donc ils ne sont pas vérifiés ici.</p>
+        <div id="checker" aria-live="polite">
+          <p class="status">Chargement des tirages passés…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section section--alt" aria-labelledby="simulator-heading">
+      <div class="container">
+        <h2 id="simulator-heading">Simulateur de tirages du Lotto 6/49</h2>
+        <p class="section__intro">Joue vos numéros à des tirages du Lotto 6/49 simulés, aussi vite que votre appareil le permet, jusqu’à ce que vous l’arrêtiez ou qu’ils gagnent le gros lot. Combien de temps faudrait-il jouer pour gagner?</p>
+
+        <div class="card simulator">
+          <div id="shared-notice" class="notice" hidden>
+            <p>Ces numéros viennent d’un lien partagé.</p>
+            <button type="button" id="restore-picks" class="button" hidden>Utiliser mes numéros</button>
+          </div>
+
+          <div class="simulator__controls">
+            <div id="sim-picks" class="balls"></div>
+            <div class="button-row">
+              <button type="button" id="sim-toggle" class="button button--primary">Démarrer</button>
+              <button type="button" id="sim-reset" class="button">Réinitialiser</button>
+              <button type="button" id="sim-share" class="button" hidden>Partager</button>
+            </div>
+          </div>
+
+          <div class="simulator__totals">
+            <div class="stat">
+              <span class="stat__value" id="sim-draws">0</span>
+              <span class="stat__label">tirages joués</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="sim-years">0</span>
+              <span class="stat__label">ans à jouer chaque mercredi et samedi</span>
+            </div>
+          </div>
+
+          <p id="sim-message" class="simulator__message" role="status"></p>
+
+          <h3 class="simulator__odds-heading">Probabilité de gagner chaque lot du Lotto 6/49</h3>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr><th scope="col">Lot</th><th scope="col" class="numeric">Fois gagné</th><th scope="col" class="numeric">Probabilité par tirage</th></tr>
+              </thead>
+              <tbody id="sim-results"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="statistics" class="section" aria-labelledby="statistics-heading">
+      <div class="container">
+        <h2 id="statistics-heading">Statistiques du Lotto 6/49</h2>
+        <p class="section__intro" id="statistics-intro">Chargement des tirages passés…</p>
+
+        <div class="card">
+          <div class="card__header">
+            <h3>Combien de fois chaque numéro du Lotto 6/49 a été tiré</h3>
+            <div id="frequency-source" class="segmented" role="radiogroup" aria-label="Tirages à compter" hidden>
+              <label><input type="radio" name="frequency-source" value="main" checked> Tirage principal</label>
+              <label><input type="radio" name="frequency-source" value="extra"> Tirages supplémentaires</label>
+              <label><input type="radio" name="frequency-source" value="all"> Tous</label>
+            </div>
+          </div>
+          <div id="frequency-chart" class="frequency-chart"></div>
+          <p class="legend"><span class="legend__swatch legend__swatch--picked"></span> Vos numéros</p>
+          <div id="hot-cold" class="hot-cold"></div>
+        </div>
+
+        <div class="card">
+          <h3>Lots du Lotto 6/49 gagnés au Canada</h3>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Lot</th>
+                  <th scope="col" class="numeric">Gagnants</th>
+                  <th scope="col" class="numeric">Par tirage</th>
+                  <th scope="col" class="numeric">Lot moyen</th>
+                  <th scope="col" class="numeric">Total versé</th>
+                </tr>
+              </thead>
+              <tbody id="prize-rows"></tbody>
+              <tfoot id="prize-totals"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <aside class="ad-slot ad-slot--section" data-ad-spot="middle" data-ad-size="leaderboard" aria-label="Advertisement" hidden>
+          <p class="ad-slot__label">Publicité</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="atlantic-winners" class="section section--alt" aria-labelledby="atlantic-heading">
+      <div class="container">
+        <h2 id="atlantic-heading">Gagnants du Lotto 6/49 au Canada atlantique</h2>
+        <p class="section__intro">Lots du Lotto 6/49 gagnés au Nouveau-Brunswick, en Nouvelle-Écosse, à l’Île-du-Prince-Édouard et à Terre-Neuve-et-Labrador.</p>
+        <div id="atlantic-list" class="card">
+          <p class="status">Chargement des tirages passés…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container faq-layout">
+        <div class="faq-layout__main">
+          <h2 id="faq-heading">FAQ du Lotto 6/49</h2>
+
+          <details>
+            <summary>D’où viennent les résultats?</summary>
+            <p>De l’API publique des numéros gagnants de la Société des loteries de l’Atlantique, par l’intermédiaire d’un proxy à code source ouvert qui permet de l’utiliser à partir d’une page Web. La Société des loteries de l’Atlantique ne fournit que les tirages récents, donc les statistiques portent sur ces tirages plutôt que sur toute l’histoire de chaque jeu.</p>
+          </details>
+
+          <details>
+            <summary>Qu’est-ce que le tirage Boule d’or?</summary>
+            <p>Chaque billet de Lotto 6/49 reçoit aussi un numéro de sélection pour le tirage Boule d’or, qui fait gagner soit 1 000 000 $ (une boule blanche), soit le gros lot de la Boule d’or (la boule d’or). Chaque boule blanche tirée est retirée du tirage suivant, si bien que les chances de la boule d’or augmentent jusqu’à ce qu’elle soit tirée. Comme ce tirage se gagne avec le numéro de sélection et non avec vos numéros, la vérification et le simulateur n’en tiennent pas compte, mais il est inclus dans les statistiques des lots et les gagnants de l’Atlantique.</p>
+          </details>
+
+          <details>
+            <summary>Que sont les lots garantis supplémentaires?</summary>
+            <p>Des lots de 10 000 $ à 100 000 $ parfois ajoutés à un tirage, qui se gagnent aussi avec le numéro de sélection d’un billet.</p>
+          </details>
+
+          <details>
+            <summary>Comment fonctionne le simulateur du Lotto 6/49?</summary>
+            <p>Pour chaque tirage simulé, il choisit 6 numéros au hasard de 1 à 49, plus un numéro complémentaire parmi les 43 qui restent, de la même façon que le vrai tirage. Il fonctionne dans un fil d’exécution en arrière-plan (un Web Worker), ce qui lui permet de simuler des millions de tirages par seconde sans ralentir la page. Il compare ensuite ces tirages à vos numéros et compte les lots que vous auriez gagnés. Les probabilités de son tableau sont calculées exactement, pour que vous puissiez les comparer à ce que la simulation a vraiment donné.</p>
+          </details>
+
+          <details>
+            <summary>Quelle est la probabilité de gagner le gros lot du Lotto 6/49?</summary>
+            <p>Avec une sélection de numéros, 1 sur 13 983 816 : le nombre de façons différentes de choisir 6 numéros parmi 49. Laissez tourner le simulateur un moment pour vous faire une idée de ce que ça représente.</p>
+          </details>
+
+          <details>
+            <summary>Les statistiques peuvent-elles m’aider à choisir des numéros gagnants?</summary>
+            <p>Non. Chaque tirage est aléatoire et indépendant, donc un numéro sorti souvent récemment n’a ni plus ni moins de chances de sortir la prochaine fois. Les numéros « chauds » et « froids » décrivent le passé, pas l’avenir.</p>
+          </details>
+
+          <details>
+            <summary>Ce site est-il un site officiel de la Société des loteries de l’Atlantique?</summary>
+            <p>Non. C’est un projet non officiel, qui n’est ni affilié à la Société des loteries de l’Atlantique, ni approuvé par elle. Vérifiez toujours vos billets auprès de la Société des loteries de l’Atlantique ou d’un détaillant.</p>
+          </details>
+        </div>
+
+        <aside class="ad-slot ad-slot--faq" data-ad-spot="faq" data-ad-size="rectangle" aria-label="Advertisement" hidden>
+          <p class="ad-slot__label">Publicité</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Résultats, statistiques et probabilités non officiels des loteries vendues au Canada atlantique. Ni affilié à la Société des loteries de l’Atlantique, ni approuvé par elle. Jouez de façon responsable.</p>
+      <p>
+        <a href="../../fr/confidentialite.html">Politique de confidentialité</a> ·
+        <a href="https://github.com/watkinst/lotto-stats">Code source</a> ·
+        <a href="https://github.com/watkinst/atlantic-lottery-node-proxy-server">Proxy de l’API de la Société des loteries de l’Atlantique</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

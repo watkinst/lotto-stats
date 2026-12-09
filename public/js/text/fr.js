@@ -1,0 +1,311 @@
+// The site's text in French. It must have every key en.js has, which the type check enforces.
+//
+// Canadian French typography: a non-breaking space ( ) before a colon and in “ ” quotes, and no space before
+// ? ! or ;. Game names take their article from games.js (e.g. 'du Lotto Max', 'de Grande Vie').
+/** @import { Game, PrizeDrawType } from '../games.js' */
+/** @import { SimulationResults } from '../simulation.js' */
+/** @import { Text } from './en.js' */
+import { formatCount, formatOdds, formatYears } from '../format.js'
+import { tierProbability } from '../lotto.js'
+
+const NBSP = ' '
+const ALC = 'la Société des loteries de l’Atlantique'
+
+/**
+ * Joins words into a list
+ * @param {readonly string[]} words
+ * @returns {string} e.g. 'A, B et C'
+ */
+const list = (words) => words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} et ${words.at(-1)}`
+
+/**
+ * Counts draws of one kind
+ * @param {PrizeDrawType} kind
+ * @param {number} count
+ * @returns {string} e.g. '6 tirages Maxmillions'
+ */
+const drawCount = (kind, count) => `${formatCount(count)} ${count === 1 ? kind.drawName : kind.drawNamePlural}`
+
+/**
+ * The bonus number with its article
+ * @param {Game} game
+ * @param {'un' | 'le'} article
+ * @returns {string} e.g. 'un Grand Numéro' or 'le numéro complémentaire'
+ */
+const bonus = (game, article) => `${article} ${game.bonusName}`
+
+/**
+ * @param {Game} game
+ * @returns {string} e.g. 'les 5 numéros et un Grand Numéro'
+ */
+const allNumbers = (game) => `les ${game.pickCount} numéros${game.bonus.kind === 'separate' ? ` et ${bonus(game, 'un')}` : ''}`
+
+/**
+ * @param {Game} game
+ * @returns {string} e.g. '1 sur 13 983 816'
+ */
+const jackpotOdds = (game) => formatOdds(tierProbability(game, game.tiers[0]))
+
+/**
+ * @param {Game} game
+ * @returns {string} e.g. 'du Lotto Max'
+ */
+const of = (game) => game.french.of
+
+/**
+ * @param {Game} game
+ * @returns {string}
+ */
+const pageDescription = (game) => `Les derniers numéros gagnants ${of(game)}, les probabilités de gagner chaque lot, les numéros les plus et les moins tirés, les gagnants ${of(game)} au Canada atlantique et un simulateur qui montre combien de temps vos numéros prendraient à gagner. Non officiel.`
+
+/** @type {Text} */
+export const FR = {
+  language: 'Français',
+  siteName: 'Lotto Stats',
+  tagline: 'Résultats, statistiques et probabilités non officiels des loteries vendues au Canada atlantique',
+  list,
+  allNumbers,
+  jackpotOdds,
+
+  page: {
+    skipLink: 'Aller au contenu',
+    sectionsNav: 'Sections',
+    languageNav: 'Langue',
+    notAffiliated: `Ni affilié à ${ALC}, ni approuvé par elle. Jouez de façon responsable.`,
+    privacyPolicy: 'Politique de confidentialité',
+    privacyPath: 'confidentialite.html',
+    sourceCode: 'Code source',
+    proxy: 'Proxy de l’API de la Société des loteries de l’Atlantique',
+    advertisement: 'Publicité',
+    ogLocale: 'fr_CA'
+  },
+
+  home: {
+    title: `Lotto Stats${NBSP}: résultats, probabilités et statistiques de loterie au Canada atlantique`,
+    description: (games) => `Résultats, statistiques et probabilités non officiels des loteries vendues au Canada atlantique${NBSP}: les derniers numéros gagnants ${list(games.map(game => game.name))}, les probabilités de gagner, les statistiques des numéros, les gagnants du Canada atlantique et un simulateur de tirages.`,
+    imageAlt: `Lotto Stats${NBSP}: résultats, probabilités et statistiques de loterie au Canada atlantique`,
+    gamesNav: 'Jeux',
+    featuresNav: 'Ce que vous pouvez faire',
+    heading: 'Résultats, probabilités et statistiques de loterie au Canada atlantique',
+    intro: 'Résultats, statistiques et probabilités non officiels des loteries vendues au Canada atlantique. Comparez vos numéros aux tirages passés, voyez combien de fois chaque numéro sort et découvrez combien de temps un joueur simulé attendrait avant de gagner un gros lot.',
+    chooseGame: 'Choisissez un jeu',
+    drawn: 'Tirages',
+    jackpotOdds: 'Probabilité du gros lot',
+    gameLink: (game) => `Résultats, probabilités et statistiques ${of(game)}`,
+    features: [
+      { name: 'Voir les derniers numéros gagnants', description: 'Les numéros gagnants et le prochain gros lot, y compris les tirages supplémentaires comme les Maxmillions, les MaxPlus et le tirage Boule d’or du Lotto 6/49.' },
+      { name: 'Vérifier vos billets', description: 'Vérifiez un billet pour n’importe quel tirage récent, ou voyez ce que vos numéros auraient gagné à chacun des tirages dont la Société des loteries de l’Atlantique publie les résultats.' },
+      { name: 'Lancer le simulateur de tirages', description: 'Jouez vos numéros à des millions de tirages simulés jusqu’à ce qu’ils gagnent le gros lot, avec la probabilité exacte de chaque lot. Puis partagez le résultat.' },
+      { name: 'Explorer les statistiques', description: 'Combien de fois chaque numéro a été tiré, les numéros chauds et froids, les lots gagnés et les endroits du Canada atlantique où les plus gros ont été gagnés.' }
+    ],
+    responsibly: 'Chaque tirage est aléatoire, donc les statistiques décrivent le passé plutôt qu’elles ne prédisent l’avenir. Jouez de façon responsable.'
+  },
+
+  gamePage: (game) => ({
+    title: `Numéros gagnants ${of(game)}, probabilités et statistiques | Lotto Stats`,
+    description: pageDescription(game),
+    ogTitle: `Numéros gagnants ${of(game)}, probabilités et statistiques`,
+    imageAlt: `${game.name}${NBSP}: numéros gagnants, probabilités, statistiques et simulateur de tirages`,
+    gamesNav: 'Jeux',
+    yourNumbersNav: 'Vos numéros',
+    simulatorNav: 'Simulateur',
+    statisticsNav: 'Statistiques',
+    atlanticNav: 'Gagnants de l’Atlantique',
+    faqNav: 'FAQ',
+    heading: `Numéros gagnants ${of(game)}`,
+    intro: `Les derniers résultats, les probabilités et les statistiques ${of(game)}, dont les tirages ont lieu chaque ${game.drawDays}.`,
+    loadingLatest: 'Chargement du dernier tirage…',
+    yourNumbersHeading: `Vérifiez vos numéros ${of(game)}`,
+    yourNumbersIntro: `${game.description} Choisissez vos numéros ou utilisez la Mise-éclair. Ils servent à la vérification de billet, à la vérification ci-dessous et au simulateur, et sont enregistrés dans ce navigateur pour votre prochaine visite.`,
+    quickPick: 'Mise-éclair',
+    clear: 'Effacer',
+    numbersGroup: `Numéros de 1 à ${game.maxNumber}`,
+    ticketHeading: 'Vérifier un billet',
+    ticketNote: 'Choisissez ci-dessus les numéros de votre billet, puis la date du tirage qui y est imprimée. Si votre billet comporte plusieurs sélections de numéros, vérifiez-les une à la fois.',
+    drawDate: 'Date du tirage',
+    loadingDraws: 'Chargement des tirages passés…',
+    disclaimer: `Non officiel. Vérifiez toujours votre billet auprès de ${ALC} ou d’un détaillant.`,
+    pastDrawsHeading: 'Qu’auraient-ils gagné aux tirages passés?',
+    simulatorHeading: `Simulateur de tirages ${of(game)}`,
+    simulatorIntro: `Joue vos numéros à des tirages ${of(game)} simulés, aussi vite que votre appareil le permet, jusqu’à ce que vous l’arrêtiez ou qu’ils gagnent le gros lot. Combien de temps faudrait-il jouer pour gagner?`,
+    sharedNotice: 'Ces numéros viennent d’un lien partagé.',
+    useMyNumbers: 'Utiliser mes numéros',
+    start: 'Démarrer',
+    reset: 'Réinitialiser',
+    share: 'Partager',
+    drawsPlayed: 'tirages joués',
+    yearsPlayed: `ans à jouer chaque ${game.drawDays}`,
+    oddsHeading: `Probabilité de gagner chaque lot ${of(game)}`,
+    prize: 'Lot',
+    timesWon: 'Fois gagné',
+    oddsPerDraw: 'Probabilité par tirage',
+    statisticsHeading: `Statistiques ${of(game)}`,
+    frequencyHeading: `Combien de fois chaque numéro ${of(game)} a été tiré`,
+    drawsToCount: 'Tirages à compter',
+    mainDraw: 'Tirage principal',
+    extraDraws: game.extraDrawsLabel || 'Tirages supplémentaires',
+    allDraws: 'Tous',
+    yourNumbersLegend: 'Vos numéros',
+    prizesHeading: game.region === 'atlantic' ? `Lots ${of(game)} gagnés` : `Lots ${of(game)} gagnés au Canada`,
+    winners: 'Gagnants',
+    perDraw: 'Par tirage',
+    averagePrize: 'Lot moyen',
+    totalPaid: 'Total versé',
+    atlanticHeading: `Gagnants ${of(game)} au Canada atlantique`,
+    atlanticIntro: `Lots ${of(game)} gagnés au Nouveau-Brunswick, en Nouvelle-Écosse, à l’Île-du-Prince-Édouard et à Terre-Neuve-et-Labrador.`,
+    faqHeading: `FAQ ${of(game)}`
+  }),
+
+  checkerNote: (game) => {
+    if (!game.selectionDraws.length) return null
+
+    const draws = list(game.selectionDraws.map(kind => kind.drawNamePlural))
+    return `Les ${draws} se gagnent avec le numéro de sélection imprimé sur un billet, donc ils ne sont pas vérifiés ici.`
+  },
+
+  faq: (game) => {
+    const { pickCount, maxNumber, bonus: bonusRule } = game
+    const bonusDraw = bonusRule.kind === 'separate'
+      ? `${bonus(game, 'un')} de 1 à ${bonusRule.maxNumber}`
+      : `un numéro complémentaire parmi les ${maxNumber - pickCount} qui restent`
+    const ways = `le nombre de façons différentes de choisir ${pickCount} numéros parmi ${maxNumber}${bonusRule.kind === 'separate' ? `, multiplié par les ${bonusRule.maxNumber} ${game.bonusNamePlural} possibles` : ''}`
+
+    return [
+      {
+        question: 'D’où viennent les résultats?',
+        answer: `De l’API publique des numéros gagnants de ${ALC}, par l’intermédiaire d’un proxy à code source ouvert qui permet de l’utiliser à partir d’une page Web. ${ALC.charAt(0).toUpperCase()}${ALC.slice(1)} ne fournit que les tirages récents, donc les statistiques portent sur ces tirages plutôt que sur toute l’histoire de chaque jeu.`
+      },
+      ...game.faq,
+      {
+        question: `Comment fonctionne le simulateur ${of(game)}?`,
+        answer: `Pour chaque tirage simulé, il choisit ${pickCount} numéros au hasard de 1 à ${maxNumber}, plus ${bonusDraw}, de la même façon que le vrai tirage. Il fonctionne dans un fil d’exécution en arrière-plan (un Web Worker), ce qui lui permet de simuler des millions de tirages par seconde sans ralentir la page. Il compare ensuite ces tirages à vos numéros et compte les lots que vous auriez gagnés. Les probabilités de son tableau sont calculées exactement, pour que vous puissiez les comparer à ce que la simulation a vraiment donné.`
+      },
+      {
+        question: `Quelle est la probabilité de gagner le gros lot ${of(game)}?`,
+        answer: `Avec une sélection de numéros, ${jackpotOdds(game)}${NBSP}: ${ways}. Laissez tourner le simulateur un moment pour vous faire une idée de ce que ça représente.`
+      },
+      {
+        question: 'Les statistiques peuvent-elles m’aider à choisir des numéros gagnants?',
+        answer: `Non. Chaque tirage est aléatoire et indépendant, donc un numéro sorti souvent récemment n’a ni plus ni moins de chances de sortir la prochaine fois. Les numéros «${NBSP}chauds${NBSP}» et «${NBSP}froids${NBSP}» décrivent le passé, pas l’avenir.`
+      },
+      {
+        question: `Ce site est-il un site officiel de ${ALC}?`,
+        answer: `Non. C’est un projet non officiel, qui n’est ni affilié à ${ALC}, ni approuvé par elle. Vérifiez toujours vos billets auprès de ${ALC} ou d’un détaillant.`
+      }
+    ]
+  },
+
+  errors: {
+    unreachable: 'Le serveur des résultats de loterie est injoignable. Veuillez réessayer plus tard.',
+    server: (status) => `Le serveur des résultats de loterie a renvoyé une erreur (${status}).`,
+    unknown: 'Une erreur s’est produite.'
+  },
+
+  statisticsIntro: (game, count, from, to) => `D’après les ${formatCount(count)} tirages ${of(game)} dont ${ALC} publie les résultats, du ${from} au ${to}.`,
+
+  latest: {
+    latestDraw: (date) => `Dernier tirage · ${date}`,
+    nextDraw: (date) => `Prochain tirage · ${date}`,
+    countdown: (timeUntil) => `Dans ${timeUntil}`,
+    drawClosed: 'Tirage fermé. Les résultats seront ici dès leur publication.',
+    prizeDraws: (prizeDraws) => `En plus${NBSP}: ${list(prizeDraws.map(({ kind, count, prizes }) => `${drawCount(kind, count)} de ${prizes}`))}`,
+    prizeRange: (lowest, highest) => `${lowest} à ${highest}`,
+    classicJackpot: 'Gros lot du tirage classique',
+    goldBallJackpot: 'Gros lot de la Boule d’or',
+    goldBallOdds: (balls) => `1 boule d’or parmi ${formatCount(balls)}`,
+    topPrize: 'lot principal',
+    jackpot: 'gros lot'
+  },
+
+  picker: {
+    remaining: (game, numbers, needsBonus) => {
+      const parts = [
+        numbers > 0 && `${numbers} ${numbers === 1 ? 'autre numéro' : 'autres numéros'}`,
+        needsBonus && bonus(game, 'un')
+      ].filter(part => typeof part === 'string')
+
+      return parts.length ? `Choisissez ${list(parts)}` : 'Tout est choisi'
+    }
+  },
+
+  ticket: {
+    pickNumbers: (game) => `Choisissez ci-dessus ${allNumbers(game)} de votre billet pour le vérifier.`,
+    matchedLabel: 'correspondant',
+    wonBefore: 'Ce billet a gagné le lot ',
+    wonAfter: `${NBSP}: `,
+    noPrize: (game, matches, matchedBonus) => {
+      const numbers = matches
+        ? `${formatCount(matches)} de vos ${formatCount(game.pickCount)} numéros ${matches === 1 ? 'correspond' : 'correspondent'}`
+        : 'aucun de vos numéros ne correspond'
+      const bonusMatch = game.bonus.kind === 'separate'
+        ? (matches ? `, et votre ${game.bonusName} aussi` : `, mais votre ${game.bonusName}, oui`)
+        : (matches ? ', et un autre correspond au numéro complémentaire' : ', mais l’un d’eux correspond au numéro complémentaire')
+      return `Aucun lot au tirage principal${NBSP}: ${numbers}${matchedBonus ? bonusMatch : ''}.`
+    },
+    alsoWon: (labels) => `Il a aussi gagné ${list(labels)}${NBSP}: `,
+    noExtras: (extraDraws) => `Il ne correspond à aucun des ${list(extraDraws.map(({ kind, count }) => drawCount(kind, count)))}.`
+  },
+
+  checker: {
+    period: (count, from, to) => `les ${formatCount(count)} derniers tirages (du ${from} au ${to})`,
+    pickNumbers: (game, period) => `Choisissez ${allNumbers(game)} pour voir ce qu’ils auraient gagné dans ${period}.`,
+    noWins: (period, best) => `Ces numéros n’auraient rien gagné dans ${period}. Le plus grand nombre de numéros correspondants à un même tirage était ${best}.`,
+    wonIntro: (period) => `Ces numéros auraient gagné, dans ${period}, `,
+    wonTotal: (count, total) => `${formatCount(count)} ${count === 1 ? 'lot' : 'lots'} d’une valeur de ${total}`,
+    draw: 'Tirage',
+    prize: 'Lot',
+    amount: 'Montant',
+    prizes: (labels) => labels.join(' et ')
+  },
+
+  simulator: {
+    start: 'Démarrer',
+    stop: 'Arrêter',
+    resume: 'Reprendre',
+    share: 'Partager',
+    copied: 'Copié',
+    copiedMessage: 'Votre résultat et son lien sont copiés. Collez-les où vous voulez pour les partager.',
+    paused: 'En pause.',
+    noNumbers: 'Aucun numéro choisi',
+    pickNumbers: (game) => `Choisissez ${allNumbers(game)} ci-dessus pour commencer.`,
+    jackpot: (game, draws) => `Gros lot! Il a fallu ${formatCount(draws)} tirages, soit environ ${formatCount(Math.round(draws / game.drawsPerYear))} ans à jouer chaque ${game.drawDays}. Réinitialisez pour rejouer.`,
+    unsupported: 'Le simulateur ne peut pas fonctionner dans ce navigateur. Essayez une version récente de Chrome, Edge, Firefox ou Safari.',
+    copyThis: (text) => `Copiez ce texte pour le partager${NBSP}: ${text}`,
+
+    shareText: (game, results) => {
+      const played = `${formatCount(results.draws)} tirages simulés ${of(game)}, soit environ ${formatYears(results.draws / game.drawsPerYear)} ans à jouer chaque ${game.drawDays}`
+
+      if (results.jackpot) return `Mes numéros ont gagné le gros lot ${of(game)} après ${played}. Combien de temps faudrait-il aux vôtres?`
+
+      const best = results.wins.findIndex(wins => wins > 0)
+      if (best === -1) return `J’ai joué mes numéros à ${played}, sans gagner un seul lot. Et les vôtres?`
+
+      return `J’ai joué mes numéros à ${played}. Leur meilleur lot${NBSP}: ${game.tiers[best].label}. Et les vôtres?`
+    }
+  },
+
+  statistics: {
+    drawn: (number, count) => `${number}${NBSP}: tiré ${formatCount(count)} fois`,
+    mostOften: 'Les plus tirés',
+    leastOften: 'Les moins tirés',
+    total: 'Total'
+  },
+
+  atlantic: {
+    none: 'Aucun gros lot n’a été gagné au Canada atlantique dans ces tirages.',
+    draw: 'Tirage',
+    prize: 'Lot',
+    amount: 'Montant',
+    soldIn: 'Lieu de vente',
+    jackpot: (label) => `Gros lot (${label})`,
+    winners: (count) => ` (${formatCount(count)} gagnants)`
+  },
+
+  ogImage: {
+    eyebrow: 'NON OFFICIEL · CANADA ATLANTIQUE',
+    homeSubtitle: 'Résultats, probabilités et statistiques de loterie au Canada atlantique',
+    homeFact: 'Et un simulateur de tirages',
+    gameSubtitle: 'Numéros gagnants, probabilités, statistiques et simulateur',
+    jackpotOdds: (odds) => `Probabilité du gros lot${NBSP}: <strong>${odds}</strong>`
+  }
+}

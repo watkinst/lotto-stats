@@ -1,0 +1,174 @@
+// Formats numbers, money, dates, odds and places in the page's language. English is the default; text.js's
+// setLanguage switches everything, including this, to French.
+/** @import { AtlanticBreakdown } from './types.js' */
+/** @import { Language } from './languages.js' */
+import { LOCALES } from './languages.js'
+
+const MINUTE_MS = 60 * 1000
+const HOUR_MS = 60 * MINUTE_MS
+const DAY_MS = 24 * HOUR_MS
+
+/**
+ * @typedef {object} Words The few words formatting needs in each language
+ * @property {string} oddsIn Between the 1 and the number in odds, e.g. 'in' as in '1 in 100'
+ * @property {[string, string]} day The singular and plural
+ * @property {[string, string]} hour
+ * @property {[string, string]} minute
+ * @property {string} lessThanAMinute
+ * @property {string} online Where an online ticket was sold
+ * @property {Record<string, string>} provinces Abbreviations to use in place of the API's province codes, if different
+ */
+
+/** @type {Record<Language, Words>} */
+const WORDS = {
+  en: {
+    oddsIn: 'in',
+    day: ['day', 'days'],
+    hour: ['hour', 'hours'],
+    minute: ['minute', 'minutes'],
+    lessThanAMinute: 'less than a minute',
+    online: 'Online',
+    provinces: {}
+  },
+  fr: {
+    oddsIn: 'sur',
+    day: ['jour', 'jours'],
+    hour: ['heure', 'heures'],
+    minute: ['minute', 'minutes'],
+    lessThanAMinute: 'moins d’une minute',
+    online: 'En ligne',
+    provinces: { NB: 'N.-B.', NS: 'N.-É.', PE: 'Î.-P.-É.', NL: 'T.-N.-L.' }
+  }
+}
+
+/**
+ * Creates the formatters for a language
+ * @param {Language} language
+ */
+const formatters = (language) => {
+  const locale = LOCALES[language]
+
+  return {
+    words: WORDS[language],
+    wholeDollars: new Intl.NumberFormat(locale, { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }),
+    dollarsAndCents: new Intl.NumberFormat(locale, { style: 'currency', currency: 'CAD' }),
+    count: new Intl.NumberFormat(locale),
+    oneDecimal: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }),
+    longDate: new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
+    shortDate: new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+  }
+}
+
+let current = formatters('en')
+
+/**
+ * Switches formatting to a language. Use text.js's setLanguage, which calls this, to switch the whole page.
+ * @param {Language} language
+ */
+export const setFormatLanguage = (language) => {
+  current = formatters(language)
+}
+
+/**
+ * Formats dollars, showing cents only when there are some
+ * @param {number} amount e.g. 109.5
+ * @returns {string} e.g. '$109.50', or '109,50 $' in French
+ */
+export const formatMoney = (amount) => (Number.isInteger(amount) ? current.wholeDollars : current.dollarsAndCents).format(amount)
+
+/**
+ * Formats a count with thousands separators
+ * @param {number} count e.g. 706796
+ * @returns {string} e.g. '706,796', or '706 796' in French
+ */
+export const formatCount = (count) => current.count.format(count)
+
+/**
+ * Formats a number to at most one decimal place
+ * @param {number} value e.g. 2.3456
+ * @returns {string} e.g. '2.3', or '2,3' in French
+ */
+export const formatDecimal = (value) => current.oneDecimal.format(value)
+
+/**
+ * Formats a number of years: to one decimal place when it's small, otherwise in whole years
+ * @param {number} years e.g. 0.25 or 79807.7
+ * @returns {string} e.g. '0.3' or '79,808'
+ */
+export const formatYears = (years) => years < 10 ? formatDecimal(years) : formatCount(Math.round(years))
+
+/**
+ * Reads the calendar date of an ISO 8601 date-time as UTC midnight, so formatting never shifts it to another day
+ * @param {string} isoDate e.g. '2026-12-04T23:29:59.000-04:00'
+ * @returns {Date} The date part, e.g. 2026-12-04T00:00:00Z
+ */
+const calendarDate = (isoDate) => new Date(`${isoDate.slice(0, 10)}T00:00:00Z`)
+
+/**
+ * Formats a draw date in full
+ * @param {string} isoDate e.g. '2026-12-04T23:29:59.000-04:00'
+ * @returns {string} e.g. 'Friday, December 4, 2026', or 'vendredi 4 décembre 2026' in French
+ */
+export const formatLongDate = (isoDate) => current.longDate.format(calendarDate(isoDate))
+
+/**
+ * Formats a draw date briefly
+ * @param {string} isoDate e.g. '2026-12-04T23:29:59.000-04:00'
+ * @returns {string} e.g. 'Dec 4, 2026', or '4 déc. 2026' in French
+ */
+export const formatShortDate = (isoDate) => current.shortDate.format(calendarDate(isoDate))
+
+/**
+ * Formats a probability as odds
+ * @param {number} probability e.g. 0.01
+ * @returns {string} e.g. '1 in 100', or '1 sur 100' in French
+ */
+export const formatOdds = (probability) => `1 ${current.words.oddsIn} ${formatCount(Math.round(1 / probability))}`
+
+/**
+ * Formats a count of something
+ * @param {number} count
+ * @param {[string, string]} unit The singular and plural
+ * @returns {string} e.g. '1 day' or '3 days'
+ */
+const countOf = (count, [singular, plural]) => `${formatCount(count)} ${count === 1 ? singular : plural}`
+
+/**
+ * Describes how long until something happens, to the minute, with no more than two units
+ * @param {number} ms Milliseconds from now
+ * @returns {string | null} e.g. '2 days, 5 hours', '12 minutes' or 'less than a minute', or null if the time has passed
+ */
+export const formatTimeUntil = (ms) => {
+  if (ms <= 0) return null
+
+  const { words } = current
+  if (ms < MINUTE_MS) return words.lessThanAMinute
+
+  const days = Math.floor(ms / DAY_MS)
+  const hours = Math.floor((ms % DAY_MS) / HOUR_MS)
+  const minutes = Math.floor((ms % HOUR_MS) / MINUTE_MS)
+
+  if (days) return `${countOf(days, words.day)}${hours ? `, ${countOf(hours, words.hour)}` : ''}`
+  if (hours) return `${countOf(hours, words.hour)}${minutes ? `, ${countOf(minutes, words.minute)}` : ''}`
+  return countOf(minutes, words.minute)
+}
+
+/**
+ * Capitalizes each word of an upper-case place name
+ * @param {string} name e.g. 'RESTIGOUCHE Co.'
+ * @returns {string} e.g. 'Restigouche Co.'
+ */
+const toTitleCase = (name) => name.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_match, separator, letter) => separator + letter.toUpperCase())
+
+/**
+ * Describes where a prize was won
+ * @param {AtlanticBreakdown} breakdown
+ * @returns {string} e.g. 'Corner Brook, NL' or 'Online, NS', or 'Corner Brook, T.-N.-L.' in French
+ */
+export const formatLocation = ({ city, province, online }) => {
+  const { words } = current
+  const provinceName = words.provinces[province] ?? province
+
+  if (online || city === 'www.alc.ca') return `${words.online}, ${provinceName}`
+  return city ? `${toTitleCase(city)}, ${provinceName}` : provinceName
+}

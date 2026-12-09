@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+{{{socialHtml}}}
+  <meta name="theme-color" content="#0b1526">
+  <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{root}}css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">{{p.skipLink}}</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./">Lotto <span>Stats</span></a>
+      <nav class="site-nav" aria-label="{{p.sectionsNav}}">
+        <a href="#games">{{t.gamesNav}}</a>
+        <a href="#features">{{t.featuresNav}}</a>
+      </nav>
+{{{languageSwitchHtml}}}
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="home-heading">
+      <div class="container">
+        <h1 id="home-heading" class="hero__title">{{t.heading}}</h1>
+        <p class="hero__intro">{{t.intro}}</p>
+      </div>
+    </section>
+
+    <section id="games" class="section" aria-labelledby="games-heading">
+      <div class="container">
+        <h2 id="games-heading">{{t.chooseGame}}</h2>
+        <div class="game-cards">
+{{{gameCardsHtml}}}
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section--alt" aria-labelledby="features-heading">
+      <div class="container">
+        <h2 id="features-heading">{{t.featuresNav}}</h2>
+        <ul class="features">
+{{{featuresHtml}}}
+        </ul>
+        <p class="section__intro">{{t.responsibly}}</p>
+      </div>
+    </section>
+  </main>
+
+{{{footerHtml}}}
+</body>
+</html>
