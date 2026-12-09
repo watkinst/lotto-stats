@@ -18,7 +18,7 @@ export const REQUEST_TIMEOUT_MS = 60 * 1000
 // Responsive. styles.css gives each spot an exact standard size for the screen, which AdSense uses.
 
 /** e.g. 'ca-pub-1234567890123456' */
-export const ADSENSE_CLIENT = ''
+export const ADSENSE_CLIENT = 'ca-pub-4988291228335260'
 
 /** @type {Record<string, string>} Ad unit IDs, e.g. '1234567890', for the spots marked data-ad-spot in index.html */
 export const AD_SLOTS = {

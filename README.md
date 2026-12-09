@@ -106,6 +106,7 @@ Each game's page has three spots for Google AdSense ads, placed between sections
 
 Until AdSense is set up, the spots are hidden, or show as labelled placeholders when running locally. To set it up:
 
+1. Add your root domain under Sites in AdSense: AdSense doesn't take subdomains, so this site is added as `tdub.ca`, which redirects to it. Choose the ads.txt verification method, and put the line AdSense shows in `public/ads.txt`. AdSense's crawler reads it at `tdub.ca/ads.txt`, through the redirect.
 1. Once your site is approved for AdSense, create a display ad unit for each spot, with its size set to **Responsive**. The page's styles give each spot an exact standard size for the screen, which AdSense reads when it requests an ad, so one ad unit serves 728 × 90 ads on wider screens and 320 × 100 ads on phones. The size is chosen when the page loads.
 1. Put your publisher ID in `ADSENSE_CLIENT` and each ad unit's ID in `AD_SLOTS`, in `public/js/config.js`.
 1. In AdSense, under Privacy & messaging, publish Google's consent message for visitors in the European Economic Area, the UK and Switzerland. AdSense's script shows it, so there's no code to add.
