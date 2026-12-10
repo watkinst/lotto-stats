@@ -47,6 +47,8 @@ Each page has a canonical URL, `hreflang` links to its other language, and Open 
 
 The site can be saved to a phone's home screen or installed as an app. Each page links to an icon for iPhones and iPads (`public/apple-touch-icon.png`) and to a web app manifest for its language (`manifest.webmanifest`, and `fr/manifest.webmanifest` in French, written by the build from `scripts/manifest.js`), which gives the name, colours and icons and opens that language's home page. The icons are drawn from the gold ball in `public/favicon.svg`; `npm run icons` remakes them with Google Chrome, like the preview images.
 
+The site also works offline, through a service worker (`public/sw.js`, started by `public/js/offline.js` on every page except the 404 page). Every request still goes to the network first, so nothing changes while online, but each page, script and set of results is also kept in the browser, and used when the network can't be reached. The first visit keeps the page, everything it loads, the home page in its language and the simulator's script. A page that was never opened falls back to the home page. Because it always asks the network first, a deploy needs no change to the service worker. It runs on `localhost` too; to start afresh, clear the site's data in the browser's developer tools.
+
 ### Languages
 All of the site's text is in `public/js/text/en.js` and `public/js/text/fr.js`. The type check makes sure the French has everything the English has. Each game's own text, such as its prize names and FAQ, is in `public/js/games.js`, with the French under `french`. Numbers, money and dates are formatted for each language with the browser's `Intl` formatters.
 
@@ -79,6 +81,7 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `public/apple-touch-icon.png`, `public/images/icons/` | Home screen and app icons (generated, and committed, since they're made with Chrome) |
 | `public/about.html`, `public/privacy.html` | The About page and the privacy policy (generated), and in French `public/fr/a-propos.html` and `public/fr/confidentialite.html` |
 | `public/css/styles.css` | Styles |
+| `public/sw.js`, `public/js/offline.js` | The service worker that lets the site work offline, and the script that starts it |
 | `public/js/main.js` | Entry point for a game's page: loads the game's results and connects the parts of the page |
 | `public/js/config.js` | Site URL, proxy URL, request timeout and AdSense IDs |
 | `public/js/ads.js` | Fills the ad spots with AdSense ads, or placeholders when running locally |
