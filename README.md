@@ -47,6 +47,8 @@ Each page has a canonical URL, `hreflang` links to its other language, and Open 
 
 A game page's link preview shows its latest draw. Its description starts with the winning numbers, and the build draws its preview image with them (`scripts/preview-images.js`): the image is drawn as SVG and turned into PNG by [resvg](https://github.com/yisibl/resvg-js), so the build needs no browser, with the fonts in `fonts/` (Inter and JetBrains Mono, both under the SIL Open Font License). The images are written to `public/images/og/draws/`, named after their draw, such as `lotto-max-2026-12-08.png`, so apps that remember a preview by its address show each new draw's; they aren't committed. If an image can't be drawn, the build carries on and that page uses the game's fixed image from `npm run og-images`.
 
+The game pages' scripts are ES modules that import one another, up to five files deep. So that a browser doesn't have to download each one before finding the next, the build follows the imports from `public/js/main.js` and lists every file in the page's head with `<link rel="modulepreload">`, and the browser fetches them all at once. On a slow phone connection, the scripts finish about a third of a second sooner. The list is made at each build, so it stays right when the imports change.
+
 The site can be saved to a phone's home screen or installed as an app. Each page links to an icon for iPhones and iPads (`public/apple-touch-icon.png`) and to a web app manifest for its language (`manifest.webmanifest`, and `fr/manifest.webmanifest` in French, written by the build from `scripts/manifest.js`), which gives the name, colours and icons and opens that language's home page. The icons are drawn from the gold ball in `public/favicon.svg`; `npm run icons` remakes them with Google Chrome, like the preview images.
 
 The site also works offline, through a service worker (`public/sw.js`, started by `public/js/offline.js` on every page except the 404 page). Every request still goes to the network first, so nothing changes while online, but each page, script and set of results is also kept in the browser, and used when the network can't be reached. The first visit keeps the page, everything it loads, the home page in its language and the simulator's script. A page that was never opened falls back to the home page. Because it always asks the network first, a deploy needs no change to the service worker. It runs on `localhost` too; to start afresh, clear the site's data in the browser's developer tools.
@@ -74,6 +76,7 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `scripts/manifest.js` | The web app manifest for each language |
 | `scripts/build-og-images.js` | Makes the fixed link preview images (`npm run og-images`) |
 | `scripts/preview-images.js` | Draws each game page's link preview image with its latest numbers, during the build |
+| `scripts/module-graph.js` | Finds the script files a game page's `main.js` imports, for the page to preload |
 | `fonts/` | The fonts the build draws the preview images with, and their licences |
 | `scripts/build-icons.js` | Makes the home screen and app icons (`npm run icons`) |
 | `scripts/screenshot.js` | Draws HTML to PNG files with headless Chrome, for the preview images and icons |

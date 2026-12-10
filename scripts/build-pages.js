@@ -32,6 +32,7 @@ import { renderLatest } from '../public/js/views/latest.js'
 import { renderFrequency, renderPrizes } from '../public/js/views/statistics.js'
 import { htmlOf, installStaticDocument, staticContainer, styleOf } from './static-dom.js'
 import { MANIFEST_FILE, manifest } from './manifest.js'
+import { importedModules } from './module-graph.js'
 import { previewSvg, renderPng } from './preview-images.js'
 import { breadcrumbData, faqData, jsonLdHtml, websiteData } from './structured-data.js'
 
@@ -307,6 +308,7 @@ const gamePage = (template, language, englishGame, results, image) => {
     siteName: t.siteName,
     homeHref: '../',
     gameId: game.id,
+    modulePreloadHtml: GAME_MODULES.map(path => `  <link rel="modulepreload" href="${root}js/${path}">`).join('\n'),
     socialHtml: headHtml({
       language,
       paths: samePath(path),
@@ -577,6 +579,9 @@ const gameResults = await Promise.all(GAMES.map(loadResults)).catch(error => {
 
 /** @type {Map<Game, Results>} */
 const RESULTS = new Map(GAMES.map((game, i) => [game, /** @type {Results} */ (gameResults[i])]))
+
+/** The script files the game pages' main.js imports, which each game page lists so they download at once */
+const GAME_MODULES = await importedModules(join(PUBLIC, 'js'), 'main.js')
 
 /** @type {Map<string, string>} Contents by path */
 const pages = new Map()
