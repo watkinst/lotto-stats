@@ -3,6 +3,8 @@
 // text in public/js/text/. The About and privacy pages' text is written by hand, in templates/prose/. Each page is
 // written in English, at the site's root, and in French, under fr/; 404.html has both languages on one page.
 // Each game gets its own page so that search engines see its title, headings and text without running any JavaScript.
+// Each page's head also has structured data for search engines (see structured-data.js), and the sitemap dates each
+// game page with its latest draw.
 //
 // Each game's page also holds its latest results: the winning numbers, the next jackpot, how often each number was
 // drawn, the prizes won and the Atlantic Canada winners. The build gets them from the proxy and renders them with the
@@ -27,6 +29,7 @@ import { renderAtlanticWinners } from '../public/js/views/atlantic.js'
 import { renderLatest } from '../public/js/views/latest.js'
 import { renderFrequency, renderPrizes } from '../public/js/views/statistics.js'
 import { htmlOf, installStaticDocument, staticContainer, styleOf } from './static-dom.js'
+import { breadcrumbData, faqData, jsonLdHtml, websiteData } from './structured-data.js'
 
 const ROOT = join(import.meta.dirname, '..')
 const PUBLIC = join(ROOT, 'public')
@@ -63,6 +66,26 @@ const prosePaths = (page) => {
   const path = (language) => page === 'privacy' ? TEXTS[language].page.privacyPath : TEXTS[language].page.aboutPath
   return { en: path('en'), fr: path('fr') }
 }
+
+/**
+ * A page's full address
+ * @param {Language} language
+ * @param {string} path The page's path within that language's folder, e.g. 'lotto-649/'
+ * @returns {string}
+ */
+const pageUrl = (language, path) => `${SITE_URL}/${PREFIXES[language]}${path}`
+
+/**
+ * The breadcrumbs from the home page to a page, in the current language
+ * @param {Language} language
+ * @param {string} name The page's name
+ * @param {string} path The page's path within that language's folder
+ * @returns {Record<string, unknown>}
+ */
+const breadcrumbsTo = (language, name, path) => breadcrumbData([
+  { name: t.siteName, url: pageUrl(language, '') },
+  { name, url: pageUrl(language, path) }
+])
 
 /**
  * Escapes text for use in HTML, including in attribute values
@@ -115,11 +138,12 @@ const otherLanguage = (language) => language === 'en' ? 'fr' : 'en'
  * @param {string} page.description
  * @param {string} page.image The preview image's path from the site's root
  * @param {string} page.imageAlt
+ * @param {Record<string, unknown>[]} [page.structuredData] What the page is, for search engines: see structured-data.js
  * @returns {string}
  */
-const headHtml = ({ language, paths, title, description, image, imageAlt }) => {
+const headHtml = ({ language, paths, title, description, image, imageAlt, structuredData = [] }) => {
   /** @param {Language} lang */
-  const url = (lang) => `${SITE_URL}/${PREFIXES[lang]}${paths[lang]}`
+  const url = (lang) => pageUrl(lang, paths[lang])
 
   return indent([
     `<link rel="canonical" href="${escapeHtml(url(language))}">`,
@@ -136,7 +160,8 @@ const headHtml = ({ language, paths, title, description, image, imageAlt }) => {
     `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}">`,
     `<meta property="og:locale" content="${TEXTS[language].page.ogLocale}">`,
     `<meta property="og:locale:alternate" content="${TEXTS[otherLanguage(language)].page.ogLocale}">`,
-    '<meta name="twitter:card" content="summary_large_image">'
+    '<meta name="twitter:card" content="summary_large_image">',
+    ...structuredData.map(jsonLdHtml)
   ].join('\n'), 2)
 }
 
@@ -272,7 +297,8 @@ const gamePage = (template, language, englishGame, results) => {
       title: text.ogTitle,
       description: text.description,
       image: `images/og/${PREFIXES[language]}${game.id}.png`,
-      imageAlt: text.imageAlt
+      imageAlt: text.imageAlt,
+      structuredData: [breadcrumbsTo(language, game.name, path), faqData(t.faq(game))]
     }),
     languageSwitchHtml: languageSwitchHtml(language, root, samePath(path)),
     tabsHtml: indent(GAMES.map(other =>
@@ -314,7 +340,8 @@ const homePage = (template, language) => {
       title: home.title,
       description: home.description(games),
       image: `images/og/${PREFIXES[language]}home.png`,
-      imageAlt: home.imageAlt
+      imageAlt: home.imageAlt,
+      structuredData: [websiteData({ name: t.siteName, url: pageUrl(language, ''), locale: LOCALES[language] })]
     }),
     languageSwitchHtml: languageSwitchHtml(language, root, samePath('')),
     gameCardsHtml: indent(games.map(game => `<a class="game-card" href="${game.id}/">
@@ -384,6 +411,7 @@ const prosePage = (template, article, language, page) => {
   const root = language === 'en' ? '' : '../'
   const paths = prosePaths(page)
   const { title, description } = t.prosePages[page]
+  const name = page === 'privacy' ? t.page.privacyPolicy : t.page.about
 
   return fill(template, {
     p: t.page,
@@ -391,7 +419,15 @@ const prosePage = (template, article, language, page) => {
     root,
     title,
     description,
-    socialHtml: headHtml({ language, paths, title, description, image: `images/og/${PREFIXES[language]}home.png`, imageAlt: t.home.imageAlt }),
+    socialHtml: headHtml({
+      language,
+      paths,
+      title,
+      description,
+      image: `images/og/${PREFIXES[language]}home.png`,
+      imageAlt: t.home.imageAlt,
+      structuredData: [breadcrumbsTo(language, name, paths[language])]
+    }),
     languageSwitchHtml: languageSwitchHtml(language, root, paths),
     articleHtml: fill(article, { privacyHref: t.page.privacyPath }).trimEnd(),
     footerHtml: footerHtml(language, root)
@@ -399,23 +435,30 @@ const prosePage = (template, article, language, page) => {
 }
 
 /**
- * Lists every page for search engines, with each page's other language
+ * Lists every page for search engines, with each page's other language. A game page's entry is dated with its latest
+ * draw, the last time its content changed, so search engines know to fetch it again after a draw. The other pages
+ * have no date, since the build can't tell when their content last changed, and a wrong date is worse than none.
+ * @param {Map<Game, Results>} results Each game's results
  * @returns {string}
  */
-const sitemap = () => {
-  /** @type {Record<Language, string>[]} Each page's path in each language */
+const sitemap = (results) => {
+  /** @type {{ paths: Record<Language, string>, lastmod?: string }[]} Each page's path in each language */
   const pages = [
-    { en: '', fr: 'fr/' },
-    ...GAMES.map(game => ({ en: `${game.id}/`, fr: `fr/${game.id}/` })),
+    { paths: { en: '', fr: 'fr/' } },
+    ...GAMES.map(game => ({
+      paths: { en: `${game.id}/`, fr: `fr/${game.id}/` },
+      lastmod: results.get(game)?.latest.draw_date.slice(0, 10)
+    })),
     ...PROSE_PAGES.map(page => {
       const paths = prosePaths(page)
-      return { en: paths.en, fr: `fr/${paths.fr}` }
+      return { paths: { en: paths.en, fr: `fr/${paths.fr}` } }
     })
   ]
 
-  const entries = pages.flatMap(paths => LANGUAGES.map(language => [
+  const entries = pages.flatMap(({ paths, lastmod }) => LANGUAGES.map(language => [
     '  <url>',
     `    <loc>${escapeHtml(`${SITE_URL}/${paths[language]}`)}</loc>`,
+    ...lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : [],
     ...LANGUAGES.map(lang => `    <xhtml:link rel="alternate" hreflang="${LOCALES[lang]}" href="${escapeHtml(`${SITE_URL}/${paths[lang]}`)}"/>`),
     '  </url>'
   ].join('\n')))
@@ -463,7 +506,7 @@ for (const language of LANGUAGES) {
 
 pages.set(join(PUBLIC, '404.html'), notFoundPage(notFoundTemplate))
 setLanguage('en')
-pages.set(join(PUBLIC, 'sitemap.xml'), sitemap())
+pages.set(join(PUBLIC, 'sitemap.xml'), sitemap(RESULTS))
 
 for (const [path, contents] of pages) {
   await mkdir(dirname(path), { recursive: true })
