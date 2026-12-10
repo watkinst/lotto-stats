@@ -101,7 +101,7 @@ export const EN = {
   notFound: {
     heading: 'Page not found',
     intro: 'There’s no page at this address. It may have been mistyped, or the page may have moved. Try one of these:',
-    nav: 'Pages',
+    nav: 'Pages in English',
     home: 'Home'
   },
 
@@ -280,7 +280,8 @@ export const EN = {
       ].filter(part => typeof part === 'string')
 
       return parts.length ? `Pick ${list(parts)}` : 'All picked'
-    }
+    },
+    keyboardHint: 'Use the arrow keys to move between the numbers, and Space or Enter to pick or unpick one.'
   },
 
   ticket: {
@@ -365,6 +366,7 @@ export const EN = {
   },
 
   atlantic: {
+    tableLabel: 'Table of winners',
     none: 'No large prizes have been won in Atlantic Canada in these draws.',
     draw: 'Draw',
     prize: 'Prize',

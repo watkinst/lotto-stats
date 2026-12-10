@@ -43,9 +43,9 @@
       </div>
     </section>
 
-    <aside class="ad-slot ad-slot--band container" data-ad-spot="top" data-ad-size="leaderboard" aria-label="Advertisement" hidden>
+    <div class="ad-slot ad-slot--band container" data-ad-spot="top" data-ad-size="leaderboard" hidden>
       <p class="ad-slot__label">{{p.advertisement}}</p>
-    </aside>
+    </div>
 
     <section id="your-numbers" class="section" aria-labelledby="your-numbers-heading">
       <div class="container">
@@ -80,7 +80,7 @@
           <p class="ticket__disclaimer">{{t.disclaimer}}</p>
         </div>
 
-        <h3>{{t.pastDrawsHeading}}</h3>
+        <h3 id="past-draws-heading">{{t.pastDrawsHeading}}</h3>
 {{{checkerNoteHtml}}}
         <div id="checker" aria-live="polite">
           <p class="status">{{t.loadingDraws}}</p>
@@ -121,8 +121,8 @@
 
           <p id="sim-message" class="simulator__message" role="status"></p>
 
-          <h3 class="simulator__odds-heading">{{t.oddsHeading}}</h3>
-          <div class="table-wrapper">
+          <h3 id="sim-odds-heading" class="simulator__odds-heading">{{t.oddsHeading}}</h3>
+          <div class="table-wrapper" role="region" aria-labelledby="sim-odds-heading" tabindex="0">
             <table class="table">
               <thead>
                 <tr><th scope="col">{{t.prize}}</th><th scope="col" class="numeric">{{t.timesWon}}</th><th scope="col" class="numeric">{{t.oddsPerDraw}}</th></tr>
@@ -154,8 +154,8 @@
         </div>
 
         <div class="card">
-          <h3>{{t.prizesHeading}}</h3>
-          <div class="table-wrapper">
+          <h3 id="prizes-heading">{{t.prizesHeading}}</h3>
+          <div class="table-wrapper" role="region" aria-labelledby="prizes-heading" tabindex="0">
             <table class="table">
               <thead>
                 <tr>
@@ -172,9 +172,9 @@
           </div>
         </div>
 
-        <aside class="ad-slot ad-slot--section" data-ad-spot="middle" data-ad-size="leaderboard" aria-label="Advertisement" hidden>
+        <div class="ad-slot ad-slot--section" data-ad-spot="middle" data-ad-size="leaderboard" hidden>
           <p class="ad-slot__label">{{p.advertisement}}</p>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -194,9 +194,9 @@
 {{{faqHtml}}}
         </div>
 
-        <aside class="ad-slot ad-slot--faq" data-ad-spot="faq" data-ad-size="rectangle" aria-label="Advertisement" hidden>
+        <div class="ad-slot ad-slot--faq" data-ad-spot="faq" data-ad-size="rectangle" hidden>
           <p class="ad-slot__label">{{p.advertisement}}</p>
-        </aside>
+        </div>
       </div>
     </section>
   </main>

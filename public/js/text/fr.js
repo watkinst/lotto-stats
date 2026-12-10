@@ -118,7 +118,7 @@ export const FR = {
   notFound: {
     heading: 'Page introuvable',
     intro: `Il n’y a aucune page à cette adresse. Elle a peut-être été mal saisie, ou la page a été déplacée. Essayez l’une de celles-ci${NBSP}:`,
-    nav: 'Pages',
+    nav: 'Pages en français',
     home: 'Accueil'
   },
 
@@ -267,7 +267,8 @@ export const FR = {
       ].filter(part => typeof part === 'string')
 
       return parts.length ? `Choisissez ${list(parts)}` : 'Tout est choisi'
-    }
+    },
+    keyboardHint: 'Utilisez les touches fléchées pour passer d’un numéro à l’autre, et la barre d’espacement ou Entrée pour choisir ou retirer un numéro.'
   },
 
   ticket: {
@@ -334,6 +335,7 @@ export const FR = {
   },
 
   atlantic: {
+    tableLabel: 'Tableau des gagnants',
     none: 'Aucun gros lot n’a été gagné au Canada atlantique dans ces tirages.',
     draw: 'Tirage',
     prize: 'Lot',

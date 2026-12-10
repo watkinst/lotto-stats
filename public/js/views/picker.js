@@ -60,6 +60,70 @@ const setPicked = (button, picked, animate) => {
 }
 
 /**
+ * Lets the keyboard move through a grid of number buttons with the arrow keys, Home and End, so the grid is a single
+ * stop when tabbing through the page instead of one for each number. Up and down move a row, however many columns
+ * the screen shows. Disabled buttons are skipped.
+ * @param {HTMLElement} grid
+ * @param {HTMLButtonElement[]} buttons The grid's buttons, in order
+ * @returns {() => void} Call after any button is enabled or disabled, to keep the grid reachable with Tab
+ */
+const arrowKeyFocus = (grid, buttons) => {
+  let current = 0
+
+  /** @param {number} index */
+  const isEnabled = (index) => index >= 0 && index < buttons.length && !buttons[index].disabled
+
+  /** @param {number} index The button that Tab goes to */
+  const setCurrent = (index) => {
+    current = index
+    buttons.forEach((button, i) => { button.tabIndex = i === index ? 0 : -1 })
+  }
+
+  /**
+   * The nearest enabled button in a direction, if there is one
+   * @param {number} from
+   * @param {number} step
+   * @returns {number | undefined}
+   */
+  const next = (from, step) => {
+    for (let i = from + step; i >= 0 && i < buttons.length; i += step) if (isEnabled(i)) return i
+    return undefined
+  }
+
+  grid.addEventListener('keydown', (event) => {
+    const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length
+    /** @type {Record<string, () => number | undefined>} */
+    const moves = {
+      ArrowRight: () => next(current, 1),
+      ArrowLeft: () => next(current, -1),
+      ArrowDown: () => next(current, columns),
+      ArrowUp: () => next(current, -columns),
+      Home: () => next(-1, 1),
+      End: () => next(buttons.length, -1)
+    }
+    const move = moves[event.key]
+    if (!move) return
+
+    event.preventDefault()
+    const target = move()
+    if (target === undefined) return
+    setCurrent(target)
+    buttons[target].focus()
+  })
+
+  // A click also moves Tab's stop, so it returns to the last number used
+  grid.addEventListener('focusin', (event) => {
+    const index = buttons.indexOf(/** @type {HTMLButtonElement} */ (event.target))
+    if (index !== -1) setCurrent(index)
+  })
+
+  return () => {
+    if (isEnabled(current)) setCurrent(current)
+    else setCurrent(next(-1, 1) ?? current)
+  }
+}
+
+/**
  * Describes what's left to pick
  * @param {Game} game
  * @param {Picks} picks
@@ -92,6 +156,15 @@ export const createPicker = (game, { grid, bonusSection, bonusGrid, summary }, p
   bonusGrid.append(...bonusButtons)
   bonusSection.hidden = bonusButtons.length === 0
 
+  // Screen readers read this when the keyboard reaches a grid
+  const hint = el('p', { id: 'picker-hint', class: 'visually-hidden' }, t.picker.keyboardHint)
+  grid.before(hint)
+  grid.setAttribute('aria-describedby', hint.id)
+  bonusGrid.setAttribute('aria-describedby', hint.id)
+
+  const updateFocus = arrowKeyFocus(grid, buttons)
+  const updateBonusFocus = arrowKeyFocus(bonusGrid, bonusButtons)
+
   /** Updates the buttons and the summary to match the picks */
   const update = () => {
     buttons.forEach((button, i) => {
@@ -105,6 +178,8 @@ export const createPicker = (game, { grid, bonusSection, bonusGrid, summary }, p
       button.disabled = locked
     })
 
+    updateFocus()
+    updateBonusFocus()
     shown = true
 
     replaceContents(summary,

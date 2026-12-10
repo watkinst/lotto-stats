@@ -35,7 +35,8 @@ export const renderChecker = (container, game, player, draws) => {
       el('strong', {}, t.checker.wonTotal(winningDraws.length, formatMoney(totalWon))),
       '.'
     ),
-    el('div', { class: 'table-wrapper' },
+    // The table can scroll sideways on a phone, so it can take the keyboard's focus, and screen readers name it
+    el('div', { class: 'table-wrapper', role: 'region', 'aria-labelledby': 'past-draws-heading', tabindex: 0 },
       el('table', { class: 'table' },
         el('thead', {}, el('tr', {},
           el('th', { scope: 'col' }, t.checker.draw),

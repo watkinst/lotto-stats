@@ -19,7 +19,8 @@ export const renderAtlanticWinners = (container, game, draws) => {
     return
   }
 
-  replaceContents(container, el('div', { class: 'table-wrapper' },
+  // The table can scroll sideways on a phone, so it can take the keyboard's focus, and screen readers name it
+  replaceContents(container, el('div', { class: 'table-wrapper', role: 'region', 'aria-label': t.atlantic.tableLabel, tabindex: 0 },
     el('table', { class: 'table' },
       el('thead', {}, el('tr', {},
         el('th', { scope: 'col' }, t.atlantic.draw),
