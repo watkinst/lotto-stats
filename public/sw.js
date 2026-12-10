@@ -10,6 +10,9 @@
 /** Changing the name starts a fresh copy, and the old one is deleted once this version takes over */
 const CACHE_NAME = 'lotto-stats-v1'
 
+// The host sends Vary: Origin, so a copy kept from a request without an Origin header wouldn't match a request with
+// one, such as a script's. Only one copy of each address is kept, so the copies are looked up with ignoreVary.
+
 /** The results server's origin, e.g. 'https://lottery-api.tdub.ca' */
 const API_ORIGIN = new URL(self.location.href).searchParams.get('api') ?? ''
 
@@ -45,7 +48,9 @@ const keep = async (request, response) => {
 const offlinePage = async (request) => {
   const cache = await caches.open(CACHE_NAME)
   const home = new URL(request.url).pathname.startsWith('/fr/') ? '/fr/' : '/'
-  return (await cache.match(request, { ignoreSearch: true })) ?? (await cache.match(home)) ?? cache.match('/')
+  return (await cache.match(request, { ignoreSearch: true, ignoreVary: true })) ??
+    (await cache.match(home, { ignoreVary: true })) ??
+    cache.match('/', { ignoreVary: true })
 }
 
 /**
@@ -61,7 +66,7 @@ const networkFirst = async (event) => {
     event.waitUntil(keep(request, response.clone()))
     return response
   } catch (error) {
-    const kept = request.mode === 'navigate' ? await offlinePage(request) : await caches.match(request)
+    const kept = request.mode === 'navigate' ? await offlinePage(request) : await caches.match(request, { ignoreVary: true })
     if (kept) return kept
     throw error
   }
@@ -92,7 +97,7 @@ self.addEventListener('message', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME)
     for (const url of event.data.urls) {
-      if (typeof url !== 'string' || !isHandled(new Request(url)) || await cache.match(url)) continue
+      if (typeof url !== 'string' || !isHandled(new Request(url)) || await cache.match(url, { ignoreVary: true })) continue
       try {
         await keep(url, await fetch(url))
       } catch {
