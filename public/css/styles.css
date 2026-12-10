@@ -1019,7 +1019,8 @@ input {
   font-variant-numeric: tabular-nums;
 }
 
-/* Below 800px the header wraps onto several lines, so it scrolls away instead of covering the sections */
+/* Below 800px the header wraps onto several lines, so it scrolls away instead of covering the sections. The link to
+   the other language stays on the first line, at the right, and the sections get a line of their own below. */
 @media (max-width: 799px) {
   html {
     scroll-padding-top: 1rem;
@@ -1027,6 +1028,16 @@ input {
 
   .site-header {
     position: static;
+  }
+
+  .site-nav {
+    order: 1;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .site-header .language-switch {
+    margin-left: auto;
   }
 }
 
