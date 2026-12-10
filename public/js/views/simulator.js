@@ -47,6 +47,7 @@ export const createSimulatorView = (game, picks, onRunningChange) => {
   const message = find('#sim-message')
   const picksDisplay = find('#sim-picks')
   let wasRunning = false
+  let wasJackpot = false
 
   // The rows are built once; each frame only updates the counts in them
   const counts = game.tiers.map(() => el('td', { class: 'numeric' }, '0'))
@@ -66,6 +67,9 @@ export const createSimulatorView = (game, picks, onRunningChange) => {
     yearsValue.textContent = formatDecimal(results.draws / game.drawsPerYear)
     results.wins.forEach((wins, i) => { counts[i].textContent = formatCount(wins) })
 
+    // Read before the button is disabled below, which takes the focus away from it
+    const focusOnButton = document.activeElement === toggleButton || document.activeElement === document.body
+
     toggleButton.textContent = running ? t.simulator.stop : results.draws && !results.jackpot ? t.simulator.resume : t.simulator.start
     toggleButton.toggleAttribute('disabled', !picks.isComplete || results.jackpot)
     resetButton.disabled = running || !results.draws
@@ -80,6 +84,12 @@ export const createSimulatorView = (game, picks, onRunningChange) => {
     } else {
       message.textContent = ''
     }
+
+    // The Stop button is disabled at the jackpot, and a screen reader would then move to the nearest heading and
+    // read that over the message. Unless the player has moved on to something else, the focus goes to the message,
+    // so the jackpot is what they hear.
+    if (results.jackpot && !wasJackpot && focusOnButton) message.focus({ preventScroll: true })
+    wasJackpot = results.jackpot
 
     if (running !== wasRunning) {
       wasRunning = running
