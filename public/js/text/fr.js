@@ -175,6 +175,7 @@ export const FR = {
     start: 'Démarrer',
     reset: 'Réinitialiser',
     share: 'Partager',
+    shareNumbers: 'Partager les numéros gagnants',
     drawsPlayed: 'tirages joués',
     yearsPlayed: `ans à jouer chaque ${game.drawDays}`,
     oddsHeading: `Probabilité de gagner chaque lot ${of(game)}`,
@@ -256,7 +257,16 @@ export const FR = {
     goldBallJackpot: 'Gros lot de la Boule d’or',
     goldBallOdds: (balls) => `1 boule d’or parmi ${formatCount(balls)}`,
     topPrize: 'lot principal',
-    jackpot: 'gros lot'
+    jackpot: 'gros lot',
+    copiedMessage: 'Les numéros gagnants et leur lien sont copiés. Collez-les où vous voulez pour les partager.',
+    shareText: (game, date, numbers, bonus) =>
+      `Numéros gagnants ${of(game)} du ${date}${NBSP}: ${bonus === null ? list(numbers.map(String)) : `${numbers.join(', ')} et ${game.bonusName} ${bonus}`}`
+  },
+
+  sharing: {
+    share: 'Partager',
+    copied: 'Copié',
+    copyThis: (text) => `Copiez ce texte pour le partager${NBSP}: ${text}`
   },
 
   picker: {
@@ -305,16 +315,12 @@ export const FR = {
     start: 'Démarrer',
     stop: 'Arrêter',
     resume: 'Reprendre',
-    share: 'Partager',
-    copied: 'Copié',
     copiedMessage: 'Votre résultat et son lien sont copiés. Collez-les où vous voulez pour les partager.',
     paused: 'En pause.',
     noNumbers: 'Aucun numéro choisi',
     pickNumbers: (game) => `Choisissez ${allNumbers(game)} ci-dessus pour commencer.`,
     jackpot: (game, draws) => `Gros lot! Il a fallu ${formatCount(draws)} tirages, soit environ ${formatCount(Math.round(draws / game.drawsPerYear))} ans à jouer chaque ${game.drawDays}. Réinitialisez pour rejouer.`,
     unsupported: 'Le simulateur ne peut pas fonctionner dans ce navigateur. Essayez une version récente de Chrome, Edge, Firefox ou Safari.',
-    copyThis: (text) => `Copiez ce texte pour le partager${NBSP}: ${text}`,
-
     shareText: (game, results) => {
       const played = `${formatCount(results.draws)} tirages simulés ${of(game)}, soit environ ${formatYears(results.draws / game.drawsPerYear)} ans à jouer chaque ${game.drawDays}`
 

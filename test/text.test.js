@@ -103,6 +103,26 @@ describe('simulator share text', () => {
   })
 })
 
+describe('latest results share text', () => {
+  it('lists the numbers and names the bonus number', () => {
+    assert.equal(
+      EN.latest.shareText(LOTTO_MAX, 'Tuesday, December 8, 2026', [2, 4, 13, 24, 25, 41, 42], 18),
+      'Lotto Max winning numbers for Tuesday, December 8, 2026: 2, 4, 13, 24, 25, 41, 42 and Bonus 18'
+    )
+    assert.equal(
+      EN.latest.shareText(DAILY_GRAND, 'Monday, December 7, 2026', [2, 10, 16, 44, 49], 1),
+      'Daily Grand winning numbers for Monday, December 7, 2026: 2, 10, 16, 44, 49 and Grand Number 1'
+    )
+  })
+
+  it('reads naturally in French', () => {
+    assert.equal(
+      FR.latest.shareText(localizeGame(LOTTO_649, 'fr'), 'mercredi 9 décembre 2026', [4, 12, 24, 37, 41, 44], 1),
+      `Numéros gagnants du Lotto 6/49 du mercredi 9 décembre 2026${NBSP}: 4, 12, 24, 37, 41, 44 et numéro complémentaire 1`
+    )
+  })
+})
+
 describe('French text', () => {
   afterEach(() => setLanguage('en'))
 

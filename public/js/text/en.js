@@ -164,6 +164,7 @@ export const EN = {
     start: 'Start',
     reset: 'Reset',
     share: 'Share',
+    shareNumbers: 'Share the winning numbers',
     drawsPlayed: 'draws played',
     yearsPlayed: `years of playing every ${game.drawDays}`,
     oddsHeading: `Odds of winning each ${game.name} prize`,
@@ -268,7 +269,26 @@ export const EN = {
     /** @param {number} balls */
     goldBallOdds: (balls) => `1 gold ball among ${formatCount(balls)}`,
     topPrize: 'top prize',
-    jackpot: 'jackpot'
+    jackpot: 'jackpot',
+    copiedMessage: 'Copied the winning numbers and a link to them. Paste them anywhere to share them.',
+    /**
+     * The message shared with the latest winning numbers
+     * @param {Game} game
+     * @param {string} date e.g. 'Tuesday, December 8, 2026'
+     * @param {readonly number[]} numbers
+     * @param {number | null} bonus
+     * @returns {string} e.g. 'Lotto Max winning numbers for Tuesday, December 8, 2026: 2, 4, 13, 24, 25, 41, 42 and Bonus 18'
+     */
+    shareText: (game, date, numbers, bonus) =>
+      `${game.name} winning numbers for ${date}: ${bonus === null ? list(numbers.map(String)) : `${numbers.join(', ')} and ${game.bonusName} ${bonus}`}`
+  },
+
+  /** For the Share buttons */
+  sharing: {
+    share: 'Share',
+    copied: 'Copied',
+    /** @param {string} text */
+    copyThis: (text) => `Copy this to share it: ${text}`
   },
 
   picker: {
@@ -326,8 +346,6 @@ export const EN = {
     start: 'Start',
     stop: 'Stop',
     resume: 'Resume',
-    share: 'Share',
-    copied: 'Copied',
     copiedMessage: 'Copied your result and a link to it. Paste it anywhere to share it.',
     paused: 'Paused.',
     noNumbers: 'No numbers picked yet',
@@ -336,9 +354,6 @@ export const EN = {
     /** @param {Game} game @param {number} draws */
     jackpot: (game, draws) => `Jackpot! It took ${formatCount(draws)} draws: about ${formatCount(Math.round(draws / game.drawsPerYear))} years of playing every ${game.drawDays}. Reset to play again.`,
     unsupported: 'The simulator couldn’t run in this browser. Please try a current version of Chrome, Edge, Firefox or Safari.',
-    /** @param {string} text */
-    copyThis: (text) => `Copy this to share it: ${text}`,
-
     /**
      * The message shared with a simulator result
      * @param {Game} game

@@ -42,6 +42,10 @@
         <h1 id="latest-heading" class="hero__title">{{t.heading}}</h1>
         <p class="hero__intro">{{t.intro}}</p>
         <div id="latest-draw" aria-live="polite">{{{latestHtml}}}</div>
+        <div class="latest-share">
+          <button type="button" id="latest-share" class="button" hidden>{{t.shareNumbers}}</button>
+          <p id="latest-share-status" class="latest-share__status" role="status"></p>
+        </div>
       </div>
     </section>
 

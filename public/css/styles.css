@@ -455,6 +455,26 @@ input {
   color: var(--text-muted);
 }
 
+/* The button that shares the latest winning numbers, and what it says after copying them */
+.latest-share {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.latest-share__status {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.latest-share__status:empty {
+  display: none;
+}
+
 /* The page for an address with nothing at it, in English and then French */
 .not-found {
   min-height: 60vh;

@@ -5,12 +5,12 @@ import { ball, el, find, prefersReducedMotion, replaceContents } from '../dom.js
 import { formatCount, formatDecimal, formatOdds } from '../format.js'
 import { tierProbability } from '../lotto.js'
 import { shareUrl } from '../share.js'
+import { COPIED_MESSAGE_MS, shareOrCopy } from '../sharing.js'
 import { Simulator } from '../simulator.js'
 import { t } from '../text.js'
 
 const POP_IN_DURATION_MS = 260
 const POP_IN_STAGGER_MS = 50 // Between one ball and the next, so they arrive one at a time like a draw
-const COPIED_MESSAGE_MS = 4000
 
 /**
  * Animates balls popping into place one after another. If the player prefers reduced motion, just shows them.
@@ -111,34 +111,24 @@ export const createSimulatorView = (game, picks, onRunningChange) => {
 
   resetButton.addEventListener('click', () => simulator.reset())
 
-  // On phones and tablets, shares the result with the device's share sheet. Elsewhere it copies it, since a
-  // desktop share sheet is an odd pop-up there, and some of its targets keep only the link and drop the message.
+  // Shares the result with the share sheet on phones and tablets, and copies it elsewhere (see sharing.js)
   shareButton.addEventListener('click', async () => {
     const text = t.simulator.shareText(game, simulator.results)
     const url = shareUrl(game, picks.player, `${location.origin}${location.pathname}`)
+    const result = await shareOrCopy({ text, url })
 
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      try {
-        await navigator.share({ text, url })
-        return
-      } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') return // The player closed the share sheet
-      }
-    }
-
-    try {
-      await navigator.clipboard.writeText(`${text} ${url}`)
-    } catch {
-      message.textContent = t.simulator.copyThis(`${text} ${url}`)
+    if (result === 'failed') {
+      message.textContent = t.sharing.copyThis(`${text} ${url}`)
       return
     }
+    if (result !== 'copied') return
 
     // Confirms the copy, then puts back the message it replaced, unless something else has changed it since
     const previousMessage = message.textContent
-    shareButton.textContent = t.simulator.copied
+    shareButton.textContent = t.sharing.copied
     message.textContent = t.simulator.copiedMessage
     setTimeout(() => {
-      shareButton.textContent = t.simulator.share
+      shareButton.textContent = t.sharing.share
       if (message.textContent === t.simulator.copiedMessage) message.textContent = previousMessage
     }, COPIED_MESSAGE_MS)
   })

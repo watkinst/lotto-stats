@@ -13,6 +13,7 @@ import { setLanguage, t } from './text.js'
 import { renderAtlanticWinners } from './views/atlantic.js'
 import { renderChecker } from './views/checker.js'
 import { renderLatest } from './views/latest.js'
+import { createLatestShare } from './views/latest-share.js'
 import { createPicker } from './views/picker.js'
 import { createSimulatorView } from './views/simulator.js'
 import { renderFrequency, renderPrizes } from './views/statistics.js'
@@ -94,8 +95,16 @@ createSimulatorView(game, picks, (running) => {
 // rather than an error in their place.
 
 // The latest draw is a small request, so it's shown without waiting for the full history
+const latestShare = createLatestShare(game, {
+  button: /** @type {HTMLButtonElement} */ (find('#latest-share')),
+  status: find('#latest-share-status')
+})
+
 const latestLoaded = getLatestDraw(game)
-  .then(draw => renderLatest(find('#latest-draw'), game, draw))
+  .then(draw => {
+    renderLatest(find('#latest-draw'), game, draw)
+    latestShare.update(draw)
+  })
   .catch(error => console.warn('Showing the latest draw from when the page was built:', error))
 
 const ticketChecker = createTicketChecker(game, { select: find('#ticket-date'), result: find('#ticket-result') })
