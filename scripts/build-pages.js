@@ -18,11 +18,12 @@
 /** @import { Game } from '../public/js/games.js' */
 /** @import { Language } from '../public/js/languages.js' */
 /** @import { Draw } from '../public/js/types.js' */
+/** @import { NextJackpot } from '../public/js/text/en.js' */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { getLatestDraw, getRecentDraws } from '../public/js/api.js'
 import { API_BASE_URL, SITE_URL } from '../public/js/config.js'
-import { formatShortDate } from '../public/js/format.js'
+import { formatLongDate, formatMillions, formatShortDate } from '../public/js/format.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
 import { LANGUAGES, LOCALES } from '../public/js/languages.js'
 import { setLanguage, t, TEXTS } from '../public/js/text.js'
@@ -285,7 +286,7 @@ const resultsHtml = (game, { latest, draws }) => {
  */
 const gamePage = (template, language, englishGame, results) => {
   const game = localizeGame(englishGame, language)
-  const text = t.gamePage(game)
+  const text = t.gamePage(game, nextJackpot(game, results))
   const root = language === 'en' ? '../' : '../../'
   const path = `${game.id}/`
   const note = t.checkerNote(game)
@@ -323,6 +324,20 @@ const gamePage = (template, language, englishGame, results) => {
 </details>`).join('\n\n'), 10),
     footerHtml: footerHtml(language, root)
   })
+}
+
+/**
+ * The next draw's jackpot, in the current language, for a game whose jackpot grows from draw to draw. Lotto 6/49's
+ * Gold Ball jackpot is the one that grows; its classic jackpot is always $5 million.
+ * @param {Game} game
+ * @param {Results} results
+ * @returns {NextJackpot | null} null for a game whose jackpot doesn't change, or if the next draw isn't known yet
+ */
+const nextJackpot = (game, { latest }) => {
+  const next = latest.next_draw
+  if (!game.growingJackpot || !next?.jackpot) return null
+
+  return { amount: formatMillions(next.jackpot), date: formatLongDate(next.draw_date), goldBall: Boolean(next.classic_jackpot) }
 }
 
 /**

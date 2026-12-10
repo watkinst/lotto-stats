@@ -17,6 +17,7 @@ const DAY_MS = 24 * HOUR_MS
  * @property {string} lessThanAMinute
  * @property {string} online Where an online ticket was sold
  * @property {Record<string, string>} provinces Abbreviations to use in place of the API's province codes, if different
+ * @property {(millions: string, plural: boolean) => string} millionsOfDollars e.g. '$65 million'
  */
 
 /** @type {Record<Language, Words>} */
@@ -28,7 +29,8 @@ const WORDS = {
     minute: ['minute', 'minutes'],
     lessThanAMinute: 'less than a minute',
     online: 'Online',
-    provinces: {}
+    provinces: {},
+    millionsOfDollars: (millions) => `$${millions} million`
   },
   fr: {
     oddsIn: 'sur',
@@ -37,7 +39,8 @@ const WORDS = {
     minute: ['minute', 'minutes'],
     lessThanAMinute: 'moins d’une minute',
     online: 'En ligne',
-    provinces: { NB: 'N.-B.', NS: 'N.-É.', PE: 'Î.-P.-É.', NL: 'T.-N.-L.' }
+    provinces: { NB: 'N.-B.', NS: 'N.-É.', PE: 'Î.-P.-É.', NL: 'T.-N.-L.' },
+    millionsOfDollars: (millions, plural) => `${millions} ${plural ? 'millions' : 'million'}\u00a0$`
   }
 }
 
@@ -75,6 +78,17 @@ export const setFormatLanguage = (language) => {
  * @returns {string} e.g. '$109.50', or '109,50 $' in French
  */
 export const formatMoney = (amount) => (Number.isInteger(amount) ? current.wholeDollars : current.dollarsAndCents).format(amount)
+
+/**
+ * Formats a large amount in millions, the way jackpots are usually written
+ * @param {number} amount e.g. 65000000
+ * @returns {string} e.g. '$65 million', or '65 millions $' in French. Amounts under a million, or that aren't a
+ *   whole number of hundred thousands, are written in full.
+ */
+export const formatMillions = (amount) => {
+  if (amount < 1_000_000 || amount % 100_000 !== 0) return formatMoney(amount)
+  return current.words.millionsOfDollars(current.oneDecimal.format(amount / 1_000_000), amount >= 2_000_000)
+}
 
 /**
  * Formats a count with thousands separators

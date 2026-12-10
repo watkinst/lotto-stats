@@ -1,11 +1,24 @@
 import assert from 'node:assert/strict'
 import { afterEach, describe, it } from 'node:test'
-import { formatLocation, formatLongDate, formatMoney, formatOdds, formatShortDate, formatTimeUntil, formatYears, setFormatLanguage } from '../public/js/format.js'
+import { formatLocation, formatLongDate, formatMillions, formatMoney, formatOdds, formatShortDate, formatTimeUntil, formatYears, setFormatLanguage } from '../public/js/format.js'
 
 describe('formatMoney', () => {
   it('shows cents only when there are some', () => {
     assert.equal(formatMoney(60_000_000), '$60,000,000')
     assert.equal(formatMoney(109.5), '$109.50')
+  })
+})
+
+describe('formatMillions', () => {
+  it('writes jackpots in millions', () => {
+    assert.equal(formatMillions(65_000_000), '$65 million')
+    assert.equal(formatMillions(1_000_000), '$1 million')
+    assert.equal(formatMillions(12_500_000), '$12.5 million')
+  })
+
+  it('writes other amounts in full', () => {
+    assert.equal(formatMillions(500_000), '$500,000')
+    assert.equal(formatMillions(12_345_678), '$12,345,678')
   })
 })
 
@@ -66,6 +79,9 @@ describe('French formatting', () => {
 
     assert.match(formatMoney(60_000_000), /^60\s000\s000\s\$$/)
     assert.match(formatMoney(109.5), /^109,50\s\$$/)
+    assert.equal(formatMillions(65_000_000), '65 millions\u00a0$')
+    assert.equal(formatMillions(1_000_000), '1 million\u00a0$')
+    assert.equal(formatMillions(12_500_000), '12,5 millions\u00a0$')
     assert.equal(formatLongDate('2026-12-04T23:29:59.000-04:00'), 'vendredi 4 décembre 2026')
     assert.match(formatOdds(0.01), /^1 sur 100$/)
     assert.equal(formatTimeUntil(26 * 60 * 60 * 1000), '1 jour, 2 heures')

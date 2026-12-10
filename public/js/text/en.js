@@ -1,6 +1,13 @@
 // The site's English text. fr.js has the same text in French, and must have every key this has.
 /** @import { FaqItem, Game, PrizeDrawType } from '../games.js' */
 /** @import { SimulationResults } from '../simulation.js' */
+
+/**
+ * @typedef {object} NextJackpot The next draw's jackpot, for a game whose jackpot grows from draw to draw
+ * @property {string} amount e.g. '$65 million'
+ * @property {string} date The next draw's date, e.g. 'Friday, December 11, 2026'
+ * @property {boolean} goldBall Whether it's Lotto 6/49's Gold Ball jackpot
+ */
 import { formatCount, formatOdds, formatYears } from '../format.js'
 import { tierProbability } from '../lotto.js'
 
@@ -132,61 +139,67 @@ export const EN = {
   /**
    * The text of a game's page that's written into it when it's generated
    * @param {Game} game
+   * @param {NextJackpot | null} [jackpot] For a game whose jackpot grows, which the title and description then lead with
    */
-  gamePage: (game) => ({
-    title: `${game.name} winning numbers, odds and statistics | Lotto Stats`,
-    description: pageDescription(game),
-    ogTitle: `${game.name} winning numbers, odds and statistics`,
-    imageAlt: `${game.name}: winning numbers, odds, statistics and a draw simulator`,
-    gamesNav: 'Games',
-    yourNumbersNav: 'Your numbers',
-    simulatorNav: 'Simulator',
-    statisticsNav: 'Statistics',
-    atlanticNav: 'Atlantic winners',
-    faqNav: 'FAQ',
-    heading: `${game.name} winning numbers`,
-    intro: `The latest results, the odds and statistics for ${game.name}, drawn every ${game.drawDays}.`,
-    yourNumbersHeading: `Check your ${game.name} numbers`,
-    yourNumbersIntro: `${game.description} Pick your numbers or use Quick Pick. They’re used by the ticket check, the checker below and the simulator, and saved in this browser for your next visit.`,
-    quickPick: 'Quick Pick',
-    clear: 'Clear',
-    numbersGroup: `Numbers 1 to ${game.maxNumber}`,
-    ticketHeading: 'Check a ticket',
-    ticketNote: 'Pick the numbers on your ticket above, then choose the draw date printed on it. If your ticket has more than one set of numbers, check each one in turn.',
-    drawDate: 'Draw date',
-    loadingDraws: 'Loading past draws…',
-    disclaimer: 'Unofficial. Always check your ticket with Atlantic Lottery or a retailer.',
-    pastDrawsHeading: 'How would they have done in past draws?',
-    simulatorHeading: `${game.name} draw simulator`,
-    simulatorIntro: `Plays your numbers in simulated ${game.name} draws, as fast as your device can, until you stop it or they win the jackpot. How long would you have to play to win?`,
-    sharedNotice: 'These numbers came from a shared link.',
-    useMyNumbers: 'Use my own numbers',
-    start: 'Start',
-    reset: 'Reset',
-    share: 'Share',
-    shareNumbers: 'Share the winning numbers',
-    drawsPlayed: 'draws played',
-    yearsPlayed: `years of playing every ${game.drawDays}`,
-    oddsHeading: `Odds of winning each ${game.name} prize`,
-    prize: 'Prize',
-    timesWon: 'Times won',
-    oddsPerDraw: 'Odds per draw',
-    statisticsHeading: `${game.name} statistics`,
-    frequencyHeading: `How often each ${game.name} number was drawn`,
-    drawsToCount: 'Draws to count',
-    mainDraw: 'Main draw',
-    extraDraws: game.extraDrawsLabel || 'Extra draws',
-    allDraws: 'All',
-    yourNumbersLegend: 'Your numbers',
-    prizesHeading: game.region === 'atlantic' ? `${game.name} prizes won` : `${game.name} prizes won across Canada`,
-    winners: 'Winners',
-    perDraw: 'Per draw',
-    averagePrize: 'Average prize',
-    totalPaid: 'Total paid',
-    atlanticHeading: `${game.name} winners in Atlantic Canada`,
-    atlanticIntro: `${game.name} prizes won in New Brunswick, Nova Scotia, Prince Edward Island and Newfoundland and Labrador.`,
-    faqHeading: `${game.name} FAQ`
-  }),
+  gamePage: (game, jackpot = null) => {
+    const jackpotName = jackpot && `${jackpot.amount} ${jackpot.goldBall ? 'Gold Ball jackpot' : 'jackpot'}`
+    const ogTitle = jackpotName ? `${game.name} winning numbers and ${jackpotName}` : `${game.name} winning numbers, odds and statistics`
+
+    return {
+      title: `${ogTitle} | Lotto Stats`,
+      description: (jackpot ? `Next draw ${jackpot.date}: ${jackpotName}. ` : '') + pageDescription(game),
+      ogTitle,
+      imageAlt: `${game.name}: winning numbers, odds, statistics and a draw simulator`,
+      gamesNav: 'Games',
+      yourNumbersNav: 'Your numbers',
+      simulatorNav: 'Simulator',
+      statisticsNav: 'Statistics',
+      atlanticNav: 'Atlantic winners',
+      faqNav: 'FAQ',
+      heading: `${game.name} winning numbers`,
+      intro: `The latest results, the odds and statistics for ${game.name}, drawn every ${game.drawDays}.`,
+      yourNumbersHeading: `Check your ${game.name} numbers`,
+      yourNumbersIntro: `${game.description} Pick your numbers or use Quick Pick. They’re used by the ticket check, the checker below and the simulator, and saved in this browser for your next visit.`,
+      quickPick: 'Quick Pick',
+      clear: 'Clear',
+      numbersGroup: `Numbers 1 to ${game.maxNumber}`,
+      ticketHeading: 'Check a ticket',
+      ticketNote: 'Pick the numbers on your ticket above, then choose the draw date printed on it. If your ticket has more than one set of numbers, check each one in turn.',
+      drawDate: 'Draw date',
+      loadingDraws: 'Loading past draws…',
+      disclaimer: 'Unofficial. Always check your ticket with Atlantic Lottery or a retailer.',
+      pastDrawsHeading: 'How would they have done in past draws?',
+      simulatorHeading: `${game.name} draw simulator`,
+      simulatorIntro: `Plays your numbers in simulated ${game.name} draws, as fast as your device can, until you stop it or they win the jackpot. How long would you have to play to win?`,
+      sharedNotice: 'These numbers came from a shared link.',
+      useMyNumbers: 'Use my own numbers',
+      start: 'Start',
+      reset: 'Reset',
+      share: 'Share',
+      shareNumbers: 'Share the winning numbers',
+      drawsPlayed: 'draws played',
+      yearsPlayed: `years of playing every ${game.drawDays}`,
+      oddsHeading: `Odds of winning each ${game.name} prize`,
+      prize: 'Prize',
+      timesWon: 'Times won',
+      oddsPerDraw: 'Odds per draw',
+      statisticsHeading: `${game.name} statistics`,
+      frequencyHeading: `How often each ${game.name} number was drawn`,
+      drawsToCount: 'Draws to count',
+      mainDraw: 'Main draw',
+      extraDraws: game.extraDrawsLabel || 'Extra draws',
+      allDraws: 'All',
+      yourNumbersLegend: 'Your numbers',
+      prizesHeading: game.region === 'atlantic' ? `${game.name} prizes won` : `${game.name} prizes won across Canada`,
+      winners: 'Winners',
+      perDraw: 'Per draw',
+      averagePrize: 'Average prize',
+      totalPaid: 'Total paid',
+      atlanticHeading: `${game.name} winners in Atlantic Canada`,
+      atlanticIntro: `${game.name} prizes won in New Brunswick, Nova Scotia, Prince Edward Island and Newfoundland and Labrador.`,
+      faqHeading: `${game.name} FAQ`
+    }
+  },
 
   /**
    * Explains which of a game's prizes the checkers can't check, if any

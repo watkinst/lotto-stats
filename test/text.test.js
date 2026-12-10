@@ -24,9 +24,19 @@ describe('English text', () => {
     assert.equal(EN.gamePage(LOTTO_649).title, 'Lotto 6/49 winning numbers, odds and statistics | Lotto Stats')
   })
 
+  it('puts a growing jackpot in the title and description', () => {
+    const page = EN.gamePage(LOTTO_MAX, { amount: '$65 million', date: 'Friday, December 11, 2026', goldBall: false })
+    assert.equal(page.title, 'Lotto Max winning numbers and $65 million jackpot | Lotto Stats')
+    assert.equal(page.ogTitle, 'Lotto Max winning numbers and $65 million jackpot')
+    assert.match(page.description, /^Next draw Friday, December 11, 2026: \$65 million jackpot\. The latest Lotto Max winning numbers/)
+
+    const goldBall = EN.gamePage(LOTTO_649, { amount: '$20 million', date: 'Saturday, December 12, 2026', goldBall: true })
+    assert.equal(goldBall.title, 'Lotto 6/49 winning numbers and $20 million Gold Ball jackpot | Lotto Stats')
+  })
+
   it('gives the jackpot odds for one set of numbers', () => {
     assert.equal(EN.jackpotOdds(LOTTO_649), '1 in 13,983,816')
-    // A $5 Lotto Max play has three sets, so its published odds are a third of this: 1 in 44,594,853
+    // A $6 Lotto Max play has four sets, so its published odds are a quarter of this: 1 in 33,446,140
     assert.equal(EN.jackpotOdds(LOTTO_MAX), '1 in 133,784,560')
     assert.equal(EN.jackpotOdds(DAILY_GRAND), '1 in 13,348,188')
   })
@@ -125,6 +135,15 @@ describe('latest results share text', () => {
 
 describe('French text', () => {
   afterEach(() => setLanguage('en'))
+
+  it('puts a growing jackpot in the title and description', () => {
+    const lottoMax = FR.gamePage(localizeGame(LOTTO_MAX, 'fr'), { amount: `65 millions${NBSP}$`, date: 'vendredi 11 décembre 2026', goldBall: false })
+    assert.equal(lottoMax.title, `Numéros gagnants du Lotto Max et gros lot de 65 millions${NBSP}$ | Lotto Stats`)
+    assert.ok(lottoMax.description.startsWith(`Prochain tirage le vendredi 11 décembre 2026${NBSP}: gros lot de 65 millions${NBSP}$. `))
+
+    const goldBall = FR.gamePage(localizeGame(LOTTO_649, 'fr'), { amount: `20 millions${NBSP}$`, date: 'samedi 12 décembre 2026', goldBall: true })
+    assert.equal(goldBall.title, `Numéros gagnants du Lotto 6/49 et Boule d’or de 20 millions${NBSP}$ | Lotto Stats`)
+  })
 
   it('has French text for every part of every game', () => {
     for (const game of GAMES) {

@@ -62,6 +62,8 @@
  * @property {PrizeDrawType[]} selectionDraws Draws won by the selection number printed on a ticket, not by the
  *   player's numbers, so they can't be checked or simulated. The API lists them as guaranteed draws.
  * @property {'national' | 'atlantic'} region Where the game is sold: across Canada, or in Atlantic Canada only
+ * @property {boolean} growingJackpot Whether the jackpot grows from draw to draw until it's won, so the page's title
+ *   shows the next one. Lotto 6/49's is the Gold Ball jackpot.
  * @property {string} drawDays e.g. 'Tuesday and Friday'
  * @property {number} drawsPerYear
  * @property {string} description One sentence for the page's introduction
@@ -99,6 +101,7 @@ export const GAMES = [
     extraDrawsLabel: 'Maxmillions & MaxPlus',
     selectionDraws: [],
     region: 'national',
+    growingJackpot: true,
     drawDays: 'Tuesday and Friday',
     drawsPerYear: 104,
     description: 'Pick 7 numbers from 1 to 52. A bonus number is drawn from the rest and counts toward the lower prizes.',
@@ -163,6 +166,7 @@ export const GAMES = [
       { type: 'Lotto649_Guaranteed', label: 'Extra guaranteed prizes', drawName: 'extra guaranteed prize', drawNamePlural: 'extra guaranteed prizes' }
     ],
     region: 'national',
+    growingJackpot: true,
     drawDays: 'Wednesday and Saturday',
     drawsPerYear: 104,
     description: 'Pick 6 numbers from 1 to 49 for the Classic draw. A bonus number is drawn from the rest and counts toward some of the lower prizes.',
@@ -228,6 +232,7 @@ export const GAMES = [
     extraDrawsLabel: 'Bonus Draws',
     selectionDraws: [],
     region: 'national',
+    growingJackpot: false,
     drawDays: 'Monday and Thursday',
     drawsPerYear: 104,
     description: 'Pick 5 numbers from 1 to 49, and a Grand Number from 1 to 7. The top prize is $1,000 a day for life.',
@@ -289,6 +294,7 @@ export const GAMES = [
       { type: 'Atlantic49_Guaranteed', label: 'Guaranteed prize', drawName: 'guaranteed prize', drawNamePlural: 'guaranteed prizes' }
     ],
     region: 'atlantic',
+    growingJackpot: false,
     drawDays: 'Wednesday and Saturday',
     drawsPerYear: 104,
     description: 'Pick 6 numbers from 1 to 49. A bonus number is drawn from the rest and counts toward some of the lower prizes. Sold only in Atlantic Canada.',
