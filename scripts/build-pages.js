@@ -18,8 +18,8 @@
 /** @import { Game } from '../public/js/games.js' */
 /** @import { Language } from '../public/js/languages.js' */
 /** @import { Draw } from '../public/js/types.js' */
-/** @import { NextJackpot } from '../public/js/text/en.js' */
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+/** @import { LatestNumbers, NextJackpot } from '../public/js/text/en.js' */
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { getLatestDraw, getRecentDraws } from '../public/js/api.js'
 import { API_BASE_URL, SITE_URL } from '../public/js/config.js'
@@ -32,6 +32,7 @@ import { renderLatest } from '../public/js/views/latest.js'
 import { renderFrequency, renderPrizes } from '../public/js/views/statistics.js'
 import { htmlOf, installStaticDocument, staticContainer, styleOf } from './static-dom.js'
 import { MANIFEST_FILE, manifest } from './manifest.js'
+import { previewSvg, renderPng } from './preview-images.js'
 import { breadcrumbData, faqData, jsonLdHtml, websiteData } from './structured-data.js'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -39,6 +40,8 @@ const PUBLIC = join(ROOT, 'public')
 const TEMPLATES = join(ROOT, 'templates')
 const OG_IMAGE_WIDTH = 1200
 const OG_IMAGE_HEIGHT = 630
+/** Where the preview images drawn with the latest numbers go, from the site's root (see preview-images.js) */
+const DRAWN_IMAGES = 'images/og/draws'
 
 /** @type {Record<Language, string>} Where each language's pages are, from the site's root */
 const PREFIXES = { en: '', fr: 'fr/' }
@@ -282,11 +285,14 @@ const resultsHtml = (game, { latest, draws }) => {
  * @param {Language} language
  * @param {Game} englishGame
  * @param {Results} results
+ * @param {string | null} image Its preview image with the latest numbers, from the site's root, or null to use the
+ *   game's fixed image
  * @returns {string}
  */
-const gamePage = (template, language, englishGame, results) => {
+const gamePage = (template, language, englishGame, results, image) => {
   const game = localizeGame(englishGame, language)
-  const text = t.gamePage(game, nextJackpot(game, results))
+  const latest = latestNumbers(results)
+  const text = t.gamePage(game, nextJackpot(game, results), latest)
   const root = language === 'en' ? '../' : '../../'
   const path = `${game.id}/`
   const note = t.checkerNote(game)
@@ -306,8 +312,8 @@ const gamePage = (template, language, englishGame, results) => {
       paths: samePath(path),
       title: text.ogTitle,
       description: text.description,
-      image: `images/og/${PREFIXES[language]}${game.id}.png`,
-      imageAlt: text.imageAlt,
+      image: image ?? `images/og/${PREFIXES[language]}${game.id}.png`,
+      imageAlt: image ? t.latest.shareText(game, latest.date, latest.numbers, latest.bonus) : text.imageAlt,
       structuredData: [breadcrumbsTo(language, game.name, path), faqData(t.faq(game))]
     }),
     languageSwitchHtml: languageSwitchHtml(language, root, samePath(path)),
@@ -338,6 +344,50 @@ const nextJackpot = (game, { latest }) => {
   if (!game.growingJackpot || !next?.jackpot) return null
 
   return { amount: formatMillions(next.jackpot), date: formatLongDate(next.draw_date), goldBall: Boolean(next.classic_jackpot) }
+}
+
+/**
+ * The latest draw's winning numbers, in the current language
+ * @param {Results} results
+ * @returns {LatestNumbers}
+ */
+const latestNumbers = ({ latest }) => ({
+  date: formatLongDate(latest.draw_date),
+  // The results have the numbers as text, e.g. '07'
+  numbers: latest.draw.winning_numbers.map(Number),
+  bonus: latest.draw.bonus_number ? Number(latest.draw.bonus_number) : null
+})
+
+/**
+ * Draws a game page's preview image with the latest winning numbers, in the current language. The file is named
+ * after the draw, so apps that remember a preview by its address show each new draw's.
+ * @param {Language} language
+ * @param {Game} englishGame
+ * @param {Results} results
+ * @returns {Promise<string | null>} The image's path from the site's root, or null if it couldn't be drawn, in which
+ *   case the page uses the game's fixed image
+ */
+const drawPreviewImage = async (language, englishGame, results) => {
+  const game = localizeGame(englishGame, language)
+  const { date, numbers, bonus } = latestNumbers(results)
+  const jackpot = nextJackpot(game, results)
+  const path = `${DRAWN_IMAGES}/${PREFIXES[language]}${game.id}-${results.latest.draw_date.slice(0, 10)}.png`
+
+  try {
+    const png = await renderPng(previewSvg({
+      game,
+      subtitle: t.ogImage.drawSubtitle(date),
+      numbers,
+      bonus,
+      fact: jackpot ? t.ogImage.nextJackpot(jackpot.amount, jackpot.goldBall) : t.ogImage.jackpotOdds(t.jackpotOdds(game))
+    }))
+    await mkdir(dirname(join(PUBLIC, path)), { recursive: true })
+    await writeFile(join(PUBLIC, path), png)
+    return path
+  } catch (error) {
+    console.warn(`Couldn't draw the preview image for ${game.name}, so its page uses the fixed one:`, error)
+    return null
+  }
 }
 
 /**
@@ -531,6 +581,9 @@ const RESULTS = new Map(GAMES.map((game, i) => [game, /** @type {Results} */ (ga
 /** @type {Map<string, string>} Contents by path */
 const pages = new Map()
 
+// Images from earlier builds are for older draws
+await rm(join(PUBLIC, DRAWN_IMAGES), { recursive: true, force: true })
+
 for (const language of LANGUAGES) {
   setLanguage(language)
   const folder = join(PUBLIC, PREFIXES[language])
@@ -538,7 +591,9 @@ for (const language of LANGUAGES) {
   pages.set(join(folder, 'index.html'), homePage(homeTemplate, language))
   pages.set(join(folder, MANIFEST_FILE), `${JSON.stringify(manifest(language), null, 2)}\n`)
   for (const game of GAMES) {
-    pages.set(join(folder, game.id, 'index.html'), gamePage(gameTemplate, language, game, /** @type {Results} */ (RESULTS.get(game))))
+    const results = /** @type {Results} */ (RESULTS.get(game))
+    const image = await drawPreviewImage(language, game, results)
+    pages.set(join(folder, game.id, 'index.html'), gamePage(gameTemplate, language, game, results, image))
   }
   for (const page of PROSE_PAGES) {
     pages.set(join(folder, prosePaths(page)[language]), prosePage(proseTemplate, /** @type {string} */ (ARTICLES.get(`${page}.${language}`)), language, page))

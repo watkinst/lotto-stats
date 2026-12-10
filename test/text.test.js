@@ -34,6 +34,11 @@ describe('English text', () => {
     assert.equal(goldBall.title, 'Lotto 6/49 winning numbers and $20 million Gold Ball jackpot | Lotto Stats')
   })
 
+  it('starts the description with the latest numbers', () => {
+    const page = EN.gamePage(DAILY_GRAND, null, { date: 'Monday, December 7, 2026', numbers: [2, 10, 16, 44, 49], bonus: 1 })
+    assert.match(page.description, /^Winning numbers for Monday, December 7, 2026: 2, 10, 16, 44, 49 and Grand Number 1\. The latest Daily Grand/)
+  })
+
   it('gives the jackpot odds for one set of numbers', () => {
     assert.equal(EN.jackpotOdds(LOTTO_649), '1 in 13,983,816')
     // A $6 Lotto Max play has four sets, so its published odds are a quarter of this: 1 in 33,446,140

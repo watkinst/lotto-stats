@@ -53,6 +53,16 @@ const jackpotOdds = (game) => formatOdds(tierProbability(game, game.tiers[0]))
 const of = (game) => game.french.of
 
 /**
+ * A draw's winning numbers, with the bonus number named
+ * @param {Game} game
+ * @param {readonly number[]} numbers
+ * @param {number | null} bonus
+ * @returns {string} e.g. '2, 4, 13, 24, 25, 41, 42 et numéro complémentaire 18'
+ */
+const drawNumbers = (game, numbers, bonus) =>
+  bonus === null ? list(numbers.map(String)) : `${numbers.join(', ')} et ${game.bonusName} ${bonus}`
+
+/**
  * @param {Game} game
  * @returns {string}
  */
@@ -144,7 +154,7 @@ export const FR = {
     responsibly: 'Chaque tirage est aléatoire, donc les statistiques décrivent le passé plutôt qu’elles ne prédisent l’avenir. Jouez de façon responsable.'
   },
 
-  gamePage: (game, jackpot = null) => {
+  gamePage: (game, jackpot = null, latest = null) => {
     const ogTitle = jackpot
       ? `Numéros gagnants ${of(game)} et ${jackpot.goldBall ? `Boule d’or de ${jackpot.amount}` : `gros lot de ${jackpot.amount}`}`
       : `Numéros gagnants ${of(game)}, probabilités et statistiques`
@@ -152,7 +162,8 @@ export const FR = {
 
     return {
       title: `${ogTitle} | Lotto Stats`,
-      description: (jackpot ? `Prochain tirage le ${jackpot.date}${NBSP}: ${jackpotName}. ` : '') + pageDescription(game),
+      description: (latest ? `Numéros gagnants du ${latest.date}${NBSP}: ${drawNumbers(game, latest.numbers, latest.bonus)}. ` : '') +
+        (jackpot ? `Prochain tirage le ${jackpot.date}${NBSP}: ${jackpotName}. ` : '') + pageDescription(game),
       ogTitle,
       imageAlt: `${game.name}${NBSP}: numéros gagnants, probabilités, statistiques et simulateur de tirages`,
       gamesNav: 'Jeux',
@@ -266,8 +277,7 @@ export const FR = {
     topPrize: 'lot principal',
     jackpot: 'gros lot',
     copiedMessage: 'Les numéros gagnants et leur lien sont copiés. Collez-les où vous voulez pour les partager.',
-    shareText: (game, date, numbers, bonus) =>
-      `Numéros gagnants ${of(game)} du ${date}${NBSP}: ${bonus === null ? list(numbers.map(String)) : `${numbers.join(', ')} et ${game.bonusName} ${bonus}`}`
+    shareText: (game, date, numbers, bonus) => `Numéros gagnants ${of(game)} du ${date}${NBSP}: ${drawNumbers(game, numbers, bonus)}`
   },
 
   sharing: {
@@ -363,6 +373,8 @@ export const FR = {
     homeSubtitle: 'Résultats, probabilités et statistiques de loterie au Canada atlantique',
     homeFact: 'Et un simulateur de tirages',
     gameSubtitle: 'Numéros gagnants, probabilités, statistiques et simulateur',
-    jackpotOdds: (odds) => `Probabilité du gros lot${NBSP}: <strong>${odds}</strong>`
+    jackpotOdds: (odds) => `Probabilité du gros lot${NBSP}: <strong>${odds}</strong>`,
+    drawSubtitle: (date) => `Numéros gagnants du ${date}`,
+    nextJackpot: (amount, goldBall) => `${goldBall ? 'Boule d’or' : 'Prochain gros lot'}${NBSP}: <strong>${amount}</strong>`
   }
 }

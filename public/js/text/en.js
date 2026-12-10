@@ -8,6 +8,13 @@
  * @property {string} date The next draw's date, e.g. 'Friday, December 11, 2026'
  * @property {boolean} goldBall Whether it's Lotto 6/49's Gold Ball jackpot
  */
+
+/**
+ * @typedef {object} LatestNumbers The latest draw's winning numbers
+ * @property {string} date e.g. 'Tuesday, December 8, 2026'
+ * @property {number[]} numbers
+ * @property {number | null} bonus
+ */
 import { formatCount, formatOdds, formatYears } from '../format.js'
 import { tierProbability } from '../lotto.js'
 
@@ -17,6 +24,16 @@ import { tierProbability } from '../lotto.js'
  * @returns {string} e.g. 'A, B and C'
  */
 const list = (words) => words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
+
+/**
+ * A draw's winning numbers, with the bonus number named
+ * @param {Game} game
+ * @param {readonly number[]} numbers
+ * @param {number | null} bonus
+ * @returns {string} e.g. '2, 4, 13, 24, 25, 41, 42 and Bonus 18'
+ */
+const drawNumbers = (game, numbers, bonus) =>
+  bonus === null ? list(numbers.map(String)) : `${numbers.join(', ')} and ${game.bonusName} ${bonus}`
 
 /**
  * Counts draws of one kind
@@ -140,14 +157,16 @@ export const EN = {
    * The text of a game's page that's written into it when it's generated
    * @param {Game} game
    * @param {NextJackpot | null} [jackpot] For a game whose jackpot grows, which the title and description then lead with
+   * @param {LatestNumbers | null} [latest] The latest draw, which the description starts with
    */
-  gamePage: (game, jackpot = null) => {
+  gamePage: (game, jackpot = null, latest = null) => {
     const jackpotName = jackpot && `${jackpot.amount} ${jackpot.goldBall ? 'Gold Ball jackpot' : 'jackpot'}`
     const ogTitle = jackpotName ? `${game.name} winning numbers and ${jackpotName}` : `${game.name} winning numbers, odds and statistics`
 
     return {
       title: `${ogTitle} | Lotto Stats`,
-      description: (jackpot ? `Next draw ${jackpot.date}: ${jackpotName}. ` : '') + pageDescription(game),
+      description: (latest ? `Winning numbers for ${latest.date}: ${drawNumbers(game, latest.numbers, latest.bonus)}. ` : '') +
+        (jackpot ? `Next draw ${jackpot.date}: ${jackpotName}. ` : '') + pageDescription(game),
       ogTitle,
       imageAlt: `${game.name}: winning numbers, odds, statistics and a draw simulator`,
       gamesNav: 'Games',
@@ -292,8 +311,7 @@ export const EN = {
      * @param {number | null} bonus
      * @returns {string} e.g. 'Lotto Max winning numbers for Tuesday, December 8, 2026: 2, 4, 13, 24, 25, 41, 42 and Bonus 18'
      */
-    shareText: (game, date, numbers, bonus) =>
-      `${game.name} winning numbers for ${date}: ${bonus === null ? list(numbers.map(String)) : `${numbers.join(', ')} and ${game.bonusName} ${bonus}`}`
+    shareText: (game, date, numbers, bonus) => `${game.name} winning numbers for ${date}: ${drawNumbers(game, numbers, bonus)}`
   },
 
   /** For the Share buttons */
@@ -413,7 +431,11 @@ export const EN = {
     homeFact: 'Plus a draw simulator',
     gameSubtitle: 'Winning numbers, odds, statistics and a draw simulator',
     /** @param {string} odds */
-    jackpotOdds: (odds) => `Jackpot odds: <strong>${odds}</strong>`
+    jackpotOdds: (odds) => `Jackpot odds: <strong>${odds}</strong>`,
+    /** @param {string} date e.g. 'Tuesday, December 8, 2026' */
+    drawSubtitle: (date) => `Winning numbers for ${date}`,
+    /** @param {string} amount e.g. '$65 million' @param {boolean} goldBall Whether it's Lotto 6/49's Gold Ball jackpot */
+    nextJackpot: (amount, goldBall) => `${goldBall ? 'Gold Ball jackpot' : 'Next jackpot'}: <strong>${amount}</strong>`
   }
 }
 
