@@ -32,7 +32,8 @@
     "build": "node scripts/build-pages.js",
     "og-images": "node scripts/build-og-images.js",
     "test": "node --test \"test/**/*.test.js\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/build-icons.js"
   },
   "author": "Trevor Watkinson",
   "license": "MIT",

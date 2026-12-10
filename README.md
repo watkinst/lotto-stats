@@ -45,6 +45,8 @@ The generated pages aren't committed: the host builds them on every deploy, and 
 
 Each page has a canonical URL, `hreflang` links to its other language, and Open Graph tags, so links shared on social media and in messages show a title, a summary and a preview image. Each also has structured data (JSON-LD, made by `scripts/structured-data.js`) for search engines: the site's name on the home pages, breadcrumbs on the other pages, and the questions and answers on the game pages. In the sitemap, each game page's entry is dated with its latest draw (`lastmod`), so search engines fetch it again after a draw; the other pages have no date, since their content doesn't change with the draws. The images are in `public/images/og/`, with the French ones in `public/images/og/fr/`; `npm run og-images` remakes them with Google Chrome (set `CHROME_PATH` if it isn't installed in the usual place for macOS).
 
+The site can be saved to a phone's home screen or installed as an app. Each page links to an icon for iPhones and iPads (`public/apple-touch-icon.png`) and to a web app manifest for its language (`manifest.webmanifest`, and `fr/manifest.webmanifest` in French, written by the build from `scripts/manifest.js`), which gives the name, colours and icons and opens that language's home page. The icons are drawn from the gold ball in `public/favicon.svg`; `npm run icons` remakes them with Google Chrome, like the preview images.
+
 ### Languages
 All of the site's text is in `public/js/text/en.js` and `public/js/text/fr.js`. The type check makes sure the French has everything the English has. Each game's own text, such as its prize names and FAQ, is in `public/js/games.js`, with the French under `french`. Numbers, money and dates are formatted for each language with the browser's `Intl` formatters.
 
@@ -63,13 +65,18 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `scripts/structured-data.js` | The structured data (JSON-LD) in each page's head, for search engines |
 | `scripts/static-dom.js` | Lets the page's views run in Node, so the build can render the results |
 | `scripts/check-live.js` | Checks whether the live pages show each game's latest draw, for the scheduled deploy |
+| `scripts/manifest.js` | The web app manifest for each language |
 | `scripts/build-og-images.js` | Makes the link preview images (`npm run og-images`) |
+| `scripts/build-icons.js` | Makes the home screen and app icons (`npm run icons`) |
+| `scripts/screenshot.js` | Draws HTML to PNG files with headless Chrome, for the preview images and icons |
 | `public/index.html` | The home page (generated) |
 | `public/<game id>/index.html` | Each game's page (generated) |
 | `public/fr/` | The same pages in French (generated) |
 | `public/404.html` | The page for addresses with nothing at them (generated) |
 | `public/sitemap.xml`, `public/robots.txt` | For search engines (the sitemap is generated) |
+| `public/manifest.webmanifest`, `public/fr/manifest.webmanifest` | The web app manifests (generated) |
 | `public/images/og/` | Link preview images (generated, and committed, since they're made with Chrome) |
+| `public/apple-touch-icon.png`, `public/images/icons/` | Home screen and app icons (generated, and committed, since they're made with Chrome) |
 | `public/about.html`, `public/privacy.html` | The About page and the privacy policy (generated), and in French `public/fr/a-propos.html` and `public/fr/confidentialite.html` |
 | `public/css/styles.css` | Styles |
 | `public/js/main.js` | Entry point for a game's page: loads the game's results and connects the parts of the page |
@@ -98,8 +105,9 @@ Requires Node.js 26. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm u
 
 - `npm test` runs the tests with Node's built-in test runner.
 - `npm run typecheck` checks the JavaScript's types.
-- `npm run build` remakes the pages and the sitemap, in both languages, with the latest results. Run it after changing a template, a game's definition or the text.
+- `npm run build` remakes the pages, the sitemap and the manifests, in both languages, with the latest results. Run it after changing a template, a game's definition or the text.
 - `npm run og-images` remakes the link preview images.
+- `npm run icons` remakes the home screen and app icons. Run it after changing `public/favicon.svg`.
 
 ## Deployment
 The site is a static site: the host runs `npm run build` and serves the `public` folder. It's hosted on DigitalOcean App Platform, as a static site component with:

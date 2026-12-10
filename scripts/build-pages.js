@@ -1,8 +1,8 @@
 // Writes the home page, a page for each game, the About and privacy pages, the guides, the page for missing addresses
-// (404.html) and the sitemap into public/, from the templates in templates/, the game definitions in
-// public/js/games.js and the text in public/js/text/. The About and privacy pages' and the guides' text is written by
-// hand, in templates/prose/. Each page is
-// written in English, at the site's root, and in French, under fr/; 404.html has both languages on one page.
+// (404.html), the sitemap and the web app manifests (see manifest.js) into public/, from the templates in templates/,
+// the game definitions in public/js/games.js and the text in public/js/text/. The About and privacy pages' and the
+// guides' text is written by hand, in templates/prose/. Each page is written in English, at the site's root, and in
+// French, under fr/; 404.html has both languages on one page.
 // Each game gets its own page so that search engines see its title, headings and text without running any JavaScript.
 // Each page's head also has structured data for search engines (see structured-data.js), and the sitemap dates each
 // game page with its latest draw.
@@ -30,6 +30,7 @@ import { renderAtlanticWinners } from '../public/js/views/atlantic.js'
 import { renderLatest } from '../public/js/views/latest.js'
 import { renderFrequency, renderPrizes } from '../public/js/views/statistics.js'
 import { htmlOf, installStaticDocument, staticContainer, styleOf } from './static-dom.js'
+import { MANIFEST_FILE, manifest } from './manifest.js'
 import { breadcrumbData, faqData, jsonLdHtml, websiteData } from './structured-data.js'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -295,6 +296,8 @@ const gamePage = (template, language, englishGame, results) => {
     p: t.page,
     lang: LOCALES[language],
     root,
+    manifestPath: `${PREFIXES[language]}${MANIFEST_FILE}`,
+    siteName: t.siteName,
     homeHref: '../',
     gameId: game.id,
     socialHtml: headHtml({
@@ -338,6 +341,8 @@ const homePage = (template, language) => {
     p: t.page,
     lang: LOCALES[language],
     root,
+    manifestPath: `${PREFIXES[language]}${MANIFEST_FILE}`,
+    siteName: t.siteName,
     title: home.title,
     description: home.description(games),
     socialHtml: headHtml({
@@ -403,6 +408,7 @@ ${indent(links.join('\n'), 4)}
   return fill(template, {
     p: t.page,
     lang: LOCALES.en,
+    siteName: t.siteName,
     title: `${LANGUAGES.map(language => TEXTS[language].notFound.heading).join(' · ')} | ${t.siteName}`,
     partsHtml: parts.join('\n\n'),
     footerHtml: footerHtml('en', '/')
@@ -434,6 +440,8 @@ ${otherGuides.map(guide => `  <li><a href="${t.prosePages[guide].path}">${escape
     p: t.page,
     lang: LOCALES[language],
     root,
+    manifestPath: `${PREFIXES[language]}${MANIFEST_FILE}`,
+    siteName: t.siteName,
     title,
     description,
     socialHtml: headHtml({
@@ -513,6 +521,7 @@ for (const language of LANGUAGES) {
   const folder = join(PUBLIC, PREFIXES[language])
 
   pages.set(join(folder, 'index.html'), homePage(homeTemplate, language))
+  pages.set(join(folder, MANIFEST_FILE), `${JSON.stringify(manifest(language), null, 2)}\n`)
   for (const game of GAMES) {
     pages.set(join(folder, game.id, 'index.html'), gamePage(gameTemplate, language, game, /** @type {Results} */ (RESULTS.get(game))))
   }

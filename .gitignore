@@ -8,3 +8,5 @@ node_modules
 /public/*/index.html
 /public/fr/*/index.html
 /public/sitemap.xml
+/public/manifest.webmanifest
+/public/fr/manifest.webmanifest

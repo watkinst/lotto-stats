@@ -2,23 +2,20 @@
 // game, in public/images/og/ for English and public/images/og/fr/ for French. Each is drawn as HTML and screenshotted with headless Chrome at 1200 × 630.
 //
 // The images are committed, so this only needs to run when a game or the design changes: `npm run og-images`.
-// It needs Google Chrome. Set CHROME_PATH if it isn't in the usual place for macOS.
+// It needs Google Chrome: see screenshot.js.
 /** @import { Game } from '../public/js/games.js' */
 /** @import { Language } from '../public/js/languages.js' */
-import { execFile } from 'node:child_process'
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { promisify } from 'node:util'
+import { mkdir } from 'node:fs/promises'
+import { join, relative } from 'node:path'
 import { SITE_URL } from '../public/js/config.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
 import { LANGUAGES, LOCALES } from '../public/js/languages.js'
 import { quickPick } from '../public/js/lotto.js'
 import { setLanguage, t } from '../public/js/text.js'
+import { screenshot } from './screenshot.js'
 
-const CHROME_PATH = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const OUTPUT = join(import.meta.dirname, '..', 'public', 'images', 'og')
+const ROOT = join(import.meta.dirname, '..')
+const OUTPUT = join(ROOT, 'public', 'images', 'og')
 
 /** @type {Record<Language, string>} Where each language's images go, within OUTPUT */
 const FOLDERS = { en: '', fr: 'fr' }
@@ -158,29 +155,9 @@ const imagesIn = (language) => {
 
 const images = LANGUAGES.flatMap(imagesIn)
 
-const run = promisify(execFile)
-const work = await mkdtemp(join(tmpdir(), 'og-images-'))
 for (const folder of Object.values(FOLDERS)) await mkdir(join(OUTPUT, folder), { recursive: true })
 
-try {
-  for (const { name, html } of images) {
-    const page = join(work, `${name.replaceAll('/', '-')}.html`)
-    const output = join(OUTPUT, `${name}.png`)
-    await writeFile(page, html)
-
-    await run(CHROME_PATH, [
-      '--headless=new',
-      `--user-data-dir=${join(work, 'profile')}`,
-      '--no-first-run',
-      '--hide-scrollbars',
-      '--force-device-scale-factor=1',
-      `--window-size=${WIDTH},${HEIGHT}`,
-      `--screenshot=${output}`,
-      pathToFileURL(page).href
-    ])
-
-    console.log(`Wrote public/images/og/${name}.png`)
-  }
-} finally {
-  await rm(work, { recursive: true, force: true })
-}
+await screenshot(
+  images.map(({ name, html }) => ({ html, output: join(OUTPUT, `${name}.png`), width: WIDTH, height: HEIGHT })),
+  ({ output }) => console.log(`Wrote ${relative(ROOT, output)}`)
+)
