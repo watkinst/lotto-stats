@@ -49,6 +49,8 @@ The site can be saved to a phone's home screen or installed as an app. Each page
 
 The site also works offline, through a service worker (`public/sw.js`, started by `public/js/offline.js` on every page except the 404 page). Every request still goes to the network first, so nothing changes while online, but each page, script and set of results is also kept in the browser, and used when the network can't be reached. The first visit keeps the page, everything it loads, the home page in its language and the simulator's script. A page that was never opened falls back to the home page. Because it always asks the network first, a deploy needs no change to the service worker. It runs on `localhost` too; to start afresh, clear the site's data in the browser's developer tools.
 
+Visits are counted with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/), which uses no cookies, so no consent banner is needed. `public/js/analytics.js` loads it on every page with the token `ANALYTICS_TOKEN` in `public/js/config.js`, except when running locally. The counts are in the Cloudflare dashboard, under Web Analytics. The privacy policy describes what it records.
+
 ### Languages
 All of the site's text is in `public/js/text/en.js` and `public/js/text/fr.js`. The type check makes sure the French has everything the English has. Each game's own text, such as its prize names and FAQ, is in `public/js/games.js`, with the French under `french`. Numbers, money and dates are formatted for each language with the browser's `Intl` formatters.
 
@@ -81,9 +83,10 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `public/apple-touch-icon.png`, `public/images/icons/` | Home screen and app icons (generated, and committed, since they're made with Chrome) |
 | `public/about.html`, `public/privacy.html` | The About page and the privacy policy (generated), and in French `public/fr/a-propos.html` and `public/fr/confidentialite.html` |
 | `public/css/styles.css` | Styles |
+| `public/js/analytics.js` | Counts visits with Cloudflare Web Analytics |
 | `public/sw.js`, `public/js/offline.js` | The service worker that lets the site work offline, and the script that starts it |
 | `public/js/main.js` | Entry point for a game's page: loads the game's results and connects the parts of the page |
-| `public/js/config.js` | Site URL, proxy URL, request timeout and AdSense IDs |
+| `public/js/config.js` | Site URL, proxy URL, request timeout, analytics token and AdSense IDs |
 | `public/js/ads.js` | Fills the ad spots with AdSense ads, or placeholders when running locally |
 | `public/js/games.js` | Each game's rules, prize levels, extra draws and FAQ, in English and French |
 | `public/js/text.js`, `public/js/text/` | The site's text in each language, used both on the pages and when making them |

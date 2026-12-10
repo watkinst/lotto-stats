@@ -17,6 +17,12 @@ export const REQUEST_TIMEOUT_MS = 60 * 1000
 // spot needs the ID of a display ad unit created for it in AdSense (Ads → By ad unit), with its size set to
 // Responsive. styles.css gives each spot an exact standard size for the screen, which AdSense uses.
 
+/**
+ * The site's Cloudflare Web Analytics token, from the snippet Cloudflare gives for the site. It isn't a secret: it
+ * only lets pages report visits. Empty to count nothing.
+ */
+export const ANALYTICS_TOKEN = '4e3d3186ef8c4825b37b6118c65fb0b3'
+
 /** e.g. 'ca-pub-1234567890123456' */
 export const ADSENSE_CLIENT = 'ca-pub-4988291228335260'
 
