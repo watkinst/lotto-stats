@@ -1,6 +1,7 @@
-// Writes the home page, a page for each game, the About and privacy pages, the page for missing addresses (404.html)
-// and the sitemap into public/, from the templates in templates/, the game definitions in public/js/games.js and the
-// text in public/js/text/. The About and privacy pages' text is written by hand, in templates/prose/. Each page is
+// Writes the home page, a page for each game, the About and privacy pages, the guides, the page for missing addresses
+// (404.html) and the sitemap into public/, from the templates in templates/, the game definitions in
+// public/js/games.js and the text in public/js/text/. The About and privacy pages' and the guides' text is written by
+// hand, in templates/prose/. Each page is
 // written in English, at the site's root, and in French, under fr/; 404.html has both languages on one page.
 // Each game gets its own page so that search engines see its title, headings and text without running any JavaScript.
 // Each page's head also has structured data for search engines (see structured-data.js), and the sitemap dates each
@@ -44,8 +45,11 @@ const PREFIXES = { en: '', fr: 'fr/' }
 const COPYRIGHT_OWNER = 'Trevor Watkinson'
 const COPYRIGHT_START = 2026
 
+/** The guides, written by hand in templates/prose/ like the pages below, and listed on the home page */
+const GUIDES = /** @type {const} */ (['odds', 'jackpot', 'hotCold'])
+
 /** The pages written by hand in templates/prose/, one file per language, e.g. about.fr.html */
-const PROSE_PAGES = /** @type {const} */ (['privacy', 'about'])
+const PROSE_PAGES = /** @type {const} */ (['privacy', 'about', ...GUIDES])
 
 /** @typedef {typeof PROSE_PAGES[number]} ProsePage */
 
@@ -61,11 +65,7 @@ const samePath = (path) => ({ en: path, fr: path })
  * @param {ProsePage} page
  * @returns {Record<Language, string>} e.g. { en: 'about.html', fr: 'a-propos.html' }
  */
-const prosePaths = (page) => {
-  /** @param {Language} language */
-  const path = (language) => page === 'privacy' ? TEXTS[language].page.privacyPath : TEXTS[language].page.aboutPath
-  return { en: path('en'), fr: path('fr') }
-}
+const prosePaths = (page) => ({ en: TEXTS.en.prosePages[page].path, fr: TEXTS.fr.prosePages[page].path })
 
 /**
  * A page's full address
@@ -193,18 +193,24 @@ const copyrightYears = (year = new Date().getFullYear()) => year > COPYRIGHT_STA
  * @param {string} root The path from the page to the site's root, e.g. '../'
  * @returns {string}
  */
-const footerHtml = (language, root) => indent(`<footer class="site-footer">
+const footerHtml = (language, root) => {
+  // The home page in the page's language. From a page at the site's root, that's './', not ''.
+  const home = `${root}${PREFIXES[language]}` || './'
+
+  return indent(`<footer class="site-footer">
   <div class="container">
     <p>${escapeHtml(t.tagline)}. ${escapeHtml(t.page.notAffiliated)}</p>
     <p>
-      <a href="${root}${PREFIXES[language]}${t.page.aboutPath}">${escapeHtml(t.page.about)}</a> ·
-      <a href="${root}${PREFIXES[language]}${t.page.privacyPath}">${escapeHtml(t.page.privacyPolicy)}</a> ·
+      <a href="${home}#guides">${escapeHtml(t.page.guides)}</a> ·
+      <a href="${root}${PREFIXES[language]}${t.prosePages.about.path}">${escapeHtml(t.prosePages.about.name)}</a> ·
+      <a href="${root}${PREFIXES[language]}${t.prosePages.privacy.path}">${escapeHtml(t.prosePages.privacy.name)}</a> ·
       <a href="https://github.com/watkinst/lotto-stats">${escapeHtml(t.page.sourceCode)}</a> ·
       <a href="https://github.com/watkinst/atlantic-lottery-node-proxy-server">${escapeHtml(t.page.proxy)}</a>
     </p>
     <p>© ${copyrightYears()} ${COPYRIGHT_OWNER}</p>
   </div>
 </footer>`, 2)
+}
 
 /**
  * @typedef {object} Results A game's results, as the page's script gets them from the proxy
@@ -357,6 +363,10 @@ const homePage = (template, language) => {
   <h3 class="feature__name">${escapeHtml(feature.name)}</h3>
   <p class="feature__description">${escapeHtml(feature.description)}</p>
 </li>`).join('\n'), 10),
+    guidesHtml: indent(GUIDES.map(guide => `<li class="feature">
+  <h3 class="feature__name"><a href="${t.prosePages[guide].path}">${escapeHtml(t.prosePages[guide].name)}</a></h3>
+  <p class="feature__description">${escapeHtml(t.prosePages[guide].description)}</p>
+</li>`).join('\n'), 10),
     footerHtml: footerHtml(language, root)
   })
 }
@@ -410,8 +420,15 @@ ${indent(links.join('\n'), 4)}
 const prosePage = (template, article, language, page) => {
   const root = language === 'en' ? '' : '../'
   const paths = prosePaths(page)
-  const { title, description } = t.prosePages[page]
-  const name = page === 'privacy' ? t.page.privacyPolicy : t.page.about
+  const { name, title, description } = t.prosePages[page]
+  const otherGuides = GUIDES.filter(guide => guide !== page)
+  // A guide ends with links to the others
+  const moreGuidesHtml = otherGuides.length < GUIDES.length ? `
+
+<h2>${escapeHtml(t.page.moreGuides)}</h2>
+<ul>
+${otherGuides.map(guide => `  <li><a href="${t.prosePages[guide].path}">${escapeHtml(t.prosePages[guide].name)}</a></li>`).join('\n')}
+</ul>` : ''
 
   return fill(template, {
     p: t.page,
@@ -429,7 +446,7 @@ const prosePage = (template, article, language, page) => {
       structuredData: [breadcrumbsTo(language, name, paths[language])]
     }),
     languageSwitchHtml: languageSwitchHtml(language, root, paths),
-    articleHtml: fill(article, { privacyHref: t.page.privacyPath }).trimEnd(),
+    articleHtml: fill(article, { privacyHref: t.prosePages.privacy.path }).trimEnd() + indent(moreGuidesHtml, 6),
     footerHtml: footerHtml(language, root)
   })
 }

@@ -53,25 +53,46 @@ export const EN = {
     notAffiliated: 'Not affiliated with or endorsed by Atlantic Lottery. Please play responsibly.',
     siteNav: 'Site',
     backToSite: 'Back to Lotto Stats',
-    privacyPolicy: 'Privacy policy',
-    privacyPath: 'privacy.html',
-    about: 'About',
-    aboutPath: 'about.html',
+    guides: 'Guides',
+    moreGuides: 'More guides',
     sourceCode: 'Source code',
     proxy: 'Atlantic Lottery API Proxy',
     advertisement: 'Advertisement',
     ogLocale: 'en_CA'
   },
 
-  // The pages written by hand in templates/prose/, with the text for their head
+  // The pages written by hand in templates/prose/: each one's name for links and breadcrumbs, its file name, and the
+  // text for its head
   prosePages: {
     privacy: {
+      name: 'Privacy policy',
+      path: 'privacy.html',
       title: 'Privacy policy | Lotto Stats',
       description: 'How Lotto Stats handles your information, including the numbers saved in your browser and the cookies Google uses to show ads.'
     },
     about: {
+      name: 'About',
+      path: 'about.html',
       title: 'About Lotto Stats',
       description: 'Who makes Lotto Stats, where its lottery results come from, and how it’s independent of Atlantic Lottery.'
+    },
+    odds: {
+      name: 'What lottery odds really mean',
+      path: 'lottery-odds.html',
+      title: 'What lottery odds really mean | Lotto Stats',
+      description: 'Where lottery odds come from, how to read them, and the odds of winning Lotto Max, Lotto 6/49, Daily Grand and Atlantic 49, with examples that make the numbers easier to picture.'
+    },
+    jackpot: {
+      name: 'How long would it take to win the jackpot?',
+      path: 'how-long-to-win-the-jackpot.html',
+      title: 'How long would it take to win the lottery jackpot? | Lotto Stats',
+      description: 'How many years of playing it takes, on average, to win the Lotto Max, Lotto 6/49, Daily Grand or Atlantic 49 jackpot, and why some players would win much sooner or much later.'
+    },
+    hotCold: {
+      name: 'Do hot and cold numbers predict anything?',
+      path: 'hot-and-cold-numbers.html',
+      title: 'Hot and cold lottery numbers: do they predict anything? | Lotto Stats',
+      description: 'What hot and cold lottery numbers are, why some numbers come up far more often than others over a hundred draws, and why that can’t predict the next draw.'
     }
   },
 
@@ -91,6 +112,7 @@ export const EN = {
     imageAlt: 'Lotto Stats: lottery results, odds and statistics for Atlantic Canada',
     gamesNav: 'Games',
     featuresNav: 'What you can do',
+    guidesNav: 'Guides',
     heading: 'Lottery results, odds and statistics for Atlantic Canada',
     intro: 'Unofficial results, statistics and odds for lotteries sold in Atlantic Canada. Check your numbers against past draws, see how often each number comes up, and find out how long a simulated player would wait for a jackpot.',
     chooseGame: 'Choose a game',

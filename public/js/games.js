@@ -105,11 +105,11 @@ export const GAMES = [
     faq: [
       {
         question: 'What are Maxmillions and MaxPlus?',
-        answer: 'Extra draws held alongside some main draws, each with its own 7 winning numbers. Matching all 7 numbers of one wins its prize: $1,000,000 for Maxmillions and $100,000 for MaxPlus. Your numbers are checked against these too.'
+        answer: 'Extra draws, each with its own 7 winning numbers. MaxPlus draws are held with every main draw, and Maxmillions draws with some of them. Matching all 7 numbers of one wins its prize: $1,000,000 for Maxmillions and $100,000 for MaxPlus. Your numbers are checked against these too.'
       },
       {
-        question: 'A Lotto Max play has three sets of numbers. Why can I only pick one?',
-        answer: 'The odds, the checker and the simulator are all for one set of numbers. Three sets improve the chances of the play as a whole about three times, which is still a long way from likely.'
+        question: 'A Lotto Max play has four sets of numbers. Why can I only pick one?',
+        answer: 'The odds, the checker and the simulator are all for one set of numbers. Four sets improve the chances of the play as a whole about four times, which is still a long way from likely.'
       }
     ],
     french: {
@@ -129,11 +129,11 @@ export const GAMES = [
       faq: [
         {
           question: 'Que sont les Maxmillions et les MaxPlus?',
-          answer: 'Des tirages supplémentaires qui ont lieu en même temps que certains tirages principaux, chacun avec ses propres 7 numéros gagnants. Il faut avoir les 7 numéros de l’un d’eux pour gagner son lot\u00a0: 1\u00a0000\u00a0000\u00a0$ pour un Maxmillions et 100\u00a0000\u00a0$ pour un MaxPlus. Vos numéros sont aussi comparés à ceux de ces tirages.'
+          answer: 'Des tirages supplémentaires, chacun avec ses propres 7 numéros gagnants. Des tirages MaxPlus ont lieu à chaque tirage principal, et des tirages Maxmillions à certains d’entre eux. Il faut avoir les 7 numéros de l’un d’eux pour gagner son lot\u00a0: 1\u00a0000\u00a0000\u00a0$ pour un Maxmillions et 100\u00a0000\u00a0$ pour un MaxPlus. Vos numéros sont aussi comparés à ceux de ces tirages.'
         },
         {
-          question: 'Une participation au Lotto Max comprend trois sélections de numéros. Pourquoi ne puis-je en choisir qu’une?',
-          answer: 'Les probabilités, la vérification et le simulateur portent tous sur une seule sélection de numéros. Trois sélections rendent la participation environ trois fois plus susceptible de gagner, ce qui reste très loin d’être probable.'
+          question: 'Une participation au Lotto Max comprend quatre sélections de numéros. Pourquoi ne puis-je en choisir qu’une?',
+          answer: 'Les probabilités, la vérification et le simulateur portent tous sur une seule sélection de numéros. Quatre sélections rendent la participation environ quatre fois plus susceptible de gagner, ce qui reste très loin d’être probable.'
         }
       ]
     }
@@ -234,7 +234,7 @@ export const GAMES = [
     faq: [
       {
         question: 'How do the Daily Grand prizes work?',
-        answer: "The top prize is $1,000 a day for life, and the second prize is $25,000 a year for life. Atlantic Lottery's results give each of them a cash value ($7,000,000 and $500,000), which the statistics use. Winners can choose a lump sum instead."
+        answer: "The top prize is $1,000 a day for life, and the second prize is $25,000 a year for life. Atlantic Lottery's results give each of them a cash value, which the statistics use: $7,000,000 for the top prize, and $500,000 for the second, or less when more than one ticket wins it. Winners can choose a lump sum instead."
       },
       {
         question: 'What are Bonus Draws?',
@@ -257,7 +257,7 @@ export const GAMES = [
       faq: [
         {
           question: 'Comment fonctionnent les lots de Grande Vie?',
-          answer: 'Le lot principal est de 1\u00a0000\u00a0$ par jour à vie, et le deuxième lot, de 25\u00a0000\u00a0$ par année à vie. Les résultats de la Société des loteries de l’Atlantique donnent à chacun une valeur en argent (7\u00a0000\u00a0000\u00a0$ et 500\u00a0000\u00a0$), qu’utilisent les statistiques. Les gagnants peuvent plutôt choisir un montant forfaitaire.'
+          answer: 'Le lot principal est de 1\u00a0000\u00a0$ par jour à vie, et le deuxième lot, de 25\u00a0000\u00a0$ par année à vie. Les résultats de la Société des loteries de l’Atlantique donnent à chacun une valeur en argent, qu’utilisent les statistiques\u00a0: 7\u00a0000\u00a0000\u00a0$ pour le lot principal, et 500\u00a0000\u00a0$ pour le deuxième, ou moins quand plus d’un billet le gagne. Les gagnants peuvent plutôt choisir un montant forfaitaire.'
         },
         {
           question: 'Que sont les tirages bonus?',

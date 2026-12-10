@@ -921,6 +921,23 @@ input {
   text-align: right;
 }
 
+/* Tables in long-form text, such as the guides, have words in them: let those wrap, and keep the numbers whole */
+.prose .table-wrapper {
+  margin: 1rem 0;
+}
+
+.prose .table thead th,
+.prose .table :is(th, td):not(.numeric) {
+  white-space: normal;
+}
+
+@media (max-width: 30rem) {
+  .prose .table th,
+  .prose .table td {
+    padding: 0.5rem 0.4rem;
+  }
+}
+
 .table__row--highlight td {
   font-weight: 700;
   color: var(--gold);

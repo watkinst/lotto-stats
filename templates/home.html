@@ -19,6 +19,7 @@
       <nav class="site-nav" aria-label="{{p.sectionsNav}}">
         <a href="#games">{{t.gamesNav}}</a>
         <a href="#features">{{t.featuresNav}}</a>
+        <a href="#guides">{{t.guidesNav}}</a>
       </nav>
 {{{languageSwitchHtml}}}
     </div>
@@ -48,6 +49,15 @@
 {{{featuresHtml}}}
         </ul>
         <p class="section__intro">{{t.responsibly}}</p>
+      </div>
+    </section>
+
+    <section id="guides" class="section" aria-labelledby="guides-heading">
+      <div class="container">
+        <h2 id="guides-heading">{{t.guidesNav}}</h2>
+        <ul class="features">
+{{{guidesHtml}}}
+        </ul>
       </div>
     </section>
   </main>

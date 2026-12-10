@@ -74,10 +74,8 @@ export const FR = {
     notAffiliated: `Ni affilié à ${ALC}, ni approuvé par elle. Jouez de façon responsable.`,
     siteNav: 'Site',
     backToSite: 'Retour à Lotto Stats',
-    privacyPolicy: 'Politique de confidentialité',
-    privacyPath: 'confidentialite.html',
-    about: 'À propos',
-    aboutPath: 'a-propos.html',
+    guides: 'Guides',
+    moreGuides: 'Autres guides',
     sourceCode: 'Code source',
     proxy: 'Proxy de l’API de la Société des loteries de l’Atlantique',
     advertisement: 'Publicité',
@@ -86,12 +84,34 @@ export const FR = {
 
   prosePages: {
     privacy: {
+      name: 'Politique de confidentialité',
+      path: 'confidentialite.html',
       title: 'Politique de confidentialité | Lotto Stats',
       description: 'Comment Lotto Stats traite vos renseignements, y compris les numéros enregistrés dans votre navigateur et les témoins utilisés par Google pour afficher des publicités.'
     },
     about: {
+      name: 'À propos',
+      path: 'a-propos.html',
       title: 'À propos de Lotto Stats',
       description: `Qui fait Lotto Stats, d’où viennent ses résultats de loterie et en quoi il est indépendant de ${ALC}.`
+    },
+    odds: {
+      name: 'Ce que veulent vraiment dire les probabilités de la loterie',
+      path: 'probabilites-loterie.html',
+      title: 'Ce que veulent vraiment dire les probabilités de la loterie | Lotto Stats',
+      description: 'D’où viennent les probabilités de la loterie, comment les lire, et les chances de gagner au Lotto Max, au Lotto 6/49, à Grande Vie et à l’Atlantic 49, avec des exemples qui rendent ces nombres plus faciles à imaginer.'
+    },
+    jackpot: {
+      name: 'Combien de temps faudrait-il pour gagner le gros lot?',
+      path: 'combien-de-temps-pour-gagner-le-gros-lot.html',
+      title: 'Combien de temps faudrait-il pour gagner le gros lot? | Lotto Stats',
+      description: 'Combien d’années il faut jouer, en moyenne, pour gagner le gros lot du Lotto Max, du Lotto 6/49, de Grande Vie ou de l’Atlantic 49, et pourquoi certains joueurs gagneraient bien plus tôt ou bien plus tard.'
+    },
+    hotCold: {
+      name: 'Les numéros chauds et froids prédisent-ils quelque chose?',
+      path: 'numeros-chauds-et-froids.html',
+      title: `Numéros chauds et froids${NBSP}: prédisent-ils quelque chose? | Lotto Stats`,
+      description: 'Ce que sont les numéros chauds et froids, pourquoi certains numéros sortent bien plus souvent que d’autres sur une centaine de tirages, et pourquoi cela ne permet pas de prédire le prochain tirage.'
     }
   },
 
@@ -108,6 +128,7 @@ export const FR = {
     imageAlt: `Lotto Stats${NBSP}: résultats, probabilités et statistiques de loterie au Canada atlantique`,
     gamesNav: 'Jeux',
     featuresNav: 'Ce que vous pouvez faire',
+    guidesNav: 'Guides',
     heading: 'Résultats, probabilités et statistiques de loterie au Canada atlantique',
     intro: 'Résultats, statistiques et probabilités non officiels des loteries vendues au Canada atlantique. Comparez vos numéros aux tirages passés, voyez combien de fois chaque numéro sort et découvrez combien de temps un joueur simulé attendrait avant de gagner un gros lot.',
     chooseGame: 'Choisissez un jeu',
