@@ -72,7 +72,7 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `scripts/build-pages.js` | Makes the pages and the sitemap from the templates, with the latest results (`npm run build`) |
 | `scripts/structured-data.js` | The structured data (JSON-LD) in each page's head, for search engines |
 | `scripts/static-dom.js` | Lets the page's views run in Node, so the build can render the results |
-| `scripts/check-live.js` | Checks whether the live pages show each game's latest draw, for the scheduled deploy |
+| `scripts/check-live.js` | Checks whether the live pages show each game's latest draw |
 | `scripts/manifest.js` | The web app manifest for each language |
 | `scripts/build-og-images.js` | Makes the fixed link preview images (`npm run og-images`) |
 | `scripts/preview-images.js` | Draws each game page's link preview image with its latest numbers, during the build |
@@ -134,9 +134,9 @@ The site is a static site: the host runs `npm run build` and serves the `public`
 Any static host that runs a build command works the same way, such as Netlify or Cloudflare Pages.
 
 ### Deploying after each draw
-The pages hold the results they were built with, so the site has to be rebuilt when a new draw comes out. The `Deploy after draws` workflow does that: every 15 minutes during the evening draws, it runs `scripts/check-live.js`, and asks App Platform to rebuild and deploy if a live page is older than the latest draw. It also redeploys every morning, so the next jackpots stay current, and you can run it from the Actions tab to redeploy at once. A failed build doesn't replace the live site, and the next run tries again.
+The pages hold the results they were built with, so the site has to be rebuilt when a new draw comes out, and when the next jackpot is announced. The [Atlantic Lottery API Proxy](https://github.com/watkinst/atlantic-lottery-node-proxy-server) does that: it watches the games' latest results, and asks App Platform to rebuild and deploy the site once they've changed and then stayed the same for 21 minutes, long enough for every cached copy of the old results to expire. A draw is usually live about 25 minutes after Atlantic Lottery publishes it. A failed build doesn't replace the live site. The proxy's README describes its settings: set `REDEPLOY_GAMES` to `LottoMax30,TWIST30,Lotto649,DailyGrand,Atlantic49`, `REDEPLOY_APP_ID` to this site's app ID, and `DIGITALOCEAN_TOKEN` to a token like the one below.
 
-It needs, in the repository's **Settings → Secrets and variables → Actions**:
+`node scripts/check-live.js` shows whether each live page has its game's latest draw. To redeploy at once, run the `Deploy after draws` workflow from the Actions tab. (A GitHub Actions schedule did this job at first, but its runs never started.) It needs, in the repository's **Settings → Secrets and variables → Actions**:
 
 - a **secret** `DIGITALOCEAN_TOKEN`: a DigitalOcean personal access token with custom scopes limited to apps (read and update), and an expiry date you'll remember to renew;
 - a **variable** `DIGITALOCEAN_APP_ID`: the app's ID, from its address in the DigitalOcean control panel (`cloud.digitalocean.com/apps/<app ID>`).

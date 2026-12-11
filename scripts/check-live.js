@@ -1,12 +1,10 @@
 // Checks whether the live site shows each game's latest draw, by comparing the draw the proxy has with the one the
-// live game page was built with (its data-latest-draw attribute). The scheduled deploy workflow runs it after draws
-// and redeploys only when a page is out of date. Run it yourself with `node scripts/check-live.js`.
+// live game page was built with (its data-latest-draw attribute). Run it with `node scripts/check-live.js` to see
+// whether the proxy's redeploy after a draw has gone live. It exits with code 1 if a page is out of date.
 //
-// In GitHub Actions it writes outdated=true or outdated=false to the step's outputs. If the proxy or the site can't
-// be reached, that game counts as up to date: a redeploy couldn't get the results either, and the uptime monitor
-// reports outages.
+// If the proxy or the site can't be reached, that game counts as up to date: a redeploy couldn't get the results
+// either, and the uptime monitor reports outages.
 /** @import { Game } from '../public/js/games.js' */
-import { appendFile } from 'node:fs/promises'
 import { getLatestDraw } from '../public/js/api.js'
 import { SITE_URL } from '../public/js/config.js'
 import { GAMES } from '../public/js/games.js'
@@ -43,5 +41,5 @@ if (import.meta.main) {
   const outdated = (await Promise.all(GAMES.map(isUpToDate))).includes(false)
   console.log(outdated ? 'A page is out of date: redeploy.' : 'Every page is up to date.')
 
-  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `outdated=${outdated}\n`)
+  if (outdated) process.exitCode = 1
 }
