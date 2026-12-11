@@ -58,6 +58,7 @@ const formatters = (language) => {
     count: new Intl.NumberFormat(locale),
     oneDecimal: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }),
     longDate: new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
+    dayDate: new Intl.DateTimeFormat(locale, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }),
     shortDate: new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
   }
 }
@@ -124,6 +125,13 @@ const calendarDate = (isoDate) => new Date(`${isoDate.slice(0, 10)}T00:00:00Z`)
  * @returns {string} e.g. 'Friday, December 4, 2026', or 'vendredi 4 décembre 2026' in French
  */
 export const formatLongDate = (isoDate) => current.longDate.format(calendarDate(isoDate))
+
+/**
+ * Formats a coming draw's date briefly, by its day and without the year
+ * @param {string} isoDate e.g. '2026-12-11T22:30:00.000-04:00'
+ * @returns {string} e.g. 'Fri, Dec 11', or 'ven. 11 déc.' in French
+ */
+export const formatDayDate = (isoDate) => current.dayDate.format(calendarDate(isoDate))
 
 /**
  * Formats a draw date briefly

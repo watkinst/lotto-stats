@@ -142,8 +142,9 @@ export const EN = {
     chooseGame: 'Choose a game',
     drawn: 'Drawn',
     jackpotOdds: 'Jackpot odds',
-    /** @param {Game} game */
-    gameLink: (game) => `${game.name} results, odds and statistics`,
+    /** @param {string} date e.g. 'Fri, Dec 11' */
+    nextDraw: (date) => `Next draw: ${date}`,
+    seeResults: 'See results',
     features: [
       { name: 'See the latest winning numbers', description: 'The winning numbers and the next jackpot, including extra draws like Maxmillions, MaxPlus and the Lotto 6/49 Gold Ball draw.' },
       { name: 'Check your tickets', description: 'Check a ticket against any recent draw, or see what your numbers would have won in every draw Atlantic Lottery has results for.' },

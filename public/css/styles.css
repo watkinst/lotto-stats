@@ -112,10 +112,22 @@ input {
 
 /* Home page */
 
+/* One, two or four cards to a row, never three and one left over */
 .game-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.25rem;
+}
+
+@media (min-width: 36rem) {
+  .game-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 62rem) {
+  .game-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .game-card {
@@ -131,11 +143,11 @@ input {
   transition: border-color 150ms ease, transform 150ms ease;
 }
 
-/* Cards side by side share the heights of their name, description, facts and link rows, so the facts line up */
+/* Cards side by side share the heights of their name, next draw, description, facts and link rows, so they line up */
 @supports (grid-template-rows: subgrid) {
   .game-card {
     display: grid;
-    grid-row: span 4;
+    grid-row: span 5;
     grid-template-rows: subgrid;
   }
 }
@@ -158,6 +170,33 @@ input {
 .game-card__name {
   margin: 0;
   font-size: 1.35rem;
+}
+
+.game-card__next p {
+  margin: 0;
+}
+
+/* e.g. "jackpot" or "lot principal": capitalized here, since the text is shared with the game pages' "$65,000,000
+   jackpot" */
+.game-card__prize-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.game-card__prize-label::first-letter {
+  text-transform: uppercase;
+}
+
+.game-card__prize {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+.game-card__next .game-card__date {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
 }
 
 .game-card__description {
@@ -212,6 +251,38 @@ input {
   max-width: 55ch;
   margin: 0;
   color: var(--text-muted);
+}
+
+/* The three guides fit side by side on a desktop */
+.features--guides {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.75rem 2.5rem;
+  margin-bottom: 0;
+}
+
+/* The guide titles are links, but in the text colour with a soft underline, so three of them don't shout */
+.feature__name a {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.feature__name a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+/* Under the features: a reminder that the statistics don't predict the draws */
+.responsible-note {
+  max-width: 70ch;
+  margin: 0;
+  padding: 0.9rem 1.25rem;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  color: var(--text-muted);
+  background: rgb(255 255 255 / 0.04);
 }
 
 /* Long-form text, such as the privacy policy */

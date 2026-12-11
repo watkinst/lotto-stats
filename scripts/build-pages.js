@@ -23,7 +23,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { getLatestDraw, getLatestTwist, getRecentDraws } from '../public/js/api.js'
 import { API_BASE_URL, SITE_URL } from '../public/js/config.js'
-import { formatLongDate, formatMillions, formatShortDate } from '../public/js/format.js'
+import { formatDayDate, formatLongDate, formatMillions, formatShortDate } from '../public/js/format.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
 import { LANGUAGES, LOCALES } from '../public/js/languages.js'
 import { setLanguage, t, TEXTS } from '../public/js/text.js'
@@ -394,12 +394,51 @@ const drawPreviewImage = async (language, englishGame, results) => {
 }
 
 /**
+ * The prize a game's home page card shows for its next draw: the jackpot, Lotto 6/49's Gold Ball jackpot (its
+ * classic jackpot is always $5 million), or Daily Grand's top prize, which is paid over time
+ * @param {Language} language
+ * @param {Results} results
+ * @returns {{ label: string, amount: string, date: string } | null} null if the next draw isn't known yet
+ */
+const nextPrize = (language, { latest }) => {
+  const next = latest.next_draw
+  if (!next) return null
+
+  // Kept on one line, e.g. 'Sat, Dec 12' rather than 'Sat, Dec' and '12'
+  const date = formatDayDate(next.draw_date).replaceAll(' ', '\u00a0')
+  const topPrize = language === 'fr' ? next.guaranteed_prize_french : next.guaranteed_prize_english
+  if (next.classic_jackpot) return { label: t.latest.goldBallJackpot, amount: formatMillions(next.jackpot), date }
+  if (topPrize) return { label: t.latest.topPrize, amount: topPrize, date }
+  if (next.jackpot) return { label: t.latest.jackpot, amount: formatMillions(next.jackpot), date }
+  return null
+}
+
+/**
+ * The part of a home page card about the game's next draw. Empty when it isn't known, so the cards' rows still line
+ * up.
+ * @param {Language} language
+ * @param {Results} results
+ * @returns {string}
+ */
+const nextDrawHtml = (language, results) => {
+  const prize = nextPrize(language, results)
+  if (!prize) return '<div class="game-card__next"></div>'
+
+  return `<div class="game-card__next">
+  <p class="game-card__prize-label">${escapeHtml(prize.label)}</p>
+  <p class="game-card__prize">${escapeHtml(prize.amount)}</p>
+  <p class="game-card__date">${escapeHtml(t.home.nextDraw(prize.date))}</p>
+</div>`
+}
+
+/**
  * Builds the home page in the current language
  * @param {string} template
  * @param {Language} language
+ * @param {Map<Game, Results>} results Each game's, for its next draw
  * @returns {string}
  */
-const homePage = (template, language) => {
+const homePage = (template, language, results) => {
   const games = GAMES.map(game => localizeGame(game, language))
   const root = language === 'en' ? '' : '../'
   const { home } = t
@@ -423,14 +462,15 @@ const homePage = (template, language) => {
       structuredData: [websiteData({ name: t.siteName, url: pageUrl(language, ''), locale: LOCALES[language] })]
     }),
     languageSwitchHtml: languageSwitchHtml(language, root, samePath('')),
-    gameCardsHtml: indent(games.map(game => `<a class="game-card" href="${game.id}/">
+    gameCardsHtml: indent(games.map((game, i) => `<a class="game-card" href="${game.id}/">
   <h3 class="game-card__name">${escapeHtml(game.name)}</h3>
+${indent(nextDrawHtml(language, /** @type {Results} */ (results.get(GAMES[i]))), 2)}
   <p class="game-card__description">${escapeHtml(game.description)}</p>
   <dl class="game-card__facts">
     <div><dt>${escapeHtml(home.drawn)}</dt><dd>${escapeHtml(game.drawDays)}</dd></div>
     <div><dt>${escapeHtml(home.jackpotOdds)}</dt><dd>${escapeHtml(t.jackpotOdds(game))}</dd></div>
   </dl>
-  <span class="game-card__link">${escapeHtml(home.gameLink(game))} <span aria-hidden="true">→</span></span>
+  <span class="game-card__link">${escapeHtml(home.seeResults)} <span aria-hidden="true">→</span></span>
 </a>`).join('\n'), 10),
     featuresHtml: indent(home.features.map(feature => `<li class="feature">
   <h3 class="feature__name">${escapeHtml(feature.name)}</h3>
@@ -594,7 +634,7 @@ for (const language of LANGUAGES) {
   setLanguage(language)
   const folder = join(PUBLIC, PREFIXES[language])
 
-  pages.set(join(folder, 'index.html'), homePage(homeTemplate, language))
+  pages.set(join(folder, 'index.html'), homePage(homeTemplate, language, RESULTS))
   pages.set(join(folder, MANIFEST_FILE), `${JSON.stringify(manifest(language), null, 2)}\n`)
   for (const game of GAMES) {
     const results = /** @type {Results} */ (RESULTS.get(game))

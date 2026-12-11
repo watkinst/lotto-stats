@@ -144,7 +144,9 @@ export const FR = {
     chooseGame: 'Choisissez un jeu',
     drawn: 'Tirages',
     jackpotOdds: 'Probabilité du gros lot',
-    gameLink: (game) => `Résultats, probabilités et statistiques ${of(game)}`,
+    /** @param {string} date e.g. 'ven. 11 déc.' */
+    nextDraw: (date) => `Prochain tirage le ${date}`,
+    seeResults: 'Voir les résultats',
     features: [
       { name: 'Voir les derniers numéros gagnants', description: 'Les numéros gagnants et le prochain gros lot, y compris les tirages supplémentaires comme les Maxmillions, les MaxPlus et le tirage Boule d’or du Lotto 6/49.' },
       { name: 'Vérifier vos billets', description: 'Vérifiez un billet pour n’importe quel tirage récent, ou voyez ce que vos numéros auraient gagné à chacun des tirages dont la Société des loteries de l’Atlantique publie les résultats.' },
