@@ -524,6 +524,30 @@ input {
   color: var(--text-muted);
 }
 
+/* The home page's hero has only its title and intro, so the game cards follow closely rather than after three
+   stacked gaps */
+.hero--home {
+  padding-bottom: 2.5rem;
+}
+
+.hero--home .hero__intro {
+  margin-bottom: 0;
+}
+
+.hero--home + .section {
+  padding-top: 1.5rem;
+}
+
+@media (max-width: 36rem) {
+  .hero--home {
+    padding-bottom: 1.75rem;
+  }
+
+  .hero--home + .section {
+    padding-top: 1.25rem;
+  }
+}
+
 .hero__note {
   margin: 0;
   color: var(--text-muted);
