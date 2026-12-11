@@ -569,18 +569,23 @@ ${otherGuides.map(guide => `  <li><a href="${t.prosePages[guide].path}">${escape
 
 /**
  * Lists every page for search engines, with each page's other language. A game page's entry is dated with its latest
- * draw, the last time its content changed, so search engines know to fetch it again after a draw. The other pages
- * have no date, since the build can't tell when their content last changed, and a wrong date is worse than none.
+ * draw, the last time its content changed, so search engines know to fetch it again after a draw; the home page's,
+ * whose cards show each game's next draw, with the latest draw of any game. The other pages have no date, since the
+ * build can't tell when their content last changed, and a wrong date is worse than none.
  * @param {Map<Game, Results>} results Each game's results
  * @returns {string}
  */
 const sitemap = (results) => {
+  const latestDraws = GAMES.map(game => results.get(game)?.latest.draw_date.slice(0, 10) ?? '')
+  // The dates are YYYY-MM-DD, so the latest sorts last
+  const latestOfAll = latestDraws.toSorted().at(-1) || undefined
+
   /** @type {{ paths: Record<Language, string>, lastmod?: string }[]} Each page's path in each language */
   const pages = [
-    { paths: { en: '', fr: 'fr/' } },
-    ...GAMES.map(game => ({
+    { paths: { en: '', fr: 'fr/' }, lastmod: latestOfAll },
+    ...GAMES.map((game, i) => ({
       paths: { en: `${game.id}/`, fr: `fr/${game.id}/` },
-      lastmod: results.get(game)?.latest.draw_date.slice(0, 10)
+      lastmod: latestDraws[i] || undefined
     })),
     ...PROSE_PAGES.map(page => {
       const paths = prosePaths(page)
