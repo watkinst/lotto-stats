@@ -398,7 +398,6 @@ export const EN = {
     resume: 'Resume',
     copiedMessage: 'Copied your result and a link to it. Paste it anywhere to share it.',
     paused: 'Paused.',
-    noNumbers: 'No numbers picked yet',
     /** @param {Game} game */
     pickNumbers: (game) => `Pick ${allNumbers(game)} above to start.`,
     /** @param {Game} game @param {number} draws */
@@ -444,7 +443,10 @@ export const EN = {
     /** @param {string} label */
     jackpot: (label) => `Jackpot (${label})`,
     /** @param {number} count */
-    winners: (count) => ` (${formatCount(count)} winners)`
+    winners: (count) => ` (${formatCount(count)} winners)`,
+    /** @param {number} count */
+    showAll: (count) => `Show all ${formatCount(count)} prizes`,
+    showFewer: 'Show only the latest'
   },
 
   /** For the preview images shown with shared links */

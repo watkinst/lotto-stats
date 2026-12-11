@@ -76,10 +76,10 @@ export const createSimulatorView = (game, picks, onRunningChange) => {
     resetButton.disabled = running || !results.draws
     shareButton.hidden = running || !results.draws
 
+    // Until the numbers are picked, the line above the buttons says what to do, so there's no message
+    message.classList.toggle('simulator__message--jackpot', results.jackpot)
     if (results.jackpot) {
       message.textContent = t.simulator.jackpot(game, results.draws)
-    } else if (!picks.isComplete) {
-      message.textContent = t.simulator.pickNumbers(game)
     } else if (!running && results.draws) {
       message.textContent = t.simulator.paused
     } else {
@@ -181,7 +181,7 @@ export const createSimulatorView = (game, picks, onRunningChange) => {
 
     replaceContents(picksDisplay, balls.length
       ? balls.map(({ element }) => element)
-      : el('span', { class: 'status' }, t.simulator.noNumbers))
+      : el('span', { class: 'status' }, t.simulator.pickNumbers(game)))
 
     const previous = shownKeys
     if (previous) showNewBalls(balls.filter(({ key }) => !previous.has(key)).map(({ element }) => element))

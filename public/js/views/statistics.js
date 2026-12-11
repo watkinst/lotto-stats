@@ -86,12 +86,16 @@ export const renderFrequency = ({ chart, hotCold }, game, draws, source, player)
 export const renderPrizes = (rowsContainer, totalsContainer, game, draws) => {
   const { rows, totalWinners, totalPaid } = prizeSummary(game, draws)
 
+  // Averages of $1,000 or more are shown in whole dollars, since their cents mean nothing at that size
+  /** @param {number} amount @returns {string} */
+  const average = (amount) => formatMoney(amount >= 1000 ? Math.round(amount) : Math.round(amount * 100) / 100)
+
   // On narrow screens each row becomes a card: the prize and total paid on top, the other values labelled below
   replaceContents(rowsContainer, rows.map(row => el('tr', {},
     el('th', { scope: 'row', class: 'table__key' }, row.label),
     el('td', { class: 'numeric table__meta', 'data-label': t.statistics.winners }, formatCount(row.winners)),
     el('td', { class: 'numeric table__meta', 'data-label': t.statistics.perDraw }, formatDecimal(row.averageWinnersPerDraw)),
-    el('td', { class: 'numeric table__meta', 'data-label': t.statistics.averagePrize }, row.averagePrize === null ? '—' : formatMoney(Math.round(row.averagePrize * 100) / 100)),
+    el('td', { class: 'numeric table__meta', 'data-label': t.statistics.averagePrize }, row.averagePrize === null ? '—' : average(row.averagePrize)),
     el('td', { class: 'numeric table__lead' }, formatMoney(Math.round(row.totalPaid)))
   )))
 

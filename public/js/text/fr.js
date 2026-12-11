@@ -346,7 +346,6 @@ export const FR = {
     resume: 'Reprendre',
     copiedMessage: 'Votre résultat et son lien sont copiés. Collez-les où vous voulez pour les partager.',
     paused: 'En pause.',
-    noNumbers: 'Aucun numéro choisi',
     pickNumbers: (game) => `Choisissez ${allNumbers(game)} ci-dessus pour commencer.`,
     jackpot: (game, draws) => `Gros lot! Il a fallu ${formatCount(draws)} tirages, soit environ ${formatCount(Math.round(draws / game.drawsPerYear))} ans à jouer chaque ${game.drawDays}. Réinitialisez pour rejouer.`,
     unsupported: 'Le simulateur ne peut pas fonctionner dans ce navigateur. Essayez une version récente de Chrome, Edge, Firefox ou Safari.',
@@ -380,7 +379,9 @@ export const FR = {
     amount: 'Montant',
     soldIn: 'Lieu de vente',
     jackpot: (label) => `Gros lot (${label})`,
-    winners: (count) => ` (${formatCount(count)} gagnants)`
+    winners: (count) => ` (${formatCount(count)} gagnants)`,
+    showAll: (count) => `Afficher les ${formatCount(count)} lots`,
+    showFewer: 'Afficher seulement les plus récents'
   },
 
   ogImage: {
