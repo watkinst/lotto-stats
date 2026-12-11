@@ -80,9 +80,8 @@ describe('Tag and Twist', () => {
     renderLatest(container, LOTTO_MAX, /** @type {any} */ (LATEST), { live: false, twist: TWIST })
     const html = htmlOf(container)
 
-    assert.match(html, /<span class="add-ons__tag">Tag 121665<\/span>/)
-    assert.match(html, /Twist: win up to \$100,000 if these numbers, Bonus included, match the Twist selections on your ticket/)
-    assert.match(html, /<details class="add-on-prizes"><summary>Tag and Twist prizes<\/summary>/)
+    assert.match(html, /<span class="tag-chip"><span class="tag-chip__label">Tag<\/span> <span class="tag-chip__number">121665<\/span><\/span>/)
+    assert.match(html, /<details class="add-on-prizes"><summary>Tag and Twist prizes<\/summary><p>Twist: win up to \$100,000 if these numbers, Bonus included, match the Twist selections on your ticket.<\/p>/)
     assert.match(html, /<caption>Tag 121665<\/caption>/)
     assert.match(html, /<th scope="row">All 6 digits<\/th><td class="numeric">\$100,000<\/td><td class="numeric">1<\/td>/)
     assert.match(html, /<th scope="row">Last digit<\/th><td class="numeric">\$2<\/td><td class="numeric">18,179<\/td>/)

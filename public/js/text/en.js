@@ -285,10 +285,8 @@ export const EN = {
   statisticsIntro: (game, count, from, to) => `Based on the ${formatCount(count)} ${game.name} draws Atlantic Lottery has results for, from ${from} to ${to}.`,
 
   latest: {
-    /** @param {string} date */
-    latestDraw: (date) => `Latest draw · ${date}`,
-    /** @param {string} date */
-    nextDraw: (date) => `Next draw · ${date}`,
+    latestDraw: 'Latest draw',
+    nextDraw: 'Next draw',
     /** @param {string} timeUntil e.g. '2 days, 5 hours' */
     countdown: (timeUntil) => `In ${timeUntil}`,
     drawClosed: 'Draw closed. The results will be here once they’re published.',
@@ -304,8 +302,9 @@ export const EN = {
     jackpot: 'jackpot',
     /** @param {string} number The six-digit Tag number */
     tag: (number) => `Tag ${number}`,
+    tagLabel: 'Tag',
     /** @param {string} bonusName e.g. 'Bonus' @param {string} topPrize e.g. '$100,000' */
-    twistNote: (bonusName, topPrize) => `Twist: win up to ${topPrize} if these numbers, ${bonusName} included, match the Twist selections on your ticket`,
+    twistNote: (bonusName, topPrize) => `Twist: win up to ${topPrize} if these numbers, ${bonusName} included, match the Twist selections on your ticket.`,
     /**
      * @param {boolean} twist Whether the game has a Twist
      * @returns {string}

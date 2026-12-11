@@ -265,8 +265,8 @@ export const FR = {
   statisticsIntro: (game, count, from, to) => `D’après les ${formatCount(count)} tirages ${of(game)} dont ${ALC} publie les résultats, du ${from} au ${to}.`,
 
   latest: {
-    latestDraw: (date) => `Dernier tirage · ${date}`,
-    nextDraw: (date) => `Prochain tirage · ${date}`,
+    latestDraw: 'Dernier tirage',
+    nextDraw: 'Prochain tirage',
     countdown: (timeUntil) => `Dans ${timeUntil}`,
     drawClosed: 'Tirage fermé. Les résultats seront ici dès leur publication.',
     prizeDraws: (prizeDraws) => `En plus${NBSP}: ${list(prizeDraws.map(({ kind, count, prizes }) => `${drawCount(kind, count)} de ${prizes}`))}`,
@@ -277,7 +277,8 @@ export const FR = {
     topPrize: 'lot principal',
     jackpot: 'gros lot',
     tag: (number) => `Tag ${number}`,
-    twistNote: (bonusName, topPrize) => `Twist${NBSP}: gagnez jusqu’à ${topPrize} si ces numéros, ${bonusName} compris, correspondent aux sélections Twist de votre billet`,
+    tagLabel: 'Tag',
+    twistNote: (bonusName, topPrize) => `Twist${NBSP}: gagnez jusqu’à ${topPrize} si ces numéros, ${bonusName} compris, correspondent aux sélections Twist de votre billet.`,
     addOnPrizes: (twist) => twist ? 'Lots du Tag et du Twist' : 'Lots du Tag',
     twist: 'Twist',
     match: 'Combinaison',

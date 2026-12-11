@@ -403,10 +403,13 @@ input {
 .hero {
   padding-block: 3.5rem 4rem;
   text-align: center;
+  /* The glows fade out before the bottom edge, and the last layer fades into the page's colour, so the hero has no
+     visible edge against the section below */
   background:
+    linear-gradient(to bottom, transparent 65%, var(--bg) 100%),
     radial-gradient(700px 380px at 85% 0%, rgb(45 212 191 / 0.16), transparent 60%),
-    radial-gradient(600px 380px at 0% 100%, rgb(56 132 255 / 0.18), transparent 60%),
-    linear-gradient(160deg, var(--bg) 0%, var(--bg-alt) 100%);
+    radial-gradient(600px 420px at 0% 65%, rgb(56 132 255 / 0.16), transparent 65%),
+    linear-gradient(to bottom, var(--bg-alt), var(--bg));
 }
 
 .hero__title {
@@ -451,36 +454,86 @@ input {
 }
 
 .hero__note {
-  margin: 1.25rem 0 0;
+  margin: 0;
   color: var(--text-muted);
 }
 
-/* Atlantic Lottery's add-ons under the winning numbers: the Tag number, Twist, and their prizes when opened */
-.add-ons {
+/* The latest draw and the next draw sit in two cards of the same width */
+.latest-card,
+.next-draw {
+  --pad: clamp(0.75rem, 3vw, 2rem);
+
+  max-width: 46rem;
+  margin-inline: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.04);
+}
+
+/* The balls are sized from the card's width (cqi), so they always fit on one line */
+.latest-card {
+  padding: var(--pad);
+  container-type: inline-size;
+}
+
+.latest-card__when {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  justify-content: center;
-  margin: 1.25rem 0 0;
-  color: var(--text-muted);
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: center;
+  margin: 0 0 1.25rem;
 }
 
-.add-ons__tag {
-  font-family: var(--mono);
+.latest-card__date,
+.next-draw__date {
+  font-size: 1.1rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
   color: var(--text);
 }
 
+.latest-card__extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.tag-chip {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  background: var(--surface-raised);
+  font-variant-numeric: tabular-nums;
+}
+
+.tag-chip__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* The add-on prizes are the latest draw card's footer, running to its edges */
 .add-on-prizes {
-  max-width: 44rem;
-  margin: 1rem auto 0;
+  margin: 1.5rem calc(-1 * var(--pad)) calc(-1 * var(--pad));
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
   text-align: left;
+  background: rgb(255 255 255 / 0.02);
 }
 
 .add-on-prizes summary {
   justify-content: center;
-  padding: 0.75rem 1.25rem;
+  padding: 0.85rem 1.25rem;
 }
 
 .add-on-prizes__tables {
@@ -579,11 +632,10 @@ input {
 }
 
 .eyebrow {
-  margin: 0 0 1.5rem;
-  font-family: var(--mono);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -629,7 +681,11 @@ input {
 }
 
 .balls--large {
-  gap: clamp(0.4rem, 1.5vw, 1rem);
+  --gap: clamp(0.2rem, 1.5cqi, 0.9rem);
+  /* --count balls, their gaps and the plus sign share the card's width */
+  --ball: clamp(1.6rem, calc((100cqi - var(--count, 8) * var(--gap) - 1.5rem) / var(--count, 8)), 4.5rem);
+
+  gap: var(--gap);
   justify-content: center;
 }
 
@@ -648,9 +704,9 @@ input {
 }
 
 .balls--large .ball {
-  width: clamp(2.9rem, 9vw, 4.75rem);
-  height: clamp(2.9rem, 9vw, 4.75rem);
-  font-size: clamp(1.15rem, 3.4vw, 1.9rem);
+  width: var(--ball);
+  height: var(--ball);
+  font-size: calc(var(--ball) * 0.42);
 }
 
 .ball--small {
@@ -665,20 +721,26 @@ input {
 }
 
 .balls__plus {
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-size: calc(var(--ball, 2.75rem) * 0.45);
   font-weight: 300;
   color: var(--text-muted);
 }
 
 .next-draw {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
-  gap: 0.1rem;
-  margin-top: 2.25rem;
-  padding: 1rem 2rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: rgb(255 255 255 / 0.05);
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 1.25rem var(--pad);
+}
+
+.next-draw__when {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: center;
+  margin: 0;
 }
 
 .next-draw__prizes {
@@ -1200,10 +1262,21 @@ input {
     position: static;
   }
 
-  .site-nav {
+  /* The sections stay on one line, which scrolls sideways if it's too long, fading out at the right */
+  .site-header .site-nav {
+    flex-wrap: nowrap;
     order: 1;
     flex-basis: 100%;
     margin-left: 0;
+    padding-block: 0.2rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .site-header .language-switch {
@@ -1220,6 +1293,22 @@ input {
 
   .frequency-chart__track {
     height: 140px;
+  }
+}
+
+@media (max-width: 36rem) {
+  .hero {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .game-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__intro {
+    margin-bottom: 1.5rem;
   }
 }
 
