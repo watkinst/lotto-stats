@@ -49,6 +49,8 @@
  * @typedef {object} Game
  * @property {string} id Used in the page's address, e.g. 'lotto-max' in '/lotto-max/'
  * @property {string} apiName The Atlantic Lottery API's name for the game, e.g. 'LottoMax30'
+ * @property {string | null} twistApiName The API's name for the game's Twist add-on, whose results come separately,
+ *   or null if it has none. Only Lotto Max has one.
  * @property {string} name e.g. 'Lotto Max'
  * @property {number} pickCount How many numbers a player picks
  * @property {number} maxNumber Numbers go from 1 to this
@@ -77,6 +79,7 @@ export const GAMES = [
     id: 'lotto-max',
     // The API's name changed from 'LottoMax' to 'LottoMax30' when the numbers went up to 52 on April 14, 2026
     apiName: 'LottoMax30',
+    twistApiName: 'TWIST30',
     name: 'Lotto Max',
     pickCount: 7,
     maxNumber: 52,
@@ -144,6 +147,7 @@ export const GAMES = [
   {
     id: 'lotto-649',
     apiName: 'Lotto649',
+    twistApiName: null,
     name: 'Lotto 6/49',
     pickCount: 6,
     maxNumber: 49,
@@ -209,6 +213,7 @@ export const GAMES = [
   {
     id: 'daily-grand',
     apiName: 'DailyGrand',
+    twistApiName: null,
     name: 'Daily Grand',
     pickCount: 5,
     maxNumber: 49,
@@ -274,6 +279,7 @@ export const GAMES = [
   {
     id: 'atlantic-49',
     apiName: 'Atlantic49',
+    twistApiName: null,
     name: 'Atlantic 49',
     pickCount: 6,
     maxNumber: 49,

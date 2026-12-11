@@ -1,7 +1,7 @@
 /** @import { NumberSource } from './stats.js' */
 /** @import { Draw } from './types.js' */
 import { setUpAds } from './ads.js'
-import { getLatestDraw, getRecentDraws } from './api.js'
+import { getLatestDraw, getLatestTwist, getRecentDraws } from './api.js'
 import { el, find, replaceContents } from './dom.js'
 import { formatShortDate } from './format.js'
 import { findGame, localizeGame } from './games.js'
@@ -100,9 +100,10 @@ const latestShare = createLatestShare(game, {
   status: find('#latest-share-status')
 })
 
-const latestLoaded = getLatestDraw(game)
-  .then(draw => {
-    renderLatest(find('#latest-draw'), game, draw)
+// Lotto Max's Twist results come separately, at the same time. If they can't be loaded, the rest is shown without them.
+const latestLoaded = Promise.all([getLatestDraw(game), getLatestTwist(game)])
+  .then(([draw, twist]) => {
+    renderLatest(find('#latest-draw'), game, draw, { twist })
     latestShare.update(draw)
   })
   .catch(error => console.warn('Showing the latest draw from when the page was built:', error))

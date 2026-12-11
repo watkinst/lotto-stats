@@ -21,7 +21,7 @@
 /** @import { LatestNumbers, NextJackpot } from '../public/js/text/en.js' */
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { getLatestDraw, getRecentDraws } from '../public/js/api.js'
+import { getLatestDraw, getLatestTwist, getRecentDraws } from '../public/js/api.js'
 import { API_BASE_URL, SITE_URL } from '../public/js/config.js'
 import { formatLongDate, formatMillions, formatShortDate } from '../public/js/format.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
@@ -222,6 +222,7 @@ const footerHtml = (language, root) => {
  * @typedef {object} Results A game's results, as the page's script gets them from the proxy
  * @property {Draw} latest
  * @property {Draw[]} draws Every draw the proxy has, newest first
+ * @property {Draw | null} twist The latest draw of the game's Twist add-on, or null if it has none or it couldn't be loaded
  */
 
 /**
@@ -239,12 +240,12 @@ const isComplete = (game, draw) => draw?.draw?.winning_numbers?.length === game.
  * @throws {Error} If they can't be loaded, or a draw is missing its numbers
  */
 const loadResults = async (game) => {
-  const [latest, draws] = await Promise.all([getLatestDraw(game), getRecentDraws(game)])
+  const [latest, draws, twist] = await Promise.all([getLatestDraw(game), getRecentDraws(game), getLatestTwist(game)])
 
   if (!isComplete(game, latest)) throw new Error(`The latest ${game.name} draw has no winning numbers`)
   if (!draws.length || !draws.every(draw => isComplete(game, draw))) throw new Error(`Some past ${game.name} draws have no winning numbers`)
 
-  return { latest, draws }
+  return { latest, draws, twist }
 }
 
 /**
@@ -253,7 +254,7 @@ const loadResults = async (game) => {
  * @param {Results} results
  * @returns {Record<string, string>} HTML for each of the template's result placeholders
  */
-const resultsHtml = (game, { latest, draws }) => {
+const resultsHtml = (game, { latest, draws, twist }) => {
   const latestDraw = staticContainer()
   const chart = staticContainer()
   const hotCold = staticContainer()
@@ -261,7 +262,7 @@ const resultsHtml = (game, { latest, draws }) => {
   const prizeTotals = staticContainer('tfoot')
   const atlantic = staticContainer()
 
-  renderLatest(latestDraw, game, latest, { live: false })
+  renderLatest(latestDraw, game, latest, { live: false, twist })
   // Counted from the main draw, with no numbers picked, as the page first shows it
   renderFrequency({ chart, hotCold }, game, draws, 'main', { numbers: new Set(), bonus: null })
   renderPrizes(prizeRows, prizeTotals, game, draws)

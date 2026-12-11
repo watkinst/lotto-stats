@@ -1,8 +1,10 @@
+/** @import { AddOnPrize } from '../add-ons.js' */
 /** @import { Game } from '../games.js' */
 /** @import { PrizeDrawCount } from '../stats.js' */
 /** @import { Draw, NextDraw } from '../types.js' */
+import { tagResults, twistResults, TWIST_NUMBERS } from '../add-ons.js'
 import { ball, el, replaceContents } from '../dom.js'
-import { formatLongDate, formatMoney, formatTimeUntil } from '../format.js'
+import { formatCount, formatLongDate, formatMoney, formatTimeUntil } from '../format.js'
 import { countPrizeDraws } from '../stats.js'
 import { language, t } from '../text.js'
 
@@ -51,6 +53,57 @@ const nextPrizes = (next) => {
   return [nextPrize(t.latest.jackpot, formatMoney(next.jackpot))]
 }
 
+/**
+ * A table of an add-on's prizes in one draw
+ * @param {string} caption e.g. 'Tag 121665'
+ * @param {AddOnPrize[]} prizes
+ * @param {(matches: number) => string} matchLabel e.g. 'Last 5 digits'
+ * @returns {HTMLTableElement}
+ */
+const addOnTable = (caption, prizes, matchLabel) => el('table', { class: 'table add-on-prizes__table' },
+  el('caption', {}, caption),
+  el('thead', {}, el('tr', {},
+    el('th', { scope: 'col' }, t.latest.match),
+    el('th', { scope: 'col', class: 'numeric' }, t.latest.prize),
+    el('th', { scope: 'col', class: 'numeric' }, t.latest.winners)
+  )),
+  el('tbody', {}, prizes.map(({ matches, prize, winners }) => el('tr', {},
+    el('th', { scope: 'row' }, matchLabel(matches)),
+    el('td', { class: 'numeric' }, formatMoney(prize)),
+    el('td', { class: 'numeric' }, formatCount(winners))
+  )))
+)
+
+/**
+ * Shows the draw's Tag number, and for Lotto Max, that Twist uses its numbers, with both add-ons' prizes in a
+ * section that opens when asked, so they don't crowd the winning numbers
+ * @param {Game} game
+ * @param {Draw} latest
+ * @param {Draw | null} twist The latest Twist draw
+ * @param {boolean} open Whether the prizes are shown open, as the reader left them before the results were updated
+ * @returns {HTMLElement[]}
+ */
+const addOns = (game, latest, twist, open) => {
+  const tag = tagResults(latest)
+  const twistPrizes = twistResults(latest, twist)
+  if (!tag && !twistPrizes) return []
+
+  return [
+    el('p', { class: 'add-ons' },
+      tag && el('span', { class: 'add-ons__tag' }, t.latest.tag(tag.number)),
+      twistPrizes && el('span', {}, t.latest.twistNote(game.bonusName, formatMoney(Math.max(...twistPrizes.map(({ prize }) => prize)))))
+    ),
+    el('details', { class: 'add-on-prizes', open },
+      el('summary', {}, t.latest.addOnPrizes(twistPrizes !== null)),
+      el('div', { class: 'add-on-prizes__tables' },
+        tag && tag.prizes.length > 0 && addOnTable(t.latest.tag(tag.number), tag.prizes, t.latest.tagMatch),
+        twistPrizes && addOnTable(t.latest.twist, twistPrizes, matches => t.latest.twistMatch(matches, TWIST_NUMBERS))
+      ),
+      el('p', {}, t.latest.addOnNote(twistPrizes !== null))
+    )
+  ]
+}
+
 const COUNTDOWN_INTERVAL_MS = 15 * 1000
 
 /**
@@ -82,12 +135,15 @@ const countdown = (drawDate) => {
  * @param {HTMLElement} container
  * @param {Game} game
  * @param {Draw} latest
- * @param {{ live?: boolean }} [options] live: false when building the page, which leaves out the countdown to the next
- *   draw, since it would be out of date by the time anyone reads it. The page's script adds it.
+ * @param {{ live?: boolean, twist?: Draw | null }} [options] live: false when building the page, which leaves out the
+ *   countdown to the next draw, since it would be out of date by the time anyone reads it. The page's script adds it.
+ *   twist: the latest Twist draw, for Lotto Max, shown if it's for the same draw.
  */
-export const renderLatest = (container, game, latest, { live = true } = {}) => {
+export const renderLatest = (container, game, latest, { live = true, twist = null } = {}) => {
   const { draw, draw_date: drawDate, next_draw: next } = latest
   const prizeDraws = countPrizeDraws(game, latest)
+  // The page's script shows the results again once it has loaded them, which would close the prizes if they're open
+  const prizesOpen = container.querySelector?.('.add-on-prizes')?.hasAttribute('open') ?? false
 
   replaceContents(container,
     el('p', { class: 'eyebrow' }, t.latest.latestDraw(formatLongDate(drawDate))),
@@ -96,6 +152,7 @@ export const renderLatest = (container, game, latest, { live = true } = {}) => {
       draw.bonus_number && [el('span', { class: 'balls__plus', 'aria-hidden': 'true' }, '+'), ball(draw.bonus_number, { bonus: game.bonusName })]
     ),
     prizeDraws.length > 0 && el('p', { class: 'hero__note' }, describePrizeDraws(prizeDraws)),
+    addOns(game, latest, twist, prizesOpen),
     next && el('div', { class: 'next-draw' },
       el('span', { class: 'next-draw__label' }, t.latest.nextDraw(formatLongDate(next.draw_date))),
       live && countdown(next.draw_date),

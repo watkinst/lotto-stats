@@ -302,6 +302,25 @@ export const EN = {
     goldBallOdds: (balls) => `1 gold ball among ${formatCount(balls)}`,
     topPrize: 'top prize',
     jackpot: 'jackpot',
+    /** @param {string} number The six-digit Tag number */
+    tag: (number) => `Tag ${number}`,
+    /** @param {string} bonusName e.g. 'Bonus' @param {string} topPrize e.g. '$100,000' */
+    twistNote: (bonusName, topPrize) => `Twist: win up to ${topPrize} if these numbers, ${bonusName} included, match the Twist selections on your ticket`,
+    /**
+     * @param {boolean} twist Whether the game has a Twist
+     * @returns {string}
+     */
+    addOnPrizes: (twist) => twist ? 'Tag and Twist prizes' : 'Tag prizes',
+    twist: 'Twist',
+    match: 'Match',
+    prize: 'Prize',
+    winners: 'Winners',
+    /** @param {number} digits Digits matched, from the end */
+    tagMatch: (digits) => digits === 6 ? 'All 6 digits' : digits === 1 ? 'Last digit' : `Last ${digits} digits`,
+    /** @param {number} numbers @param {number} of */
+    twistMatch: (numbers, of) => `${numbers} of ${of}`,
+    /** @param {boolean} twist Whether the game has a Twist */
+    addOnNote: (twist) => `One Tag number is drawn each night for every game, so these are all of that night’s Tag winners. ${twist ? 'Tag and Twist are' : 'Tag is'} sold only in Atlantic Canada.`,
     copiedMessage: 'Copied the winning numbers and a link to them. Paste them anywhere to share them.',
     /**
      * The message shared with the latest winning numbers

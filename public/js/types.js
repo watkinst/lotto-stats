@@ -46,7 +46,8 @@
  * @typedef {object} Draw
  * @property {string} game
  * @property {string} draw_date ISO 8601, in Atlantic time
- * @property {{ winning_numbers: string[], bonus_number: string | null, prize_payouts: PrizePayout[] }} draw
+ * @property {{ winning_numbers: string[], bonus_number: string | null, prize_payouts: PrizePayout[], tag?: string | null, tag_prize_payouts?: PrizePayout[] | null }} draw
+ *   tag: the night's six-digit Tag number, and tag_prize_payouts its prizes, shared by every game drawn that night
  * @property {PromotionalDraw[] | null} promotional_draws
  * @property {GuaranteedDraw[] | null} [guaranteed_draws]
  * @property {NextDraw | null} next_draw

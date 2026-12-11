@@ -12,7 +12,7 @@ Unofficial results, statistics and odds for lotteries sold in Atlantic Canada: L
 ## Features
 The home page links to a page for each game, e.g. `/lotto-649/`, with:
 
-- **Latest draw:** the winning numbers, any extra draws (Maxmillions and MaxPlus, Daily Grand Bonus Draws, Lotto 6/49's Gold Ball draw), the next jackpot, and a countdown to the next draw.
+- **Latest draw:** the winning numbers, any extra draws (Maxmillions and MaxPlus, Daily Grand Bonus Draws, Lotto 6/49's Gold Ball draw), the next jackpot, and a countdown to the next draw. Also Atlantic Lottery's add-ons: the night's Tag number, and for Lotto Max, Twist, with their prizes and winners in a section that opens when asked. One Tag number is drawn each night for every game, so its winners are that night's, whatever game the Tag was bought with. Twist's 8 numbers are Lotto Max's 7 and its Bonus; its results come from the API separately, as `TWIST30` (`twistApiName` in the game's definition), and are shown only if they're for the same draw. Both are sold only in Atlantic Canada.
 - **Your numbers:** pick your numbers (or use Quick Pick). They're saved in the browser, separately for each game.
 - **Ticket check:** choose a draw date to see that draw's numbers with yours highlighted, and what your ticket won, including any extra draws.
 - **Past draws:** what your numbers would have won in every draw Atlantic Lottery has results for.
@@ -97,6 +97,7 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `public/js/config.js` | Site URL, proxy URL, request timeout, analytics token and AdSense IDs |
 | `public/js/ads.js` | Fills the ad spots with AdSense ads, or placeholders when running locally |
 | `public/js/games.js` | Each game's rules, prize levels, extra draws and FAQ, in English and French |
+| `public/js/add-ons.js` | The prize levels of Tag and Twist, and each draw's results for them |
 | `public/js/text.js`, `public/js/text/` | The site's text in each language, used both on the pages and when making them |
 | `public/js/languages.js` | The languages and their locales |
 | `public/js/format.js` | Formats numbers, money, dates, odds and places for the page's language |

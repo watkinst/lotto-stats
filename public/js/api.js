@@ -29,10 +29,27 @@ const fetchJson = async (path) => {
 
 /**
  * Gets a game's most recent draw
- * @param {Game} game
+ * @param {Pick<Game, 'apiName'>} game
  * @returns {Promise<Draw>}
  */
 export const getLatestDraw = (game) => fetchJson(`/latest/${game.apiName}`)
+
+/**
+ * Gets the most recent draw of a game's Twist add-on, if it has one
+ * @param {Game} game
+ * @returns {Promise<Draw | null>} null if the game has no Twist, or its results can't be loaded, which leaves them
+ *   off the page rather than holding up the game's own
+ */
+export const getLatestTwist = async (game) => {
+  if (!game.twistApiName) return null
+
+  try {
+    return await getLatestDraw({ apiName: game.twistApiName })
+  } catch (error) {
+    console.warn(`Couldn't load the ${game.name} Twist results:`, error)
+    return null
+  }
+}
 
 /**
  * Gets every draw of a game that the Atlantic Lottery API has results for, newest first

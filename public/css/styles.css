@@ -455,6 +455,80 @@ input {
   color: var(--text-muted);
 }
 
+/* Atlantic Lottery's add-ons under the winning numbers: the Tag number, Twist, and their prizes when opened */
+.add-ons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  justify-content: center;
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
+}
+
+.add-ons__tag {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.add-on-prizes {
+  max-width: 44rem;
+  margin: 1rem auto 0;
+  text-align: left;
+}
+
+.add-on-prizes summary {
+  padding: 0.75rem 1.25rem;
+  text-align: center;
+}
+
+.add-on-prizes__tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1.5rem;
+  padding: 0 1.25rem 1rem;
+}
+
+.add-on-prizes__table caption {
+  padding-bottom: 0.4rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.add-on-prizes .table th,
+.add-on-prizes .table td {
+  padding: 0.45rem 0.5rem;
+}
+
+/* Long French labels, such as "Les 5 derniers chiffres", wrap rather than widen the table on phones */
+.add-on-prizes .table tbody th {
+  white-space: normal;
+}
+
+.add-on-prizes p {
+  font-size: 0.9rem;
+}
+
+/* On small phones the French tables only fit with less space around them and headings that can wrap */
+@media (max-width: 30rem) {
+  .add-on-prizes__tables,
+  .add-on-prizes p {
+    padding-inline: 0.5rem;
+  }
+
+  .add-on-prizes .table th,
+  .add-on-prizes .table td {
+    padding-inline: 0.25rem;
+  }
+
+  .add-on-prizes .table thead th {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    white-space: normal;
+  }
+}
+
 /* The button that shares the latest winning numbers, and what it says after copying them */
 .latest-share {
   display: flex;
