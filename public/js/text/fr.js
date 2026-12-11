@@ -339,6 +339,7 @@ export const FR = {
   },
 
   simulator: {
+    timesWon: 'Fois gagné',
     start: 'Démarrer',
     stop: 'Arrêter',
     resume: 'Reprendre',
@@ -364,7 +365,10 @@ export const FR = {
     drawn: (number, count) => `${number}${NBSP}: tiré ${formatCount(count)} fois`,
     mostOften: 'Les plus tirés',
     leastOften: 'Les moins tirés',
-    total: 'Total'
+    total: 'Total',
+    winners: 'Gagnants',
+    perDraw: 'Par tirage',
+    averagePrize: 'Moyenne'
   },
 
   atlantic: {

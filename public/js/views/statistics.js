@@ -16,9 +16,10 @@ import { t } from '../text.js'
 const renderFrequencyChart = (container, counts, picks) => {
   const max = Math.max(1, ...counts)
 
-  // Narrow screens show the chart in two rows
+  // Narrow screens show the chart in two rows, and phones in four
   container.style.setProperty('--columns', String(counts.length - 1))
   container.style.setProperty('--half-columns', String(Math.ceil((counts.length - 1) / 2)))
+  container.style.setProperty('--quarter-columns', String(Math.ceil((counts.length - 1) / 4)))
   replaceContents(container, counts.slice(1).map((count, i) => {
     const number = i + 1
 
@@ -85,19 +86,20 @@ export const renderFrequency = ({ chart, hotCold }, game, draws, source, player)
 export const renderPrizes = (rowsContainer, totalsContainer, game, draws) => {
   const { rows, totalWinners, totalPaid } = prizeSummary(game, draws)
 
+  // On narrow screens each row becomes a card: the prize and total paid on top, the other values labelled below
   replaceContents(rowsContainer, rows.map(row => el('tr', {},
-    el('th', { scope: 'row' }, row.label),
-    el('td', { class: 'numeric' }, formatCount(row.winners)),
-    el('td', { class: 'numeric' }, formatDecimal(row.averageWinnersPerDraw)),
-    el('td', { class: 'numeric' }, row.averagePrize === null ? '—' : formatMoney(Math.round(row.averagePrize * 100) / 100)),
-    el('td', { class: 'numeric' }, formatMoney(Math.round(row.totalPaid)))
+    el('th', { scope: 'row', class: 'table__key' }, row.label),
+    el('td', { class: 'numeric table__meta', 'data-label': t.statistics.winners }, formatCount(row.winners)),
+    el('td', { class: 'numeric table__meta', 'data-label': t.statistics.perDraw }, formatDecimal(row.averageWinnersPerDraw)),
+    el('td', { class: 'numeric table__meta', 'data-label': t.statistics.averagePrize }, row.averagePrize === null ? '—' : formatMoney(Math.round(row.averagePrize * 100) / 100)),
+    el('td', { class: 'numeric table__lead' }, formatMoney(Math.round(row.totalPaid)))
   )))
 
   replaceContents(totalsContainer, el('tr', {},
-    el('th', { scope: 'row' }, t.statistics.total),
-    el('td', { class: 'numeric' }, formatCount(totalWinners)),
-    el('td', { class: 'numeric' }, formatDecimal(draws.length ? totalWinners / draws.length : 0)),
-    el('td', {}),
-    el('td', { class: 'numeric' }, formatMoney(Math.round(totalPaid)))
+    el('th', { scope: 'row', class: 'table__key' }, t.statistics.total),
+    el('td', { class: 'numeric table__meta', 'data-label': t.statistics.winners }, formatCount(totalWinners)),
+    el('td', { class: 'numeric table__meta', 'data-label': t.statistics.perDraw }, formatDecimal(draws.length ? totalWinners / draws.length : 0)),
+    el('td', { class: 'table__meta' }),
+    el('td', { class: 'numeric table__lead' }, formatMoney(Math.round(totalPaid)))
   ))
 }

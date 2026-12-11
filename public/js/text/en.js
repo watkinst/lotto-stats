@@ -393,6 +393,7 @@ export const EN = {
   },
 
   simulator: {
+    timesWon: 'Times won', // Labels the count when the odds table's rows are shown as cards, on narrow screens
     start: 'Start',
     stop: 'Stop',
     resume: 'Resume',
@@ -427,7 +428,11 @@ export const EN = {
     drawn: (number, count) => `${number}: drawn ${formatCount(count)} ${count === 1 ? 'time' : 'times'}`,
     mostOften: 'Drawn most often',
     leastOften: 'Drawn least often',
-    total: 'Total'
+    total: 'Total',
+    // Labels for the prize table's values when its rows are shown as cards, on narrow screens
+    winners: 'Winners',
+    perDraw: 'Per draw',
+    averagePrize: 'Average'
   },
 
   atlantic: {

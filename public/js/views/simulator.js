@@ -49,12 +49,13 @@ export const createSimulatorView = (game, picks, onRunningChange) => {
   let wasRunning = false
   let wasJackpot = false
 
-  // The rows are built once; each frame only updates the counts in them
-  const counts = game.tiers.map(() => el('td', { class: 'numeric' }, '0'))
+  // The rows are built once; each frame only updates the counts in them. On narrow screens each row becomes a card:
+  // the prize and its odds on top, the count labelled below.
+  const counts = game.tiers.map(() => el('td', { class: 'numeric table__meta', 'data-label': t.simulator.timesWon }, '0'))
   replaceContents(find('#sim-results'), game.tiers.map((tier, i) => el('tr', {},
-    el('th', { scope: 'row' }, tier.label),
+    el('th', { scope: 'row', class: 'table__key' }, tier.label),
     counts[i],
-    el('td', { class: 'numeric' }, formatOdds(tierProbability(game, tier)))
+    el('td', { class: 'numeric table__lead' }, formatOdds(tierProbability(game, tier)))
   )))
 
   /**

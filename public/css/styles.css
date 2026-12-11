@@ -479,8 +479,8 @@ input {
 }
 
 .add-on-prizes summary {
+  justify-content: center;
   padding: 0.75rem 1.25rem;
-  text-align: center;
 }
 
 .add-on-prizes__tables {
@@ -1037,6 +1037,82 @@ input {
   color: var(--gold);
 }
 
+/* Below 44rem the wider tables don't fit, so each row becomes a card: its name (.table__key) and main value
+   (.table__lead) on the first line, and the other values (.table__meta) smaller below, labelled with their data-label
+   where the value alone isn't clear. The column headings stay for screen readers. */
+@media (max-width: 44rem) {
+  .table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table--stack tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 1rem;
+    padding: 0.65rem 0.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table--stack tfoot tr {
+    border-bottom: 0;
+  }
+
+  /* Ends the first line, so the other values start a line of their own */
+  .table--stack tr::after {
+    content: '';
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  .table--stack :is(th, td) {
+    padding: 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  /* The name wraps before the main value does, so the value stays at the top right */
+  .table--stack .table__key {
+    flex: 1 1 0%;
+    order: 0;
+    white-space: normal;
+  }
+
+  .table--stack .table__lead {
+    order: 1;
+    margin-left: auto;
+    font-weight: 600;
+  }
+
+  .table--stack .table__meta {
+    order: 3;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: normal;
+  }
+
+  .table--stack .table__meta:empty {
+    display: none;
+  }
+
+  .table--stack .table__meta[data-label] {
+    white-space: nowrap;
+  }
+
+  .table--stack .table__meta[data-label]::before {
+    content: attr(data-label) ' ';
+  }
+
+  .table--stack .table__row--highlight .table__meta {
+    color: var(--gold);
+  }
+}
+
 /* Frequency chart */
 
 .segmented {
@@ -1147,6 +1223,17 @@ input {
   }
 }
 
+/* On phones, two rows of 25 or more numbers leave too little room for their labels, so the chart has four rows */
+@media (max-width: 36rem) {
+  .frequency-chart {
+    grid-template-columns: repeat(var(--quarter-columns, 13), 1fr);
+  }
+
+  .frequency-chart__track {
+    height: 72px;
+  }
+}
+
 .legend {
   display: flex;
   gap: 0.5rem;
@@ -1209,10 +1296,42 @@ details {
   background: var(--surface);
 }
 
+/* A chevron on the right in place of the browser's triangle, so a question that wraps keeps its lines aligned */
 summary {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
   padding: 1rem 1.25rem;
   font-weight: 600;
+  list-style: none;
   cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg);
+}
+
+details[open] > summary::after {
+  margin-top: 0.25rem;
+  transform: rotate(225deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  summary::after {
+    transition: transform 0.2s, margin-top 0.2s;
+  }
 }
 
 details p {
