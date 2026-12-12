@@ -324,21 +324,7 @@
     }
   ],
   "last_edit_date": "2016-07-14T15:31:03.000-03:00",
-  "next_draw": {
-    "providerDrawId": "42010004476",
-    "draw_date": "2026-12-12T23:29:59.000-04:00",
-    "jackpot": 20000000,
-    "jackpot2": null,
-    "estimated_number_of_promotional_draws": null,
-    "estimated_number_of_promotional_draws2": null,
-    "guaranteed_prize_english": null,
-    "guaranteed_prize_french": null,
-    "guaranteed_prize_type": null,
-    "estimated_jackpot": false,
-    "classic_jackpot": 5000000,
-    "standard_balls": 24,
-    "jackpot_balls": 1
-  },
+  "next_draw": null,
   "promotional_draws": null,
   "standard_balls": 29,
   "jackpot_balls": 1,

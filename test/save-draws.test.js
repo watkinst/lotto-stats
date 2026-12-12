@@ -72,6 +72,15 @@ describe('planSaves', () => {
     assert.deepEqual(JSON.parse(savedFrom([draw]).get('2026-12-01') ?? ''), draw)
   })
 
+  it("leaves out the next draw, which the API gives every past draw and changes after each one", () => {
+    /** @param {string} date */
+    const withNext = (date) => ({ ...completeDraw('2026-12-01'), next_draw: { draw_date: `${date}T22:30:00.000-04:00`, jackpot: 65000000 } })
+    const saved = savedFrom([withNext('2026-12-11')])
+
+    assert.equal(JSON.parse(saved.get('2026-12-01') ?? '').next_draw, null)
+    assert.equal(planSaves(LOTTO_MAX, [withNext('2026-12-15')], saved, NOW).updated.size, 0)
+  })
+
   it("changes nothing when the draws are already saved", () => {
     const draws = [completeDraw('2026-12-01'), completeDraw('2026-11-27')]
     const { added, updated, gap } = planSaves(LOTTO_MAX, draws, savedFrom(draws), NOW)

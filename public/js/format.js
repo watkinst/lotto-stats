@@ -178,9 +178,9 @@ export const formatTimeUntil = (ms) => {
 /**
  * Capitalizes each word of an upper-case place name
  * @param {string} name e.g. 'RESTIGOUCHE Co.'
- * @returns {string} e.g. 'Restigouche Co.'
+ * @returns {string} e.g. 'Restigouche Co.', or 'St. John’s' for 'ST. JOHN`S'
  */
-const toTitleCase = (name) => name.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_match, separator, letter) => separator + letter.toUpperCase())
+const toTitleCase = (name) => name.toLowerCase().replace(/[`']/g, '’').replace(/(^|[\s-])(\p{L})/gu, (_match, separator, letter) => separator + letter.toUpperCase())
 
 /**
  * Describes where a prize was won

@@ -28,6 +28,7 @@
         <a href="#simulator">{{t.simulatorNav}}</a>
         <a href="#statistics">{{t.statisticsNav}}</a>
         <a href="#atlantic-winners">{{t.atlanticNav}}</a>
+        <a href="#past-results">{{pastNav}}</a>
         <a href="#faq">{{t.faqNav}}</a>
       </nav>
 {{{languageSwitchHtml}}}
@@ -46,6 +47,7 @@
         <div class="latest-share">
           <button type="button" id="latest-share" class="button" hidden>{{t.shareNumbers}}</button>
           <p id="latest-share-status" class="latest-share__status" role="status"></p>
+          <a href="{{fullResultsHref}}">{{fullResults}}</a>
         </div>
       </div>
     </section>
@@ -193,7 +195,15 @@
       </div>
     </section>
 
-    <section id="faq" class="section" aria-labelledby="faq-heading">
+    <section id="past-results" class="section section--past" aria-labelledby="past-heading">
+      <div class="container">
+        <h2 id="past-heading">{{pastHeading}}</h2>
+        <p class="section__intro">{{pastIntro}}</p>
+        {{{pastHtml}}}
+      </div>
+    </section>
+
+    <section id="faq" class="section section--alt" aria-labelledby="faq-heading">
       <div class="container faq-layout">
         <div class="faq-layout__main">
           <h2 id="faq-heading">{{t.faqHeading}}</h2>

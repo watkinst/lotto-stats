@@ -129,6 +129,38 @@ const countdown = (drawDate) => {
 }
 
 /**
+ * A draw's numbers with its Tag and Twist, on a card
+ * @param {Game} game
+ * @param {Draw} result
+ * @param {object} [options]
+ * @param {Draw | null} [options.twist] The Twist draw, for Lotto Max, shown if it's for the same draw
+ * @param {HTMLElement | null} [options.when] What goes above the numbers, such as the draw's date
+ * @param {boolean} [options.prizesOpen] Whether the Tag and Twist prizes are shown open
+ * @returns {HTMLElement}
+ */
+export const drawCard = (game, result, { twist = null, when = null, prizesOpen = false } = {}) => {
+  const { draw } = result
+  const prizeDraws = countPrizeDraws(game, result)
+  const tag = tagResults(result)
+  const twistPrizes = twistResults(result, twist)
+  const balls = draw.winning_numbers.length + (draw.bonus_number ? 1 : 0)
+
+  return el('div', { class: 'latest-card' },
+    when,
+    // --count sizes the balls so they fit on one line, even on a phone
+    el('div', { class: 'balls balls--large', style: `--count: ${balls}` },
+      draw.winning_numbers.map(number => ball(number)),
+      draw.bonus_number && [el('span', { class: 'balls__plus', 'aria-hidden': 'true' }, '+'), ball(draw.bonus_number, { bonus: game.bonusName })]
+    ),
+    (prizeDraws.length > 0 || tag) && el('div', { class: 'latest-card__extras' },
+      prizeDraws.length > 0 && el('p', { class: 'hero__note' }, describePrizeDraws(prizeDraws)),
+      tag && tagChip(tag.number)
+    ),
+    addOnPrizes(game, tag, twistPrizes, prizesOpen)
+  )
+}
+
+/**
  * Shows the latest draw's numbers and the next draw's jackpot
  * @param {HTMLElement} container
  * @param {Game} game
@@ -138,32 +170,19 @@ const countdown = (drawDate) => {
  *   twist: the latest Twist draw, for Lotto Max, shown if it's for the same draw.
  */
 export const renderLatest = (container, game, latest, { live = true, twist = null } = {}) => {
-  const { draw, draw_date: drawDate, next_draw: next } = latest
-  const prizeDraws = countPrizeDraws(game, latest)
+  const { draw_date: drawDate, next_draw: next } = latest
   // The page's script shows the results again once it has loaded them, which would close the prizes if they're open
   const prizesOpen = container.querySelector?.('.add-on-prizes')?.hasAttribute('open') ?? false
 
-  const tag = tagResults(latest)
-  const twistPrizes = twistResults(latest, twist)
-  const balls = draw.winning_numbers.length + (draw.bonus_number ? 1 : 0)
-
   // Two cards of the same width: the latest draw with its add-ons, then the next draw
   replaceContents(container,
-    el('div', { class: 'latest-card' },
-      el('p', { class: 'latest-card__when' },
+    drawCard(game, latest, {
+      twist,
+      prizesOpen,
+      when: el('p', { class: 'latest-card__when' },
         el('span', { class: 'eyebrow' }, t.latest.latestDraw), ' ', el('span', { class: 'latest-card__date' }, formatLongDate(drawDate))
-      ),
-      // --count sizes the balls so they fit on one line, even on a phone
-      el('div', { class: 'balls balls--large', style: `--count: ${balls}` },
-        draw.winning_numbers.map(number => ball(number)),
-        draw.bonus_number && [el('span', { class: 'balls__plus', 'aria-hidden': 'true' }, '+'), ball(draw.bonus_number, { bonus: game.bonusName })]
-      ),
-      (prizeDraws.length > 0 || tag) && el('div', { class: 'latest-card__extras' },
-        prizeDraws.length > 0 && el('p', { class: 'hero__note' }, describePrizeDraws(prizeDraws)),
-        tag && tagChip(tag.number)
-      ),
-      addOnPrizes(game, tag, twistPrizes, prizesOpen)
-    ),
+      )
+    }),
     next && el('div', { class: 'next-draw' },
       el('p', { class: 'next-draw__when' },
         el('span', { class: 'eyebrow' }, t.latest.nextDraw), ' ', el('span', { class: 'next-draw__date' }, formatLongDate(next.draw_date)),

@@ -381,21 +381,7 @@
   "game": "LottoMax30",
   "guaranteed_draws": null,
   "last_edit_date": "2026-04-11T06:57:00.000-03:00",
-  "next_draw": {
-    "providerDrawId": "42024001295",
-    "draw_date": "2026-12-11T23:29:59.000-04:00",
-    "jackpot": 65000000,
-    "jackpot2": 100000,
-    "estimated_number_of_promotional_draws": 8,
-    "estimated_number_of_promotional_draws2": 65,
-    "guaranteed_prize_english": null,
-    "guaranteed_prize_french": null,
-    "guaranteed_prize_type": "LottoMax_Cash",
-    "estimated_jackpot": null,
-    "classic_jackpot": null,
-    "standard_balls": null,
-    "jackpot_balls": null
-  },
+  "next_draw": null,
   "promotional_draws": [
     {
       "winning_numbers": [

@@ -17,6 +17,9 @@
  * @property {string | null} [guaranteed_prize_french] The same in French, e.g. '1 000 $ par jour à vie'
  * @property {string | null} [guaranteed_prize_type] e.g. 'DailyGrand_Annuity' or 'DailyGrand_Cash'
  * @property {AtlanticBreakdown[] | null} atlantic_breakdowns
+ * @property {{ region: string, number_of_prizes: number }[] | null} [region_breakdowns] How many were won in each part
+ *   of Canada: 'BritishColumbia', 'West' (the Prairies and the territories), 'Ontario', 'Quebec' or 'Atlantic'. Null
+ *   if none were won, and for Atlantic games.
  */
 
 /**
@@ -50,7 +53,10 @@
  *   tag: the night's six-digit Tag number, and tag_prize_payouts its prizes, shared by every game drawn that night
  * @property {PromotionalDraw[] | null} promotional_draws
  * @property {GuaranteedDraw[] | null} [guaranteed_draws]
- * @property {NextDraw | null} next_draw
+ * @property {NextDraw | null} next_draw The next draw still to come. Every past draw has the same one, not the draw that
+ *   followed it.
+ * @property {number | null} [standard_balls] How many white balls were in Lotto 6/49's Gold Ball draw
+ * @property {boolean | null} [jackpot_ball_drawn] Whether the gold ball was drawn
  */
 
 export {}

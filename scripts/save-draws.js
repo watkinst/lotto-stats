@@ -58,11 +58,12 @@ export const missingResults = (source, { draw }) => [
 ].filter(Boolean)
 
 /**
- * Formats a draw as its file's contents
+ * Formats a draw as its file's contents. The API gives every past draw the next draw still to come, not the one that
+ * followed it, so that's left out: it would be wrong, and would change every file after each draw.
  * @param {Draw} draw
  * @returns {string}
  */
-const fileContents = (draw) => `${JSON.stringify(draw, null, 2)}\n`
+const fileContents = (draw) => `${JSON.stringify({ ...draw, next_draw: null }, null, 2)}\n`
 
 /**
  * @typedef {object} Plan What to do with a game's draws

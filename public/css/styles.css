@@ -1200,7 +1200,7 @@ input {
   }
 }
 
-.table__row--highlight td {
+.table__row--highlight :is(th, td) {
   font-weight: 700;
   color: var(--gold);
 }
@@ -1287,6 +1287,273 @@ input {
 
   .table--stack .table__row--highlight .table__meta {
     color: var(--gold);
+  }
+}
+
+/* The pages about past draws, and the list of recent draws on each game's page */
+
+.hero--draw {
+  padding-block: 1.5rem 3rem;
+}
+
+.hero--draw .hero__title {
+  margin-bottom: 1.5rem;
+  text-wrap: balance;
+}
+
+.hero--draw .hero__intro {
+  margin-bottom: 1rem;
+}
+
+.hero--draw .game-tabs {
+  margin: 1.5rem 0 0;
+}
+
+/* The sections take turns with the alternate background, whichever of them a draw has */
+.section--draw {
+  padding-block: 2.75rem;
+}
+
+.section--draw:nth-of-type(odd) {
+  background: var(--bg-alt);
+}
+
+.section--draw h2 {
+  margin-top: 0;
+  text-wrap: balance;
+}
+
+.section--draw .section__intro {
+  margin-bottom: 1rem;
+}
+
+.section--draw .section__intro:last-child {
+  margin-bottom: 0;
+}
+
+.section--draw .card,
+.section--draw .draw-extras {
+  margin-block: 1.5rem 0;
+}
+
+.section--draw .responsible-note {
+  margin-top: 1.5rem;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  align-items: baseline;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  list-style: none;
+}
+
+/* A little taller than the text, so they're easy to tap */
+.breadcrumbs a,
+.draw-links a,
+.table__key a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: '/' / '';
+  margin-left: 0.5rem;
+  color: var(--text-muted);
+}
+
+.draw-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: 46rem;
+  margin: 1.25rem auto 0;
+}
+
+.draw-nav__link {
+  flex: 1 1 0%;
+  max-width: calc(50% - 0.375rem);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  color: var(--text);
+  background: rgb(255 255 255 / 0.04);
+}
+
+.draw-nav__link:hover {
+  border-color: var(--accent);
+}
+
+.draw-nav__link > span {
+  display: block;
+}
+
+.draw-nav__link--next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.draw-extras__heading {
+  margin: 0 0 0.75rem;
+}
+
+/* The list's rows reach the edges of its box, and its text lines up with the heading's */
+.section--draw .draw-extras .table :is(th, td):first-child {
+  padding-left: 1.25rem;
+}
+
+.draw-extras tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.draw-links {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.draw-links + .section__note {
+  margin-top: 1.5rem;
+}
+
+/* The small balls of a draw in a table stay on one line */
+.balls--row {
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+}
+
+.balls--row .ball {
+  box-shadow: none;
+}
+
+.top-result {
+  display: block;
+}
+
+.top-result__status {
+  color: var(--text-muted);
+}
+
+.top-result--won,
+.top-result--won .top-result__status {
+  font-weight: 700;
+  color: var(--gold);
+}
+
+@media (max-width: 44rem) {
+  .table--stack .table__results {
+    order: 1;
+    margin-left: auto;
+    font-size: 0.85rem;
+    text-align: right;
+  }
+
+  /* Long labels, such as "Sorties dans les 50 tirages précédents", wrap rather than widen the table */
+  .section--draw .table--stack .table__meta[data-label] {
+    white-space: normal;
+  }
+
+  .section--draw .table--stack .table__lead {
+    white-space: normal;
+  }
+
+  .draw-extras .table--stack tr {
+    padding-inline: 1rem;
+  }
+
+  .section--draw .draw-extras .table--stack :is(th, td):first-child {
+    padding-left: 0;
+  }
+
+  /* The winners and the five regions line up in two rows of three, each under its label */
+  .draw-prizes .table--stack tr {
+    column-gap: 0;
+  }
+
+  .draw-prizes .table--stack .table__meta {
+    flex: 0 0 calc(100% / 3);
+    padding-top: 0.25rem;
+    text-align: left;
+    color: var(--text);
+  }
+
+  .draw-prizes .table--stack .table__meta::before {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .draw-prizes .table--stack .table__meta--none {
+    display: none;
+  }
+
+  .table--stack .table__numbers {
+    order: 3;
+    padding-top: 0.35rem;
+  }
+}
+
+/* On phones the jackpots go below the date, since some would fit beside it and others wouldn't */
+@media (max-width: 30rem) {
+  .table--stack .table__results {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+/* Eight balls fit across the narrowest phones */
+@media (max-width: 26rem) {
+  .balls--row {
+    gap: 0.15rem;
+  }
+
+  .balls--row .ball {
+    width: 1.7rem;
+    height: 1.7rem;
+    font-size: 0.76rem;
+  }
+}
+
+/* On tablets, long headings wrap and the columns sit closer, so most of these tables fit without scrolling */
+@media (min-width: 44.01rem) and (max-width: 66rem) {
+  :is(.section--draw, .section--past) .table :is(th, td) {
+    padding-inline: 0.4rem;
+  }
+
+  :is(.section--draw, .section--past) .table thead th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+}
+
+/* The prizes have eight columns, so on small tablets they're smaller and their names wrap */
+@media (min-width: 44.01rem) and (max-width: 56rem) {
+  .draw-prizes .table {
+    font-size: 0.85rem;
+  }
+
+  .draw-prizes .table thead th {
+    font-size: 0.7rem;
+    letter-spacing: 0;
+  }
+
+  .draw-prizes .table :is(th, td) {
+    padding-inline: 0.25rem;
+  }
+
+  .draw-prizes .table tbody :is(th, .table__lead) {
+    white-space: normal;
   }
 }
 

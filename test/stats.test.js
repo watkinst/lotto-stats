@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
-import { describe, it } from 'node:test'
-import { atlanticWinners, bonusFrequency, checkNumbers, countPrizeDraws, hottestAndColdest, numberFrequency, prizeSummary } from '../public/js/stats.js'
+import { after, describe, it } from 'node:test'
+import { atlanticWinners, bonusFrequency, checkNumbers, countPrizeDraws, hottestAndColdest, numberFrequency, paidOverTime, prizeSummary } from '../public/js/stats.js'
+import { setLanguage } from '../public/js/text.js'
 import { ATLANTIC_49, DAILY_GRAND, LOTTO_649, LOTTO_MAX, drawFixture, payout } from './fixtures.js'
 
 /**
@@ -248,5 +249,22 @@ describe('countPrizeDraws', () => {
   it('leaves out kinds a draw does not have', () => {
     assert.deepEqual(countPrizeDraws(LOTTO_MAX, OLDER), [])
     assert.deepEqual(countPrizeDraws(ATLANTIC_49, drawFixture({ game: 'Atlantic49', date: '2026-12-05', numbers: [1, 2, 3, 4, 5, 6], bonus: 7 })), [])
+  })
+})
+
+describe('paidOverTime', () => {
+  after(() => setLanguage('en'))
+
+  it("corrects the API's wording for a prize paid for a month", () => {
+    const prize = {
+      ...payout('DailyGrand_BonusDraw', 0, 31000),
+      guaranteed_prize_type: 'DailyGrand_Annuity',
+      guaranteed_prize_english: '$1,000 a day for month',
+      guaranteed_prize_french: '1 000 $ par jour month'
+    }
+    assert.equal(paidOverTime(prize), '$1,000 a day for a month')
+    setLanguage('fr')
+    assert.equal(paidOverTime(prize), '1 000 $ par jour pendant un mois')
+    assert.equal(paidOverTime({ ...prize, guaranteed_prize_french: '1 000 $ par jour à vie' }), '1 000 $ par jour à vie')
   })
 })

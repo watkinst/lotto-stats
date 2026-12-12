@@ -18,7 +18,7 @@ export const toNumbers = (numbers) => numbers.map(Number)
  * @param {Draw} draw
  * @returns {number | null}
  */
-const bonusNumber = (draw) => draw.draw.bonus_number === null ? null : Number(draw.draw.bonus_number)
+export const bonusNumber = (draw) => draw.draw.bonus_number === null ? null : Number(draw.draw.bonus_number)
 
 /**
  * The payouts of a draw's extra draws, e.g. its Maxmillions and MaxPlus draws
@@ -39,9 +39,13 @@ const selectionPayouts = (draw) => (draw.guaranteed_draws ?? []).flatMap(selecti
  * @param {PrizePayout | undefined} payout
  * @returns {string | null} e.g. '$1,000 a day for life', in the page's language
  */
-const paidOverTime = (payout) => {
+export const paidOverTime = (payout) => {
   if (!payout?.guaranteed_prize_type?.endsWith('_Annuity')) return null
-  return (language === 'fr' ? payout.guaranteed_prize_french : payout.guaranteed_prize_english) ?? null
+  // The API words Daily Grand's $31,000 bonus prizes as '$1,000 a day for month' and '1 000 $ par jour month'
+  const text = language === 'fr'
+    ? payout.guaranteed_prize_french?.replace(/ month$/, ' pendant un mois')
+    : payout.guaranteed_prize_english?.replace(/ for month$/, ' for a month')
+  return text ?? null
 }
 
 /**
