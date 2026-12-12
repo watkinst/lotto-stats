@@ -277,11 +277,11 @@ const drawList = (text, game, draws, { label, root }) => table(label, [{ text: t
 
 /**
  * Fills in the template for a draw's or a year's page
- * @param {PageDetails & { title: string, description: string, imageAlt: string, path: string, crumbs: { name: string, path: string }[], main: HTMLElement[] }} page
- *   path: the page's path within its language's folder. crumbs: the pages after the home page, ending with this one.
+ * @param {PageDetails & { title: string, headTitle?: string, description: string, imageAlt: string, path: string, crumbs: { name: string, path: string }[], main: HTMLElement[] }} page
+ *   headTitle: a shorter title for search results, if there is one. path: the page's path within its language's folder. crumbs: the pages after the home page, ending with this one.
  * @returns {string}
  */
-const pageHtml = ({ template, language, image, title, description, imageAlt, path, crumbs, main }) => {
+const pageHtml = ({ template, language, image, title, headTitle = title, description, imageAlt, path, crumbs, main }) => {
   const root = language === 'en' ? '../../' : '../../../'
   const container = staticContainer()
   for (const element of main) container.append(element, '\n')
@@ -292,7 +292,7 @@ const pageHtml = ({ template, language, image, title, description, imageAlt, pat
     root,
     manifestPath: `${PREFIXES[language]}${MANIFEST_FILE}`,
     siteName: t.siteName,
-    title,
+    title: headTitle,
     description,
     socialHtml: headHtml({
       language,
@@ -360,6 +360,7 @@ export const drawPage = (game, facts, { template, language, image, hasOwnImage, 
     language,
     image,
     title,
+    headTitle: text.shortTitle(game, facts),
     description: text.description(game, facts),
     imageAlt: hasOwnImage ? t.latest.shareText(game, formatLongDate(date), numbers, bonus) : t.gamePage(game).imageAlt,
     path: drawPath(game, date),

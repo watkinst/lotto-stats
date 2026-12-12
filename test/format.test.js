@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, describe, it } from 'node:test'
-import { formatLocation, formatLongDate, formatMillions, formatMoney, formatOdds, formatShortDate, formatTimeUntil, formatYears, setFormatLanguage } from '../public/js/format.js'
+import { fitDescription, formatLocation, formatLongDate, formatMillions, formatMoney, formatOdds, formatShortDate, formatTimeUntil, formatYears, setFormatLanguage } from '../public/js/format.js'
 
 describe('formatMoney', () => {
   it('shows cents only when there are some', () => {
@@ -95,5 +95,21 @@ describe('formatYears', () => {
     assert.equal(formatYears(0.25), '0.3')
     assert.equal(formatYears(9.94), '9.9')
     assert.equal(formatYears(79807.7), '79,808')
+  })
+})
+
+describe('fitDescription', () => {
+  const long = 'a'.repeat(100)
+
+  it('uses the longest versions when they fit, and leaves out empty ones', () => {
+    assert.equal(fitDescription([['One.'], [''], ['Two, at length.', 'Two.']]), 'One. Two, at length.')
+  })
+
+  it('shortens the last sentences first', () => {
+    assert.equal(fitDescription([[long, 'One.'], ['b'.repeat(70), 'Two.']]), `${long} Two.`)
+  })
+
+  it('shortens an earlier sentence to keep room for a later one that can’t be left out', () => {
+    assert.equal(fitDescription([[long, 'One.'], ['b'.repeat(70)]]), `One. ${'b'.repeat(70)}`)
   })
 })

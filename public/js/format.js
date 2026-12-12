@@ -57,6 +57,7 @@ const formatters = (language) => {
     dollarsAndCents: new Intl.NumberFormat(locale, { style: 'currency', currency: 'CAD' }),
     count: new Intl.NumberFormat(locale),
     oneDecimal: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }),
+    date: new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
     longDate: new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
     dayDate: new Intl.DateTimeFormat(locale, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }),
     shortDate: new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
@@ -127,6 +128,13 @@ const calendarDate = (isoDate) => new Date(`${isoDate.slice(0, 10)}T00:00:00Z`)
 export const formatLongDate = (isoDate) => current.longDate.format(calendarDate(isoDate))
 
 /**
+ * Formats a draw date without its day of the week, for titles and descriptions, which have little room
+ * @param {string} isoDate e.g. '2026-12-04T23:29:59.000-04:00'
+ * @returns {string} e.g. 'December 4, 2026', or '4 décembre 2026' in French
+ */
+export const formatDate = (isoDate) => current.date.format(calendarDate(isoDate))
+
+/**
  * Formats a coming draw's date briefly, by its day and without the year
  * @param {string} isoDate e.g. '2026-12-11T22:30:00.000-04:00'
  * @returns {string} e.g. 'Fri, Dec 11', or 'ven. 11 déc.' in French
@@ -146,6 +154,26 @@ export const formatShortDate = (isoDate) => current.shortDate.format(calendarDat
  * @returns {string} e.g. '1 in 100', or '1 sur 100' in French
  */
 export const formatOdds = (probability) => `1 ${current.words.oddsIn} ${formatCount(Math.round(1 / probability))}`
+
+/** The longest description search engines show in full. Bing reports longer ones as errors. */
+export const MAX_DESCRIPTION = 160
+
+/**
+ * Puts a page's description together from its sentences, keeping it to MAX_DESCRIPTION. Each sentence can have shorter
+ * versions to use when there's no room, and the earlier sentences get the room first.
+ * @param {readonly (readonly string[])[]} sentences Each one's versions, longest first. End with '' if it can be left out.
+ * @returns {string}
+ */
+export const fitDescription = (sentences) => {
+  /** @param {readonly string[]} parts */
+  const join = (parts) => parts.filter(Boolean).join(' ')
+  const shortest = sentences.map(versions => versions.at(-1) ?? '')
+
+  return join(sentences.reduce((/** @type {string[]} */ chosen, versions, i) => {
+    const fits = (/** @type {string} */ version) => join([...chosen, version, ...shortest.slice(i + 1)]).length <= MAX_DESCRIPTION
+    return [...chosen, versions.find(fits) ?? shortest[i]]
+  }, []))
+}
 
 /**
  * Formats a count of something

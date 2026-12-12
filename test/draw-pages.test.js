@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { after, before, describe, it } from 'node:test'
+import { MAX_DESCRIPTION } from '../public/js/format.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
 import { LANGUAGES } from '../public/js/languages.js'
 import { setLanguage } from '../public/js/text.js'
@@ -182,6 +183,18 @@ for (const language of LANGUAGES) {
         numbers: html => sectionText(html, 'numbers')
       }
       for (const [name, part] of Object.entries(parts)) assert.equal(new Set(pages.map(part)).size, pages.length, `every ${name} should be different`)
+    })
+
+    it('keeps every description to the length search engines show', () => {
+      const pages = GAMES.flatMap(game => {
+        const localized = localizeGame(game, language)
+        return [...savedPages(language, game), ...yearFacts(localized, SAVED.get(game) ?? []).map(facts =>
+          yearPage(localized, facts, { template: TEMPLATE, language, image: 'x.png', years: [] }))]
+      })
+      for (const html of pages) {
+        const description = only(html, /<meta name="description" content="(.*?)">/)
+        assert.ok(description.length <= MAX_DESCRIPTION, `${description.length}: ${description}`)
+      }
     })
 
     it('lists every draw of a year, with a link to its page', () => {

@@ -3,7 +3,7 @@
 /** @import { Game, PrizeDrawType } from '../../public/js/games.js' */
 /** @import { AtlanticBreakdown, Draw } from '../../public/js/types.js' */
 /** @import { DrawFacts, GoldBall, TopPrize, YearFacts } from '../draw-facts.js' */
-import { formatCount, formatLocation, formatLongDate, formatMillions, formatMoney } from '../../public/js/format.js'
+import { fitDescription, formatCount, formatDate, formatLocation, formatLongDate, formatMillions, formatMoney } from '../../public/js/format.js'
 import { EN } from '../../public/js/text/en.js'
 import { goldBall, topPrize } from '../draw-facts.js'
 
@@ -102,6 +102,15 @@ const draws = (count) => `${formatCount(count)} ${count === 1 ? 'draw' : 'draws'
  * @returns {string} e.g. 'The $65 million jackpot was won in Ontario.'
  */
 const brief = (name, won, prize) => won ? `The ${`${name} was won ${where(prize)}`.trim()}.` : `The ${name} wasn’t won.`
+
+/**
+ * The same, with a shorter version that leaves out where, for when there's no room
+ * @param {string} name
+ * @param {boolean} won
+ * @param {{ regions: { region: string, count: number }[], atlantic: AtlanticBreakdown[] }} prize
+ * @returns {string[]}
+ */
+const briefVersions = (name, won, prize) => [brief(name, won, prize), ...won ? [`The ${name} was won.`] : []]
 
 /**
  * Says whether the top prize was won, by how many tickets and where
@@ -226,13 +235,20 @@ export const DRAW_EN = {
 
   /** @param {Game} game @param {DrawFacts} facts */
   title: (game, { date }) => `${game.name} winning numbers for ${formatLongDate(date)}`,
+  /** For the page's title in search results, where a longer one would be cut off @param {Game} game @param {DrawFacts} facts */
+  shortTitle: (game, { date }) => `${game.name} winning numbers for ${formatDate(date)}`,
   /** @param {Game} game @param {DrawFacts} facts */
-  description: (game, facts) => [
-    `${drawNumbers(game, facts)}.`,
-    facts.top && brief(topPrizeName(game, facts.top), facts.top.winners > 0, facts.top),
-    facts.gold && brief(goldName(facts.gold), facts.gold.won, facts.gold),
-    `${formatCount(facts.prizes)} prizes won in all: see how many at each level, and the winners in Atlantic Canada.`
-  ].filter(Boolean).join(' '),
+  description: (game, facts) => fitDescription([
+    [`${drawNumbers(game, facts)}.`],
+    facts.top ? briefVersions(topPrizeName(game, facts.top), facts.top.winners > 0, facts.top) : [''],
+    facts.gold ? briefVersions(goldName(facts.gold), facts.gold.won, facts.gold) : [''],
+    [
+      `${formatCount(facts.prizes)} prizes won in all: see how many at each level, and the winners in Atlantic Canada.`,
+      `${formatCount(facts.prizes)} prizes won in all: see the winners in Atlantic Canada.`,
+      `${formatCount(facts.prizes)} prizes won in all.`,
+      ''
+    ]
+  ]),
 
   previousDraw: 'Previous draw',
   nextDraw: 'Next draw',
@@ -330,8 +346,8 @@ export const DRAW_EN = {
   /** @param {Game} game @param {YearFacts} facts */
   yearTitle: (game, { year }) => `${game.name} winning numbers for ${year}`,
   /** @param {Game} game @param {YearFacts} facts */
-  yearDescription: (game, { year, draws: inYear, from, to, topPrizeWins, goldBallWins }) =>
-    `The winning numbers for ${formatCount(inYear.length)} ${game.name} ${inYear.length === 1 ? 'draw' : 'draws'} in ${year}, from ${formatLongDate(from)} to ${formatLongDate(to)}. The ${shortTopPrize(game)} was won ${times(topPrizeWins.length)}${game.id === 'lotto-649' ? ` and the Gold Ball jackpot ${times(goldBallWins.length)}` : ''}.`,
+  yearDescription: (game, { draws: inYear, from, to, topPrizeWins, goldBallWins }) =>
+    `The winning numbers for ${formatCount(inYear.length)} ${game.name} ${inYear.length === 1 ? 'draw' : 'draws'} from ${formatDate(from)} to ${formatDate(to)}. The ${shortTopPrize(game)} was won ${times(topPrizeWins.length)}${game.id === 'lotto-649' ? ` and the Gold Ball jackpot ${times(goldBallWins.length)}` : ''}.`,
   /** @param {Game} game @param {YearFacts} facts @returns {string[]} Paragraphs */
   yearText: (game, { year, draws: inYear, from, to, startsLate, topPrizeWins, goldBallWins, prizes, paid, atlanticWins: [biggest] }) => {
     const won = (/** @type {Draw[]} */ wins, /** @type {string} */ name) =>

@@ -27,7 +27,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { getLatestDraw, getLatestTwist, getRecentDraws } from '../public/js/api.js'
 import { API_BASE_URL, SITE_URL } from '../public/js/config.js'
-import { formatDayDate, formatLongDate, formatMillions, formatShortDate } from '../public/js/format.js'
+import { formatDate, formatDayDate, formatLongDate, formatMillions, formatShortDate } from '../public/js/format.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
 import { LANGUAGES, LOCALES } from '../public/js/languages.js'
 import { setLanguage, t, TEXTS } from '../public/js/text.js'
@@ -156,7 +156,7 @@ const yearsOf = ({ draws }) => [...new Set(draws.map(draw => Number(draw.draw_da
 const gamePage = (template, language, englishGame, results, image, history) => {
   const game = localizeGame(englishGame, language)
   const latest = latestNumbers(results)
-  const text = t.gamePage(game, nextJackpot(game, results), latest)
+  const text = t.gamePage(game, nextJackpot(game, results), { ...latest, date: formatDate(results.latest.draw_date) })
   const root = language === 'en' ? '../' : '../../'
   const path = `${game.id}/`
   const note = t.checkerNote(game)
@@ -209,7 +209,7 @@ const nextJackpot = (game, { latest }) => {
   const next = latest.next_draw
   if (!game.growingJackpot || !next?.jackpot) return null
 
-  return { amount: formatMillions(next.jackpot), date: formatLongDate(next.draw_date), goldBall: Boolean(next.classic_jackpot) }
+  return { amount: formatMillions(next.jackpot), date: formatDayDate(next.draw_date), goldBall: Boolean(next.classic_jackpot) }
 }
 
 /**

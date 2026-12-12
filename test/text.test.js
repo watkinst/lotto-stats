@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, describe, it } from 'node:test'
+import { MAX_DESCRIPTION } from '../public/js/format.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
 import { EN } from '../public/js/text/en.js'
 import { FR } from '../public/js/text/fr.js'
@@ -7,6 +8,29 @@ import { setLanguage } from '../public/js/text.js'
 import { ATLANTIC_49, DAILY_GRAND, LOTTO_649, LOTTO_MAX } from './fixtures.js'
 
 const NBSP = ' '
+
+describe('descriptions', () => {
+  for (const [language, text] of /** @type {const} */ ([['en', EN], ['fr', FR]])) {
+    const games = GAMES.map(game => localizeGame(game, language))
+    /** @param {string} description */
+    const assertFits = (description) => assert.ok(description.length >= 25 && description.length <= MAX_DESCRIPTION, `${description.length}: ${description}`)
+
+    it(`keeps the home page's and the written pages' to the length search engines show, in ${language}`, () => {
+      assertFits(text.home.description(games))
+      for (const page of Object.values(text.prosePages)) assertFits(page.description)
+    })
+
+    it(`keeps the game pages' to it with the longest numbers, dates and jackpots, in ${language}`, () => {
+      const [date, next, amount] = language === 'en' ? ['September 30, 2026', 'Wed, Sept 30', '$104.5 million'] : ['30 septembre 2026', 'mer. 30 sept.', `104,5 millions${NBSP}$`]
+      for (const game of games) {
+        const latest = { date, numbers: Array.from({ length: game.pickCount }, (_, i) => 40 + i), bonus: 49 }
+        const jackpot = game.growingJackpot ? { amount, date: next, goldBall: game.id === 'lotto-649' } : null
+        assertFits(text.gamePage(game).description)
+        assertFits(text.gamePage(game, jackpot, latest).description)
+      }
+    })
+  }
+})
 
 describe('English text', () => {
   it('joins lists with a final "and"', () => {
@@ -25,18 +49,18 @@ describe('English text', () => {
   })
 
   it('puts a growing jackpot in the title and description', () => {
-    const page = EN.gamePage(LOTTO_MAX, { amount: '$65 million', date: 'Friday, December 11, 2026', goldBall: false })
+    const page = EN.gamePage(LOTTO_MAX, { amount: '$65 million', date: 'Fri, Dec 11', goldBall: false })
     assert.equal(page.title, 'Lotto Max winning numbers and $65 million jackpot | Lotto Stats')
     assert.equal(page.ogTitle, 'Lotto Max winning numbers and $65 million jackpot')
-    assert.match(page.description, /^Next draw Friday, December 11, 2026: \$65 million jackpot\. The latest Lotto Max winning numbers/)
+    assert.match(page.description, /^Lotto Max winning numbers\. Next draw Fri, Dec 11: \$65 million jackpot\. Unofficial/)
 
-    const goldBall = EN.gamePage(LOTTO_649, { amount: '$20 million', date: 'Saturday, December 12, 2026', goldBall: true })
+    const goldBall = EN.gamePage(LOTTO_649, { amount: '$20 million', date: 'Sat, Dec 12', goldBall: true })
     assert.equal(goldBall.title, 'Lotto 6/49 winning numbers and $20 million Gold Ball jackpot | Lotto Stats')
   })
 
   it('starts the description with the latest numbers', () => {
-    const page = EN.gamePage(DAILY_GRAND, null, { date: 'Monday, December 7, 2026', numbers: [2, 10, 16, 44, 49], bonus: 1 })
-    assert.match(page.description, /^Winning numbers for Monday, December 7, 2026: 2, 10, 16, 44, 49 and Grand Number 1\. The latest Daily Grand/)
+    const page = EN.gamePage(DAILY_GRAND, null, { date: 'December 7, 2026', numbers: [2, 10, 16, 44, 49], bonus: 1 })
+    assert.match(page.description, /^Winning numbers for December 7, 2026: 2, 10, 16, 44, 49 and Grand Number 1\. Unofficial/)
   })
 
   it('gives the jackpot odds for one set of numbers', () => {
@@ -142,11 +166,11 @@ describe('French text', () => {
   afterEach(() => setLanguage('en'))
 
   it('puts a growing jackpot in the title and description', () => {
-    const lottoMax = FR.gamePage(localizeGame(LOTTO_MAX, 'fr'), { amount: `65 millions${NBSP}$`, date: 'vendredi 11 décembre 2026', goldBall: false })
+    const lottoMax = FR.gamePage(localizeGame(LOTTO_MAX, 'fr'), { amount: `65 millions${NBSP}$`, date: 'ven. 11 déc.', goldBall: false })
     assert.equal(lottoMax.title, `Numéros gagnants du Lotto Max et gros lot de 65 millions${NBSP}$ | Lotto Stats`)
-    assert.ok(lottoMax.description.startsWith(`Prochain tirage le vendredi 11 décembre 2026${NBSP}: gros lot de 65 millions${NBSP}$. `))
+    assert.ok(lottoMax.description.startsWith(`Numéros gagnants du Lotto Max. Prochain tirage le ven. 11 déc.${NBSP}: gros lot de 65 millions${NBSP}$. `))
 
-    const goldBall = FR.gamePage(localizeGame(LOTTO_649, 'fr'), { amount: `20 millions${NBSP}$`, date: 'samedi 12 décembre 2026', goldBall: true })
+    const goldBall = FR.gamePage(localizeGame(LOTTO_649, 'fr'), { amount: `20 millions${NBSP}$`, date: 'sam. 12 déc.', goldBall: true })
     assert.equal(goldBall.title, `Numéros gagnants du Lotto 6/49 et Boule d’or de 20 millions${NBSP}$ | Lotto Stats`)
   })
 

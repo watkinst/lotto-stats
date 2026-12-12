@@ -3,7 +3,7 @@
 /** @import { AtlanticBreakdown, Draw } from '../../public/js/types.js' */
 /** @import { DrawFacts, GoldBall, TopPrize } from '../draw-facts.js' */
 /** @import { DrawText } from './en.js' */
-import { formatCount, formatLocation, formatLongDate, formatMillions, formatMoney } from '../../public/js/format.js'
+import { fitDescription, formatCount, formatDate, formatLocation, formatLongDate, formatMillions, formatMoney } from '../../public/js/format.js'
 import { FR } from '../../public/js/text/fr.js'
 import { goldBall, topPrize } from '../draw-facts.js'
 
@@ -125,6 +125,15 @@ const drawsBefore = (count) => count === 1 ? 'le tirage précédent' : `les ${fo
  * @returns {string} e.g. 'Le gros lot de 65 millions $ a été gagné en Ontario.'
  */
 const brief = (name, won, prize) => won ? end(`Le ${name} a été gagné ${where(prize)}`.trim()) : `Le ${name} n’a pas été gagné.`
+
+/**
+ * The same, with a shorter version that leaves out where, for when there's no room
+ * @param {string} name
+ * @param {boolean} won
+ * @param {{ regions: { region: string, count: number }[], atlantic: AtlanticBreakdown[] }} prize
+ * @returns {string[]}
+ */
+const briefVersions = (name, won, prize) => [brief(name, won, prize), ...won ? [`Le ${name} a été gagné.`] : []]
 
 /**
  * Says whether the top prize was won, by how many tickets and where
@@ -254,12 +263,29 @@ export const DRAW_FR = {
   home: 'Accueil',
 
   title: (game, { date }) => `Numéros gagnants ${of(game)} du ${formatLongDate(date)}`,
-  description: (game, facts) => [
-    `${drawNumbers(game, facts)}.`,
-    facts.top && brief(topPrizeName(game, facts.top), facts.top.winners > 0, facts.top),
-    facts.gold && brief(goldName(facts.gold), facts.gold.won, facts.gold),
-    `${formatCount(facts.prizes)} lots gagnés en tout${NBSP}: voyez combien à chaque niveau, et les gagnants du Canada atlantique.`
-  ].filter(Boolean).join(' '),
+  shortTitle: (game, { date }) => `Numéros gagnants ${of(game)} du ${formatDate(date)}`,
+  description: (game, facts) => fitDescription([
+    [`${drawNumbers(game, facts)}.`],
+    facts.top
+      ? [
+        ...briefVersions(topPrizeName(game, facts.top), facts.top.winners > 0, facts.top),
+        // Lotto 6/49 has two jackpots to fit
+        ...facts.gold ? [`Gros lot classique${NBSP}: ${facts.top.winners ? 'gagné' : 'non gagné'}.`] : []
+      ]
+      : [''],
+    facts.gold
+      ? [
+        ...briefVersions(goldName(facts.gold), facts.gold.won, facts.gold),
+        `Boule d’or de ${formatMillions(facts.gold.jackpot)}${NBSP}: ${facts.gold.won ? 'gagnée' : 'non gagnée'}.`
+      ]
+      : [''],
+    [
+      `${formatCount(facts.prizes)} lots gagnés en tout${NBSP}: voyez combien à chaque niveau, et les gagnants du Canada atlantique.`,
+      `${formatCount(facts.prizes)} lots gagnés en tout${NBSP}: voyez ceux du Canada atlantique.`,
+      `${formatCount(facts.prizes)} lots gagnés en tout.`,
+      ''
+    ]
+  ]),
 
   previousDraw: 'Tirage précédent',
   nextDraw: 'Tirage suivant',
@@ -339,8 +365,13 @@ export const DRAW_FR = {
   disclaimer: 'Non officiel. Vérifiez toujours votre billet auprès de la Société des loteries de l’Atlantique ou d’un détaillant.',
 
   yearTitle: (game, { year }) => `Numéros gagnants ${of(game)} de ${year}`,
-  yearDescription: (game, { year, draws: inYear, from, to, topPrizeWins, goldBallWins }) =>
-    `Les numéros gagnants de ${draws(inYear.length)} ${of(game)} en ${year}, du ${formatLongDate(from)} au ${formatLongDate(to)}. Le ${shortTopPrize(game)} a été gagné ${times(topPrizeWins.length)}${game.id === 'lotto-649' ? `, et le gros lot de la Boule d’or, ${times(goldBallWins.length)}` : ''}.`,
+  yearDescription: (game, { draws: inYear, from, to, topPrizeWins, goldBallWins }) => fitDescription([
+    [`Les numéros gagnants de ${draws(inYear.length)} ${of(game)}, du ${formatDate(from)} au ${formatDate(to)}.`],
+    [
+      `Le ${shortTopPrize(game)} a été gagné ${times(topPrizeWins.length)}${game.id === 'lotto-649' ? `, et celui de la Boule d’or, ${times(goldBallWins.length)}` : ''}.`,
+      `Gros lot classique gagné ${times(topPrizeWins.length)}, Boule d’or ${times(goldBallWins.length)}.`
+    ]
+  ]),
   yearText: (game, { year, draws: inYear, from, to, startsLate, topPrizeWins, goldBallWins, prizes, paid, atlanticWins: [biggest] }) => {
     const won = (/** @type {Draw[]} */ wins, /** @type {string} */ name) => wins.length
       ? `Le ${name} a été gagné ${times(wins.length)}, la dernière fois le ${formatLongDate(wins[0].draw_date)}.`

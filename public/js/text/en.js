@@ -5,17 +5,17 @@
 /**
  * @typedef {object} NextJackpot The next draw's jackpot, for a game whose jackpot grows from draw to draw
  * @property {string} amount e.g. '$65 million'
- * @property {string} date The next draw's date, e.g. 'Friday, December 11, 2026'
+ * @property {string} date The next draw's date, e.g. 'Fri, Dec 11'
  * @property {boolean} goldBall Whether it's Lotto 6/49's Gold Ball jackpot
  */
 
 /**
  * @typedef {object} LatestNumbers The latest draw's winning numbers
- * @property {string} date e.g. 'Tuesday, December 8, 2026'
+ * @property {string} date e.g. 'December 8, 2026'
  * @property {number[]} numbers
  * @property {number | null} bonus
  */
-import { formatCount, formatOdds, formatYears } from '../format.js'
+import { fitDescription, formatCount, formatOdds, formatYears } from '../format.js'
 import { tierProbability } from '../lotto.js'
 
 /**
@@ -54,12 +54,6 @@ const allNumbers = (game) => `all ${game.pickCount} numbers${game.bonus.kind ===
  * @returns {string} e.g. '1 in 13,983,816'
  */
 const jackpotOdds = (game) => formatOdds(tierProbability(game, game.tiers[0]))
-
-/**
- * @param {Game} game
- * @returns {string}
- */
-const pageDescription = (game) => `The latest ${game.name} winning numbers, the odds of winning each prize, the most and least drawn numbers, ${game.name} winners in Atlantic Canada, and a draw simulator that shows how long your numbers would take to win. Unofficial.`
 
 export const EN = {
   language: 'English',
@@ -104,13 +98,13 @@ export const EN = {
       name: 'What lottery odds really mean',
       path: 'lottery-odds.html',
       title: 'What lottery odds really mean | Lotto Stats',
-      description: 'Where lottery odds come from, how to read them, and the odds of winning Lotto Max, Lotto 6/49, Daily Grand and Atlantic 49, with examples that make the numbers easier to picture.'
+      description: 'Where lottery odds come from, how to read them, and the odds of winning Lotto Max, Lotto 6/49, Daily Grand and Atlantic 49, with everyday examples.'
     },
     jackpot: {
       name: 'How long would it take to win the jackpot?',
       path: 'how-long-to-win-the-jackpot.html',
       title: 'How long would it take to win the lottery jackpot? | Lotto Stats',
-      description: 'How many years of playing it takes, on average, to win the Lotto Max, Lotto 6/49, Daily Grand or Atlantic 49 jackpot, and why some players would win much sooner or much later.'
+      description: 'How many years it takes, on average, to win the Lotto Max, Lotto 6/49, Daily Grand or Atlantic 49 jackpot, and why it could be far sooner or later.'
     },
     hotCold: {
       name: 'Do hot and cold numbers predict anything?',
@@ -130,9 +124,9 @@ export const EN = {
   },
 
   home: {
-    title: 'Lotto Stats: lottery results, odds and statistics for Atlantic Canada',
+    title: 'Atlantic Canada lottery results and statistics | Lotto Stats',
     /** @param {readonly Game[]} games */
-    description: (games) => `Unofficial results, statistics and odds for lotteries sold in Atlantic Canada: the latest ${games.map(game => game.name).join(', ')} winning numbers, the odds of winning, number statistics, Atlantic Canada winners and a draw simulator.`,
+    description: (games) => `Unofficial winning numbers, odds and statistics for ${list(games.map(game => game.name))}, plus a ticket check and a draw simulator.`,
     imageAlt: 'Lotto Stats: lottery results, odds and statistics for Atlantic Canada',
     gamesNav: 'Games',
     featuresNav: 'What you can do',
@@ -166,8 +160,16 @@ export const EN = {
 
     return {
       title: `${ogTitle} | Lotto Stats`,
-      description: (latest ? `Winning numbers for ${latest.date}: ${drawNumbers(game, latest.numbers, latest.bonus)}. ` : '') +
-        (jackpot ? `Next draw ${jackpot.date}: ${jackpotName}. ` : '') + pageDescription(game),
+      description: fitDescription([
+        [latest ? `Winning numbers for ${latest.date}: ${drawNumbers(game, latest.numbers, latest.bonus)}.` : `${game.name} winning numbers.`],
+        [jackpot ? `Next draw ${jackpot.date}: ${jackpotName}.` : ''],
+        [
+          'Unofficial results, odds, number statistics, a ticket check and a draw simulator.',
+          'Unofficial results, odds, statistics and a draw simulator.',
+          'Unofficial odds and statistics.',
+          'Unofficial.'
+        ]
+      ]),
       ogTitle,
       imageAlt: `${game.name}: winning numbers, odds, statistics and a draw simulator`,
       gamesNav: 'Games',
