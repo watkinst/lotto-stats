@@ -1,0 +1,320 @@
+{
+  "draw": {
+    "providerdrawId": "42010004418",
+    "bonus_number": "01",
+    "prize_payouts": [
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 0,
+        "prize_value": 5000000,
+        "region_breakdowns": null,
+        "type": "Lotto649_6of6"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 2,
+        "prize_value": 88677.6,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 1
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 1
+          }
+        ],
+        "type": "Lotto649_5of6Bonus"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 57,
+        "prize_value": 1306.5,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 6
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 12
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 24
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 11
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 4
+          }
+        ],
+        "type": "Lotto649_5of6"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 3764,
+        "prize_value": 79.7,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 502
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 634
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 1572
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 829
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 227
+          }
+        ],
+        "type": "Lotto649_4of6"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 69389,
+        "prize_value": 10,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 9023
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 12071
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 28541
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 15118
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 4636
+          }
+        ],
+        "type": "Lotto649_3of6"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 50090,
+        "prize_value": 5,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 6393
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 8707
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 20768
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 10997
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 3225
+          }
+        ],
+        "type": "Lotto649_2of6Bonus"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 475438,
+        "prize_value": 3,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 61717
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 81969
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 198351
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 102112
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 31289
+          }
+        ],
+        "type": "Lotto649_2of6"
+      }
+    ],
+    "tag": "205016",
+    "tag_prize_payouts": [
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 0,
+        "prize_value": 100000,
+        "region_breakdowns": null,
+        "type": "TAG_All6"
+      },
+      {
+        "atlantic_breakdowns": [
+          {
+            "city": null,
+            "province": "NL",
+            "online": false,
+            "number_of_prizes": 1
+          },
+          {
+            "city": null,
+            "province": "NL",
+            "online": false,
+            "number_of_prizes": 1
+          }
+        ],
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 2,
+        "prize_value": 1000,
+        "region_breakdowns": null,
+        "type": "TAG_Last5"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 18,
+        "prize_value": 100,
+        "region_breakdowns": null,
+        "type": "TAG_Last4"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 183,
+        "prize_value": 20,
+        "region_breakdowns": null,
+        "type": "TAG_Last3"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 1782,
+        "prize_value": 10,
+        "region_breakdowns": null,
+        "type": "TAG_Last2"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 17737,
+        "prize_value": 2,
+        "region_breakdowns": null,
+        "type": "TAG_Last1"
+      }
+    ],
+    "winning_numbers": [
+      "03",
+      "16",
+      "27",
+      "30",
+      "36",
+      "42"
+    ]
+  },
+  "draw_date": "2026-05-23T23:29:59.000-03:00",
+  "game": "Lotto649",
+  "guaranteed_draws": [
+    {
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": "Lotto649_Cash",
+          "number_of_prizes": 1,
+          "prize_value": 1000000,
+          "region_breakdowns": [
+            {
+              "region": "West",
+              "number_of_prizes": 1
+            }
+          ],
+          "type": "HERO"
+        }
+      ],
+      "winning_number": "2827784501"
+    }
+  ],
+  "last_edit_date": "2016-07-14T15:31:03.000-03:00",
+  "next_draw": {
+    "providerDrawId": "42010004476",
+    "draw_date": "2026-12-12T23:29:59.000-04:00",
+    "jackpot": 20000000,
+    "jackpot2": null,
+    "estimated_number_of_promotional_draws": null,
+    "estimated_number_of_promotional_draws2": null,
+    "guaranteed_prize_english": null,
+    "guaranteed_prize_french": null,
+    "guaranteed_prize_type": null,
+    "estimated_jackpot": false,
+    "classic_jackpot": 5000000,
+    "standard_balls": 24,
+    "jackpot_balls": 1
+  },
+  "promotional_draws": null,
+  "standard_balls": 28,
+  "jackpot_balls": 1,
+  "jackpot_ball_drawn": false
+}

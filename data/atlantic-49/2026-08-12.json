@@ -1,0 +1,198 @@
+{
+  "draw": {
+    "providerdrawId": "42006004441",
+    "bonus_number": "23",
+    "prize_payouts": [
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 0,
+        "prize_value": 1000000,
+        "region_breakdowns": null,
+        "type": "Atlantic49_6of6"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 0,
+        "prize_value": 64900,
+        "region_breakdowns": null,
+        "type": "Atlantic49_5of6Bonus"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 3,
+        "prize_value": 649,
+        "region_breakdowns": null,
+        "type": "Atlantic49_5of6"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 166,
+        "prize_value": 64,
+        "region_breakdowns": null,
+        "type": "Atlantic49_4of6"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 3110,
+        "prize_value": 6,
+        "region_breakdowns": null,
+        "type": "Atlantic49_3of6"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 2135,
+        "prize_value": 4,
+        "region_breakdowns": null,
+        "type": "Atlantic49_2of6Bonus"
+      }
+    ],
+    "tag": "622955",
+    "tag_prize_payouts": [
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 0,
+        "prize_value": 100000,
+        "region_breakdowns": null,
+        "type": "TAG_All6"
+      },
+      {
+        "atlantic_breakdowns": [
+          {
+            "city": "TRURO",
+            "province": "NS",
+            "online": false,
+            "number_of_prizes": 1
+          },
+          {
+            "city": "MOUNT PEARL",
+            "province": "NL",
+            "online": false,
+            "number_of_prizes": 1
+          }
+        ],
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 2,
+        "prize_value": 1000,
+        "region_breakdowns": null,
+        "type": "TAG_Last5"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 18,
+        "prize_value": 100,
+        "region_breakdowns": null,
+        "type": "TAG_Last4"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 152,
+        "prize_value": 20,
+        "region_breakdowns": null,
+        "type": "TAG_Last3"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 1543,
+        "prize_value": 10,
+        "region_breakdowns": null,
+        "type": "TAG_Last2"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 15807,
+        "prize_value": 2,
+        "region_breakdowns": null,
+        "type": "TAG_Last1"
+      }
+    ],
+    "winning_numbers": [
+      "02",
+      "11",
+      "19",
+      "24",
+      "30",
+      "33"
+    ]
+  },
+  "draw_date": "2026-08-12T23:29:59.000-03:00",
+  "game": "Atlantic49",
+  "guaranteed_draws": [
+    {
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": [
+            {
+              "city": "HALIFAX",
+              "province": "NS",
+              "online": false,
+              "number_of_prizes": 1
+            }
+          ],
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": "Atlantic49_Cash",
+          "number_of_prizes": 1,
+          "prize_value": 25649,
+          "region_breakdowns": null,
+          "type": "Atlantic49_Guaranteed"
+        }
+      ],
+      "winning_number": "A888195301"
+    }
+  ],
+  "last_edit_date": "2016-07-14T15:31:01.000-03:00",
+  "next_draw": {
+    "providerDrawId": "42006004476",
+    "draw_date": "2026-12-12T23:29:59.000-04:00",
+    "jackpot": 1000000,
+    "jackpot2": null,
+    "estimated_number_of_promotional_draws": 0,
+    "estimated_number_of_promotional_draws2": null,
+    "guaranteed_prize_english": null,
+    "guaranteed_prize_french": null,
+    "guaranteed_prize_type": null,
+    "estimated_jackpot": null,
+    "classic_jackpot": null,
+    "standard_balls": null,
+    "jackpot_balls": null
+  },
+  "promotional_draws": null,
+  "standard_balls": 0,
+  "jackpot_balls": 0,
+  "jackpot_ball_drawn": false
+}

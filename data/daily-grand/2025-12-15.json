@@ -1,0 +1,341 @@
+{
+  "draw": {
+    "providerdrawId": "42022000956",
+    "bonus_number": "03",
+    "prize_payouts": [
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": "$1,000 a day for life",
+        "guaranteed_prize_french": "1 000 $ par jour à vie",
+        "guaranteed_prize_type": "DailyGrand_Annuity",
+        "number_of_prizes": 0,
+        "prize_value": 7000000,
+        "region_breakdowns": null,
+        "type": "DailyGrand_5of5GrandNumber"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": "$25,000 a year for life",
+        "guaranteed_prize_french": "25 000 $ par année à vie",
+        "guaranteed_prize_type": "DailyGrand_Annuity",
+        "number_of_prizes": 0,
+        "prize_value": 500000,
+        "region_breakdowns": null,
+        "type": "DailyGrand_5of5"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": "DailyGrand_Cash",
+        "number_of_prizes": 11,
+        "prize_value": 1000,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 1
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 3
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 4
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 3
+          }
+        ],
+        "type": "DailyGrand_4of5GrandNumber"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": "DailyGrand_Cash",
+        "number_of_prizes": 60,
+        "prize_value": 500,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 10
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 13
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 23
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 10
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 4
+          }
+        ],
+        "type": "DailyGrand_4of5"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": "DailyGrand_Cash",
+        "number_of_prizes": 468,
+        "prize_value": 100,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 83
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 106
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 150
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 97
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 32
+          }
+        ],
+        "type": "DailyGrand_3of5GrandNumber"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": "DailyGrand_Cash",
+        "number_of_prizes": 2615,
+        "prize_value": 20,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 429
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 587
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 841
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 601
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 157
+          }
+        ],
+        "type": "DailyGrand_3of5"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": "DailyGrand_Cash",
+        "number_of_prizes": 6498,
+        "prize_value": 10,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 1019
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 1458
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 2090
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 1567
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 364
+          }
+        ],
+        "type": "DailyGrand_2of5GrandNumber"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": "DailyGrand_Cash",
+        "number_of_prizes": 33283,
+        "prize_value": 4,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 5361
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 7376
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 10690
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 7952
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 1904
+          }
+        ],
+        "type": "DailyGrand_1of5GrandNumber"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": "DailyGrand_Cash",
+        "number_of_prizes": 53021,
+        "prize_value": 3,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 8481
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 11809
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 17103
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 12663
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 2965
+          }
+        ],
+        "type": "DailyGrand_GrandNumber"
+      }
+    ],
+    "tag": "111793",
+    "tag_prize_payouts": [
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 0,
+        "prize_value": 100000,
+        "region_breakdowns": null,
+        "type": "TAG_All6"
+      },
+      {
+        "atlantic_breakdowns": [
+          {
+            "city": "GANDER",
+            "province": "NL",
+            "online": false,
+            "number_of_prizes": 1
+          }
+        ],
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 1,
+        "prize_value": 1000,
+        "region_breakdowns": null,
+        "type": "TAG_Last5"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 3,
+        "prize_value": 100,
+        "region_breakdowns": null,
+        "type": "TAG_Last4"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 33,
+        "prize_value": 20,
+        "region_breakdowns": null,
+        "type": "TAG_Last3"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 357,
+        "prize_value": 10,
+        "region_breakdowns": null,
+        "type": "TAG_Last2"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 3512,
+        "prize_value": 2,
+        "region_breakdowns": null,
+        "type": "TAG_Last1"
+      }
+    ],
+    "winning_numbers": [
+      "05",
+      "12",
+      "31",
+      "44",
+      "46"
+    ]
+  },
+  "draw_date": "2025-12-15T23:29:59.000-04:00",
+  "game": "DailyGrand",
+  "guaranteed_draws": null,
+  "last_edit_date": "2016-09-16T12:02:00.000-03:00",
+  "next_draw": {
+    "providerDrawId": "42022001060",
+    "draw_date": "2026-12-14T23:29:59.000-04:00",
+    "jackpot": 7000000,
+    "jackpot2": null,
+    "estimated_number_of_promotional_draws": 0,
+    "estimated_number_of_promotional_draws2": null,
+    "guaranteed_prize_english": "$1,000 a day for life",
+    "guaranteed_prize_french": "1 000 $ par jour à vie",
+    "guaranteed_prize_type": "DailyGrand_Annuity",
+    "estimated_jackpot": null,
+    "classic_jackpot": null,
+    "standard_balls": null,
+    "jackpot_balls": null
+  },
+  "promotional_draws": null,
+  "standard_balls": 0,
+  "jackpot_balls": 0,
+  "jackpot_ball_drawn": false
+}

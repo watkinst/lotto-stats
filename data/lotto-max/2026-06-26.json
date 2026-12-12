@@ -1,0 +1,1419 @@
+{
+  "draw": {
+    "providerdrawId": "42024001247",
+    "bonus_number": "35",
+    "prize_payouts": [
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 1,
+        "prize_value": 40000000,
+        "region_breakdowns": [
+          {
+            "region": "Quebec",
+            "number_of_prizes": 1
+          }
+        ],
+        "type": "LottoMax_7of7"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 0,
+        "prize_value": 198165.2,
+        "region_breakdowns": null,
+        "type": "LottoMax_6of7Bonus"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 40,
+        "prize_value": 5047.9,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 4
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 10
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 14
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 9
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 3
+          }
+        ],
+        "type": "LottoMax_6of7"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 104,
+        "prize_value": 1261.7,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 11
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 16
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 49
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 23
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 5
+          }
+        ],
+        "type": "LottoMax_5of7Bonus"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 2265,
+        "prize_value": 130.1,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 305
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 402
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 989
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 434
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 135
+          }
+        ],
+        "type": "LottoMax_5of7"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 3915,
+        "prize_value": 62.7,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 521
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 701
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 1757
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 716
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 220
+          }
+        ],
+        "type": "LottoMax_4of7Bonus"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 55178,
+        "prize_value": 20,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 7384
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 9594
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 24527
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 10330
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 3343
+          }
+        ],
+        "type": "LottoMax_4of7"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 54986,
+        "prize_value": 20,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 7398
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 9770
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 24603
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 10025
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 3190
+          }
+        ],
+        "type": "LottoMax_3of7Bonus"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 576419,
+        "prize_value": 6,
+        "region_breakdowns": [
+          {
+            "region": "BritishColumbia",
+            "number_of_prizes": 77690
+          },
+          {
+            "region": "West",
+            "number_of_prizes": 100381
+          },
+          {
+            "region": "Ontario",
+            "number_of_prizes": 257943
+          },
+          {
+            "region": "Quebec",
+            "number_of_prizes": 105667
+          },
+          {
+            "region": "Atlantic",
+            "number_of_prizes": 34738
+          }
+        ],
+        "type": "LottoMax_3of7"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 0,
+        "prize_value": 100000,
+        "region_breakdowns": null,
+        "type": "LottoMaxTwist_7of8"
+      },
+      {
+        "atlantic_breakdowns": [
+          {
+            "city": null,
+            "province": "NL",
+            "online": false,
+            "number_of_prizes": 1
+          },
+          {
+            "city": "PRINCE Co.",
+            "province": "PE",
+            "online": false,
+            "number_of_prizes": 1
+          }
+        ],
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 2,
+        "prize_value": 1000,
+        "region_breakdowns": null,
+        "type": "LottoMaxTwist_6of8"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 134,
+        "prize_value": 100,
+        "region_breakdowns": null,
+        "type": "LottoMaxTwist_5of8"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 2432,
+        "prize_value": 10,
+        "region_breakdowns": null,
+        "type": "LottoMaxTwist_4of8"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 20323,
+        "prize_value": 3,
+        "region_breakdowns": null,
+        "type": "LottoMaxTwist_3of8"
+      }
+    ],
+    "tag": "363750",
+    "tag_prize_payouts": [
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 0,
+        "prize_value": 100000,
+        "region_breakdowns": null,
+        "type": "TAG_All6"
+      },
+      {
+        "atlantic_breakdowns": [
+          {
+            "city": "SUSSEX",
+            "province": "NB",
+            "online": false,
+            "number_of_prizes": 1
+          },
+          {
+            "city": "YORK Co.",
+            "province": "NB",
+            "online": false,
+            "number_of_prizes": 1
+          }
+        ],
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 2,
+        "prize_value": 1000,
+        "region_breakdowns": null,
+        "type": "TAG_Last5"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 13,
+        "prize_value": 100,
+        "region_breakdowns": null,
+        "type": "TAG_Last4"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 186,
+        "prize_value": 20,
+        "region_breakdowns": null,
+        "type": "TAG_Last3"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 1851,
+        "prize_value": 10,
+        "region_breakdowns": null,
+        "type": "TAG_Last2"
+      },
+      {
+        "atlantic_breakdowns": null,
+        "guaranteed_prize_english": null,
+        "guaranteed_prize_french": null,
+        "guaranteed_prize_type": null,
+        "number_of_prizes": 18159,
+        "prize_value": 2,
+        "region_breakdowns": null,
+        "type": "TAG_Last1"
+      }
+    ],
+    "winning_numbers": [
+      "05",
+      "06",
+      "16",
+      "30",
+      "33",
+      "43",
+      "51"
+    ]
+  },
+  "draw_date": "2026-06-26T23:29:59.000-03:00",
+  "game": "LottoMax30",
+  "guaranteed_draws": null,
+  "last_edit_date": "2026-04-11T06:57:00.000-03:00",
+  "next_draw": {
+    "providerDrawId": "42024001295",
+    "draw_date": "2026-12-11T23:29:59.000-04:00",
+    "jackpot": 65000000,
+    "jackpot2": 100000,
+    "estimated_number_of_promotional_draws": 8,
+    "estimated_number_of_promotional_draws2": 65,
+    "guaranteed_prize_english": null,
+    "guaranteed_prize_french": null,
+    "guaranteed_prize_type": "LottoMax_Cash",
+    "estimated_jackpot": null,
+    "classic_jackpot": null,
+    "standard_balls": null,
+    "jackpot_balls": null
+  },
+  "promotional_draws": [
+    {
+      "winning_numbers": [
+        "01",
+        "02",
+        "07",
+        "15",
+        "18",
+        "40",
+        "45"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "01",
+        "03",
+        "05",
+        "23",
+        "40",
+        "44",
+        "52"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "01",
+        "03",
+        "12",
+        "13",
+        "14",
+        "16",
+        "50"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "01",
+        "04",
+        "10",
+        "32",
+        "36",
+        "39",
+        "51"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "01",
+        "05",
+        "07",
+        "08",
+        "31",
+        "36",
+        "49"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "01",
+        "06",
+        "08",
+        "12",
+        "19",
+        "25",
+        "29"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "01",
+        "07",
+        "08",
+        "19",
+        "22",
+        "41",
+        "43"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "01",
+        "07",
+        "16",
+        "18",
+        "19",
+        "35",
+        "42"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "01",
+        "08",
+        "36",
+        "44",
+        "50",
+        "51",
+        "52"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "02",
+        "03",
+        "29",
+        "33",
+        "37",
+        "44",
+        "47"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "02",
+        "05",
+        "06",
+        "23",
+        "24",
+        "27",
+        "45"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": "LottoMax_Cash",
+          "number_of_prizes": 1,
+          "prize_value": 100000,
+          "region_breakdowns": [
+            {
+              "region": "Ontario",
+              "number_of_prizes": 1
+            }
+          ],
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "02",
+        "07",
+        "18",
+        "24",
+        "31",
+        "34",
+        "42"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "02",
+        "10",
+        "18",
+        "23",
+        "29",
+        "32",
+        "52"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "02",
+        "20",
+        "24",
+        "29",
+        "38",
+        "39",
+        "40"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "03",
+        "05",
+        "08",
+        "32",
+        "33",
+        "38",
+        "48"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "03",
+        "07",
+        "15",
+        "23",
+        "30",
+        "32",
+        "42"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": "LottoMax_Cash",
+          "number_of_prizes": 1,
+          "prize_value": 100000,
+          "region_breakdowns": [
+            {
+              "region": "Quebec",
+              "number_of_prizes": 1
+            }
+          ],
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "03",
+        "08",
+        "17",
+        "23",
+        "31",
+        "41",
+        "46"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "03",
+        "10",
+        "13",
+        "26",
+        "31",
+        "37",
+        "39"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "04",
+        "07",
+        "13",
+        "14",
+        "35",
+        "41",
+        "47"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "04",
+        "07",
+        "14",
+        "16",
+        "17",
+        "21",
+        "41"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "04",
+        "16",
+        "19",
+        "26",
+        "42",
+        "46",
+        "50"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "05",
+        "06",
+        "16",
+        "17",
+        "28",
+        "29",
+        "49"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "05",
+        "08",
+        "13",
+        "28",
+        "50",
+        "51",
+        "52"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": [
+            {
+              "city": "www.alc.ca",
+              "province": "NB",
+              "online": true,
+              "number_of_prizes": 1
+            }
+          ],
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": "LottoMax_Cash",
+          "number_of_prizes": 1,
+          "prize_value": 100000,
+          "region_breakdowns": [
+            {
+              "region": "Atlantic",
+              "number_of_prizes": 1
+            }
+          ],
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "05",
+        "10",
+        "12",
+        "34",
+        "41",
+        "45",
+        "50"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "06",
+        "21",
+        "22",
+        "24",
+        "29",
+        "42",
+        "49"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "07",
+        "15",
+        "21",
+        "42",
+        "43",
+        "46",
+        "50"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "07",
+        "16",
+        "25",
+        "34",
+        "38",
+        "43",
+        "47"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": "LottoMax_Cash",
+          "number_of_prizes": 1,
+          "prize_value": 100000,
+          "region_breakdowns": [
+            {
+              "region": "Quebec",
+              "number_of_prizes": 1
+            }
+          ],
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "07",
+        "17",
+        "20",
+        "21",
+        "39",
+        "44",
+        "49"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "09",
+        "14",
+        "25",
+        "26",
+        "31",
+        "33",
+        "43"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "10",
+        "20",
+        "26",
+        "27",
+        "30",
+        "38",
+        "42"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": "LottoMax_Cash",
+          "number_of_prizes": 1,
+          "prize_value": 100000,
+          "region_breakdowns": [
+            {
+              "region": "Quebec",
+              "number_of_prizes": 1
+            }
+          ],
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "14",
+        "18",
+        "30",
+        "32",
+        "34",
+        "45",
+        "50"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "14",
+        "29",
+        "30",
+        "31",
+        "36",
+        "38",
+        "39"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "16",
+        "20",
+        "30",
+        "35",
+        "38",
+        "44",
+        "49"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "17",
+        "27",
+        "29",
+        "36",
+        "37",
+        "51",
+        "52"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "18",
+        "22",
+        "29",
+        "34",
+        "45",
+        "48",
+        "51"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "19",
+        "20",
+        "21",
+        "23",
+        "32",
+        "44",
+        "50"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "19",
+        "20",
+        "22",
+        "30",
+        "35",
+        "39",
+        "46"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "19",
+        "27",
+        "28",
+        "29",
+        "43",
+        "46",
+        "51"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": "LottoMax_Cash",
+          "number_of_prizes": 1,
+          "prize_value": 100000,
+          "region_breakdowns": [
+            {
+              "region": "West",
+              "number_of_prizes": 1
+            }
+          ],
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "21",
+        "25",
+        "27",
+        "28",
+        "34",
+        "43",
+        "47"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    },
+    {
+      "winning_numbers": [
+        "27",
+        "29",
+        "32",
+        "43",
+        "44",
+        "48",
+        "49"
+      ],
+      "prize_payouts": [
+        {
+          "atlantic_breakdowns": null,
+          "guaranteed_prize_english": null,
+          "guaranteed_prize_french": null,
+          "guaranteed_prize_type": null,
+          "number_of_prizes": 0,
+          "prize_value": 100000,
+          "region_breakdowns": null,
+          "type": "LottoMax_MaxPlus"
+        }
+      ],
+      "bonus_number": null
+    }
+  ],
+  "standard_balls": 0,
+  "jackpot_balls": 0,
+  "jackpot_ball_drawn": false
+}

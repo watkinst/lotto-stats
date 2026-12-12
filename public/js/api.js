@@ -53,7 +53,7 @@ export const getLatestTwist = async (game) => {
 
 /**
  * Gets every draw of a game that the Atlantic Lottery API has results for, newest first
- * @param {Game} game
+ * @param {Pick<Game, 'apiName'>} game
  * @returns {Promise<Draw[]>}
  */
 export const getRecentDraws = async (game) => {

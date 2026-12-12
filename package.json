@@ -30,6 +30,7 @@
   "scripts": {
     "dev": "npm run build && node scripts/dev-server.js",
     "build": "node scripts/build-pages.js",
+    "save-draws": "node scripts/save-draws.js",
     "og-images": "node scripts/build-og-images.js",
     "test": "node --test \"test/**/*.test.js\"",
     "typecheck": "tsc --noEmit",

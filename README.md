@@ -73,10 +73,12 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `scripts/structured-data.js` | The structured data (JSON-LD) in each page's head, for search engines |
 | `scripts/static-dom.js` | Lets the page's views run in Node, so the build can render the results |
 | `scripts/check-live.js` | Checks whether the live pages show each game's latest draw |
+| `scripts/save-draws.js` | Saves past draws in `data/` (`npm run save-draws`) |
 | `scripts/manifest.js` | The web app manifest for each language |
 | `scripts/build-og-images.js` | Makes the fixed link preview images (`npm run og-images`) |
 | `scripts/preview-images.js` | Draws each game page's link preview image with its latest numbers, during the build |
 | `scripts/module-graph.js` | Finds the script files a game page's `main.js` imports, for the page to preload |
+| `data/<game id>/`, `data/twist/` | Each past draw's results, as the proxy returns them (saved by `npm run save-draws`, and committed) |
 | `fonts/` | The fonts the build draws the preview images with, and their licences |
 | `scripts/build-icons.js` | Makes the home screen and app icons (`npm run icons`) |
 | `scripts/screenshot.js` | Draws HTML to PNG files with headless Chrome, for the preview images and icons |
@@ -109,7 +111,7 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `public/js/simulator.js` | Starts, stops and resets the worker for the page |
 | `public/js/views/` | Code that displays each section of the page |
 | `test/` | Tests for the code that doesn't need a browser |
-| `.github/workflows/` | CI (types, tests and a build), and the deploy after each draw |
+| `.github/workflows/` | CI (types, tests and a build) |
 
 ## Development
 Requires Node.js 26. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm use`.
@@ -121,6 +123,7 @@ Requires Node.js 26. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm u
 - `npm test` runs the tests with Node's built-in test runner.
 - `npm run typecheck` checks the JavaScript's types.
 - `npm run build` remakes the pages, the sitemap and the manifests, in both languages, with the latest results. Run it after changing a template, a game's definition or the text.
+- `npm run save-draws` saves each game's past draws in `data/`, as one JSON file per draw. Run it every month or two and commit the files: the Atlantic Lottery API drops a draw about a year after it was held. It skips draws from the last 7 days, whose prizes may still be corrected, and updates the file of a saved draw that has been.
 - `npm run og-images` remakes the link preview images.
 - `npm run icons` remakes the home screen and app icons. Run it after changing `public/favicon.svg`.
 
