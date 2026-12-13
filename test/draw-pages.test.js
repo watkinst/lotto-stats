@@ -8,6 +8,7 @@ import { after, before, describe, it } from 'node:test'
 import { MAX_DESCRIPTION } from '../public/js/format.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
 import { LANGUAGES } from '../public/js/languages.js'
+import { toNumbers } from '../public/js/stats.js'
 import { setLanguage } from '../public/js/text.js'
 import { consecutiveRuns, drawFacts, goldBall, goldBallJackpot, yearFacts } from '../scripts/draw-facts.js'
 import { drawHistory, readSavedDraws, UNSAVED_WARNING_DAYS } from '../scripts/draw-history.js'
@@ -194,6 +195,20 @@ for (const language of LANGUAGES) {
       for (const html of pages) {
         const description = only(html, /<meta name="description" content="(.*?)">/)
         assert.ok(description.length <= MAX_DESCRIPTION, `${description.length}: ${description}`)
+      }
+    })
+
+    it("starts only the newest year's description with its latest numbers", () => {
+      for (const game of GAMES) {
+        const localized = localizeGame(game, language)
+        const draws = SAVED.get(game) ?? []
+        const numbers = toNumbers(draws[draws.length - 1].draw.winning_numbers).sort((a, b) => a - b).join(', ')
+        yearFacts(localized, draws).forEach((facts, i) => {
+          const html = yearPage(localized, facts, { template: TEMPLATE, language, image: 'x.png', years: [] })
+          const description = only(html, /<meta name="description" content="(.*?)">/)
+          assert.equal(description.includes(numbers), i === 0, description)
+          assert.match(only(html, /<title>(.*?)<\/title>/), language === 'en' ? /results/ : /Résultats/)
+        })
       }
     })
 

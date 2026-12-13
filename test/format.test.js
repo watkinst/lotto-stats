@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, describe, it } from 'node:test'
-import { fitDescription, formatLocation, formatLongDate, formatMillions, formatMoney, formatOdds, formatShortDate, formatTimeUntil, formatYears, setFormatLanguage } from '../public/js/format.js'
+import { fitDescription, formatDate, formatDayDate, formatLocation, formatLongDate, formatMillions, formatMoney, formatOdds, formatShortDate, formatTimeUntil, formatYears, setFormatLanguage } from '../public/js/format.js'
 
 describe('formatMoney', () => {
   it('shows cents only when there are some', () => {
@@ -27,6 +27,7 @@ describe('draw dates', () => {
     // 23:29:59 Atlantic time is already the next day in UTC
     assert.equal(formatLongDate('2026-12-04T23:29:59.000-04:00'), 'Friday, December 4, 2026')
     assert.equal(formatShortDate('2026-12-04T23:29:59.000-04:00'), 'Dec 4, 2026')
+    assert.equal(formatLongDate('2026-12-01'), 'Tuesday, December 1, 2026')
   })
 })
 
@@ -83,6 +84,11 @@ describe('French formatting', () => {
     assert.equal(formatMillions(1_000_000), '1 million\u00a0$')
     assert.equal(formatMillions(12_500_000), '12,5 millions\u00a0$')
     assert.equal(formatLongDate('2026-12-04T23:29:59.000-04:00'), 'vendredi 4 décembre 2026')
+    assert.equal(formatLongDate('2026-12-01'), 'mardi 1er décembre 2026')
+    assert.equal(formatDate('2026-12-01'), '1er décembre 2026')
+    assert.equal(formatDate('2026-12-11'), '11 décembre 2026')
+    assert.equal(formatShortDate('2026-12-01'), '1er déc. 2026')
+    assert.match(formatDayDate('2026-12-01'), /^mar\.,? 1er déc\.$/)
     assert.match(formatOdds(0.01), /^1 sur 100$/)
     assert.equal(formatTimeUntil(26 * 60 * 60 * 1000), '1 jour, 2 heures')
     assert.equal(formatLocation({ city: 'CORNER BROOK', province: 'NL', online: false, number_of_prizes: 1 }), 'Corner Brook, T.-N.-L.')

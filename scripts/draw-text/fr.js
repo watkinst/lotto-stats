@@ -246,7 +246,7 @@ const longestWaitSentence = ({ numberFacts, before, average }) => {
 /**
  * A draw's numbers with the bonus number named
  * @param {Game} game
- * @param {DrawFacts} facts
+ * @param {Pick<DrawFacts, 'numbers' | 'bonus'>} draw
  * @returns {string} e.g. '2, 4, 13, 24, 25, 41, 42 et numéro complémentaire 18'
  */
 const drawNumbers = (game, { numbers, bonus }) => bonus === null ? list(numbers.map(String)) : `${numbers.join(', ')} et ${game.bonusName} ${bonus}`
@@ -364,14 +364,21 @@ export const DRAW_FR = {
   latestLink: (game) => `Derniers numéros ${of(game)}`,
   disclaimer: 'Non officiel. Vérifiez toujours votre billet auprès de la Société des loteries de l’Atlantique ou d’un détaillant.',
 
-  yearTitle: (game, { year }) => `Numéros gagnants ${of(game)} de ${year}`,
-  yearDescription: (game, { draws: inYear, from, to, topPrizeWins, goldBallWins }) => fitDescription([
-    [`Les numéros gagnants de ${draws(inYear.length)} ${of(game)}, du ${formatDate(from)} au ${formatDate(to)}.`],
-    [
-      `Le ${shortTopPrize(game)} a été gagné ${times(topPrizeWins.length)}${game.id === 'lotto-649' ? `, et celui de la Boule d’or, ${times(goldBallWins.length)}` : ''}.`,
-      `Gros lot classique gagné ${times(topPrizeWins.length)}, Boule d’or ${times(goldBallWins.length)}.`
-    ]
-  ]),
+  yearTitle: (game, { year }) => `Résultats et numéros gagnants ${of(game)} de ${year}`,
+  yearDescription: (game, { draws: inYear, from, to, latest, topPrizeWins, goldBallWins }) => {
+    const held = `${draws(inYear.length)} ${of(game)}`
+    const gold = game.id === 'lotto-649' && goldBallWins.length > 0
+    const wins = topPrizeWins.length
+      ? [
+        `Le ${shortTopPrize(game)} a été gagné ${times(topPrizeWins.length)}${gold ? `, et celui de la Boule d’or, ${times(goldBallWins.length)}` : ''}.`,
+        ...gold ? [`Gros lot classique gagné ${times(topPrizeWins.length)}, Boule d’or ${times(goldBallWins.length)}.`] : [],
+        ''
+      ]
+      : ['']
+    return fitDescription(latest
+      ? [[`Derniers numéros gagnants (${formatDate(latest.date)})${NBSP}: ${drawNumbers(game, latest)}.`], [`Voyez ${held} depuis le ${formatDate(from)}.`], wins]
+      : [[`Les résultats et numéros gagnants de ${held}, du ${formatDate(from)} au ${formatDate(to)}.`], wins])
+  },
   yearText: (game, { year, draws: inYear, from, to, startsLate, topPrizeWins, goldBallWins, prizes, paid, atlanticWins: [biggest] }) => {
     const won = (/** @type {Draw[]} */ wins, /** @type {string} */ name) => wins.length
       ? `Le ${name} a été gagné ${times(wins.length)}, la dernière fois le ${formatLongDate(wins[0].draw_date)}.`

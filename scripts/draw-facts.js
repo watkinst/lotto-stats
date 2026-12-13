@@ -250,6 +250,7 @@ export const drawFacts = (game, draws, index) => {
  * @property {Draw[]} draws Newest first
  * @property {string} from The first draw's date
  * @property {string} to The last draw's date
+ * @property {{ date: string, numbers: number[], bonus: number | null } | null} latest The last draw's numbers, or null if a later year has draws
  * @property {boolean} startsLate Whether draws earlier in the year are missing
  * @property {Draw[]} topPrizeWins The draws whose top prize was won, newest first
  * @property {Draw[]} goldBallWins The draws whose gold ball was drawn, newest first
@@ -277,6 +278,9 @@ export const yearFacts = (game, draws) => {
       draws: inYear,
       from: first.draw_date.slice(0, 10),
       to: inYear[0].draw_date.slice(0, 10),
+      latest: year === years[0]
+        ? { date: inYear[0].draw_date.slice(0, 10), numbers: toNumbers(inYear[0].draw.winning_numbers).sort((a, b) => a - b), bonus: bonusNumber(inYear[0]) }
+        : null,
       startsLate: first.draw_date.slice(5, 7) !== '01' || Number(first.draw_date.slice(8, 10)) > MAX_DAYS_BETWEEN_DRAWS,
       topPrizeWins: inYear.filter(draw => (topPrize(game, draw)?.winners ?? 0) > 0),
       goldBallWins: inYear.filter(draw => goldBall(draw)?.won),

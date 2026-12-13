@@ -11,6 +11,7 @@ const DAY_MS = 24 * HOUR_MS
 /**
  * @typedef {object} Words The few words formatting needs in each language
  * @property {string} oddsIn Between the 1 and the number in odds, e.g. 'in' as in '1 in 100'
+ * @property {string} firstOfMonth The 1 in a date, e.g. '1er' as in '1er décembre'
  * @property {[string, string]} day The singular and plural
  * @property {[string, string]} hour
  * @property {[string, string]} minute
@@ -24,6 +25,7 @@ const DAY_MS = 24 * HOUR_MS
 const WORDS = {
   en: {
     oddsIn: 'in',
+    firstOfMonth: '1',
     day: ['day', 'days'],
     hour: ['hour', 'hours'],
     minute: ['minute', 'minutes'],
@@ -34,6 +36,7 @@ const WORDS = {
   },
   fr: {
     oddsIn: 'sur',
+    firstOfMonth: '1er',
     day: ['jour', 'jours'],
     hour: ['heure', 'heures'],
     minute: ['minute', 'minutes'],
@@ -121,32 +124,42 @@ export const formatYears = (years) => years < 10 ? formatDecimal(years) : format
 const calendarDate = (isoDate) => new Date(`${isoDate.slice(0, 10)}T00:00:00Z`)
 
 /**
+ * Formats a date, writing the first of the month as the language does. Browsers leave it as 1 in French.
+ * @param {Intl.DateTimeFormat} formatter
+ * @param {string} isoDate
+ * @returns {string} e.g. 'December 1, 2026', or '1er décembre 2026' in French
+ */
+const formatCalendarDate = (formatter, isoDate) => formatter.formatToParts(calendarDate(isoDate))
+  .map(({ type, value }) => type === 'day' && value === '1' ? current.words.firstOfMonth : value)
+  .join('')
+
+/**
  * Formats a draw date in full
  * @param {string} isoDate e.g. '2026-12-04T23:29:59.000-04:00'
  * @returns {string} e.g. 'Friday, December 4, 2026', or 'vendredi 4 décembre 2026' in French
  */
-export const formatLongDate = (isoDate) => current.longDate.format(calendarDate(isoDate))
+export const formatLongDate = (isoDate) => formatCalendarDate(current.longDate, isoDate)
 
 /**
  * Formats a draw date without its day of the week, for titles and descriptions, which have little room
  * @param {string} isoDate e.g. '2026-12-04T23:29:59.000-04:00'
  * @returns {string} e.g. 'December 4, 2026', or '4 décembre 2026' in French
  */
-export const formatDate = (isoDate) => current.date.format(calendarDate(isoDate))
+export const formatDate = (isoDate) => formatCalendarDate(current.date, isoDate)
 
 /**
  * Formats a coming draw's date briefly, by its day and without the year
  * @param {string} isoDate e.g. '2026-12-11T22:30:00.000-04:00'
  * @returns {string} e.g. 'Fri, Dec 11', or 'ven. 11 déc.' in French
  */
-export const formatDayDate = (isoDate) => current.dayDate.format(calendarDate(isoDate))
+export const formatDayDate = (isoDate) => formatCalendarDate(current.dayDate, isoDate)
 
 /**
  * Formats a draw date briefly
  * @param {string} isoDate e.g. '2026-12-04T23:29:59.000-04:00'
  * @returns {string} e.g. 'Dec 4, 2026', or '4 déc. 2026' in French
  */
-export const formatShortDate = (isoDate) => current.shortDate.format(calendarDate(isoDate))
+export const formatShortDate = (isoDate) => formatCalendarDate(current.shortDate, isoDate)
 
 /**
  * Formats a probability as odds

@@ -218,7 +218,7 @@ const longestWaitSentence = ({ numberFacts, before, average }) => {
 /**
  * A draw's numbers with the bonus number named
  * @param {Game} game
- * @param {DrawFacts} facts
+ * @param {Pick<DrawFacts, 'numbers' | 'bonus'>} draw
  * @returns {string} e.g. '2, 4, 13, 24, 25, 41, 42 and Bonus 18'
  */
 const drawNumbers = (game, { numbers, bonus }) => bonus === null ? list(numbers.map(String)) : `${numbers.join(', ')} and ${game.bonusName} ${bonus}`
@@ -344,10 +344,15 @@ export const DRAW_EN = {
 
   // The year pages
   /** @param {Game} game @param {YearFacts} facts */
-  yearTitle: (game, { year }) => `${game.name} winning numbers for ${year}`,
+  yearTitle: (game, { year }) => `${game.name} results and winning numbers for ${year}`,
   /** @param {Game} game @param {YearFacts} facts */
-  yearDescription: (game, { draws: inYear, from, to, topPrizeWins, goldBallWins }) =>
-    `The winning numbers for ${formatCount(inYear.length)} ${game.name} ${inYear.length === 1 ? 'draw' : 'draws'} from ${formatDate(from)} to ${formatDate(to)}. The ${shortTopPrize(game)} was won ${times(topPrizeWins.length)}${game.id === 'lotto-649' ? ` and the Gold Ball jackpot ${times(goldBallWins.length)}` : ''}.`,
+  yearDescription: (game, { draws: inYear, from, to, latest, topPrizeWins, goldBallWins }) => {
+    const wins = topPrizeWins.length ? `The ${shortTopPrize(game)} was won ${times(topPrizeWins.length)}${game.id === 'lotto-649' && goldBallWins.length ? ` and the Gold Ball jackpot ${times(goldBallWins.length)}` : ''}.` : ''
+    const held = `${formatCount(inYear.length)} ${game.name} ${inYear.length === 1 ? 'draw' : 'draws'}`
+    return fitDescription(latest
+      ? [[`Latest winning numbers (${formatDate(latest.date)}): ${drawNumbers(game, latest)}.`], [`See ${held} since ${formatDate(from)}.`], [wins, '']]
+      : [[`The results and winning numbers for ${held} from ${formatDate(from)} to ${formatDate(to)}.`], [wins, '']])
+  },
   /** @param {Game} game @param {YearFacts} facts @returns {string[]} Paragraphs */
   yearText: (game, { year, draws: inYear, from, to, startsLate, topPrizeWins, goldBallWins, prizes, paid, atlanticWins: [biggest] }) => {
     const won = (/** @type {Draw[]} */ wins, /** @type {string} */ name) =>
