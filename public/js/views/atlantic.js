@@ -44,7 +44,7 @@ export const renderAtlanticWinners = (container, game, draws) => {
   // On narrow screens each row becomes a card: the prize and amount on top, the date and place below. The table can
   // still scroll sideways in between, so it can take the keyboard's focus, and screen readers name it.
   replaceContents(container, el('div', { class: 'table-wrapper', role: 'region', 'aria-label': t.atlantic.tableLabel, tabindex: 0 },
-    el('table', { id: 'atlantic-table', class: `table table--stack${collapsible && !expanded ? ' table--collapsed' : ''}` },
+    el('table', { id: 'atlantic-table', class: `table table--stack table--fit${collapsible && !expanded ? ' table--collapsed' : ''}` },
       el('thead', {}, el('tr', {},
         el('th', { scope: 'col' }, t.atlantic.draw),
         el('th', { scope: 'col' }, t.atlantic.prize),

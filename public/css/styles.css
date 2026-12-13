@@ -654,7 +654,7 @@ input {
 
 .add-on-prizes__tables {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
   gap: 1.5rem;
   padding: 0 1.25rem 1rem;
 }
@@ -1577,6 +1577,13 @@ input {
   }
 }
 
+/* Where a prize was won can name several places, so it wraps */
+@media (min-width: 44.01rem) {
+  .section--draw .table--stack td.table__meta:last-child:not(.numeric) {
+    white-space: normal;
+  }
+}
+
 /* On tablets, long headings wrap and the columns sit closer, so most of these tables fit without scrolling */
 @media (min-width: 44.01rem) and (max-width: 66rem) {
   :is(.section--draw, .section--past) .table :is(th, td) {
@@ -1589,6 +1596,37 @@ input {
   }
 }
 
+/* The game pages' prizes and Atlantic winners: on small tablets the columns sit closer, and headings, prize names and places wrap */
+@media (min-width: 44.01rem) and (max-width: 56rem) {
+  .table--fit :is(th, td) {
+    padding-inline: 0.4rem;
+  }
+
+  .table--fit thead th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+
+  .table--fit :is(.table__key, .table__meta:last-child:not(.numeric)) {
+    white-space: normal;
+  }
+
+  /* Lotto 6/49 has two jackpots a draw. Each one's result stays in one piece if it has to wrap. */
+  .section--past .table :is(th, td),
+  .section--draw .table:has(.table__results) :is(th, td) {
+    padding-inline: 0.3rem;
+  }
+
+  :is(.section--past, .section--draw) .table .table__results {
+    font-size: 0.9rem;
+    white-space: normal;
+  }
+
+  .top-result__status {
+    white-space: nowrap;
+  }
+}
+
 /* A province's wins have long prize names and places, which wrap on small tablets. The games and dates stay on one line. */
 @media (min-width: 44.01rem) and (max-width: 56rem) {
   .card--wins .table td:not(.table__date) {
@@ -1597,7 +1635,7 @@ input {
 }
 
 /* The prizes have eight columns, so on small tablets they're smaller and their names wrap */
-@media (min-width: 44.01rem) and (max-width: 56rem) {
+@media (min-width: 44.01rem) and (max-width: 60rem) {
   .draw-prizes .table {
     font-size: 0.85rem;
   }
@@ -1608,7 +1646,7 @@ input {
   }
 
   .draw-prizes .table :is(th, td) {
-    padding-inline: 0.25rem;
+    padding-inline: 0.2rem;
   }
 
   .draw-prizes .table tbody :is(th, .table__lead) {
