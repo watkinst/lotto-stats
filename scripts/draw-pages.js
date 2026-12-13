@@ -8,6 +8,7 @@
 /** @import { Draw, PrizePayout } from '../public/js/types.js' */
 /** @import { DrawFacts, YearFacts } from './draw-facts.js' */
 /** @import { DrawText } from './draw-text/en.js' */
+/** @import { PageDetails } from './page-parts.js' */
 import { ball, el } from '../public/js/dom.js'
 import { formatCount, formatLocation, formatLongDate, formatMoney, formatShortDate } from '../public/js/format.js'
 import { localizeGame } from '../public/js/games.js'
@@ -18,8 +19,10 @@ import { drawCard } from '../public/js/views/latest.js'
 import { regionsOf } from './draw-facts.js'
 import { DRAW_EN } from './draw-text/en.js'
 import { DRAW_FR } from './draw-text/fr.js'
-import { MANIFEST_FILE } from './manifest.js'
-import { breadcrumbsTo, fill, footerHtml, headHtml, indent, languageSwitchHtml, PREFIXES, samePath } from './page-html.js'
+import { samePath } from './page-html.js'
+import { breadcrumbs, pageHtml, section, table } from './page-parts.js'
+import { provinceLinks } from './province-pages.js'
+import { MIN_PRIZE, PROVINCES } from './province-wins.js'
 import { htmlOf, staticContainer } from './static-dom.js'
 
 /** @type {Record<Language, DrawText>} */
@@ -53,50 +56,6 @@ export const yearPath = (game, year) => `${game.id}/${year}/`
  * @returns {string}
  */
 const unbroken = (heading, game) => heading.replace(game.name, game.name.replaceAll(' ', '\u00a0'))
-
-/**
- * A table that can scroll sideways, and so can take the keyboard's focus. On narrow screens each row becomes a card.
- * @param {string} label For screen readers
- * @param {{ text: string, numeric?: boolean }[]} columns
- * @param {(HTMLElement | false)[]} rows
- * @param {HTMLElement} [footer]
- * @returns {HTMLElement}
- */
-const table = (label, columns, rows, footer) => el('div', { class: 'table-wrapper', role: 'region', 'aria-label': label, tabindex: 0 },
-  el('table', { class: 'table table--stack' },
-    el('thead', {}, el('tr', {}, columns.map(({ text, numeric }) => el('th', { scope: 'col', class: numeric ? 'numeric' : null }, text)))),
-    el('tbody', {}, rows),
-    footer && el('tfoot', {}, footer)
-  )
-)
-
-/**
- * A section of the page, with its heading and introduction
- * @param {string} id
- * @param {string} heading
- * @param {(string | false | null)[]} paragraphs
- * @param {...(Node | string | null | false)} contents
- * @returns {HTMLElement}
- */
-const section = (id, heading, paragraphs, ...contents) => el('section', { id, class: 'section section--draw', 'aria-labelledby': `${id}-heading` },
-  el('div', { class: 'container' },
-    el('h2', { id: `${id}-heading` }, heading),
-    paragraphs.filter(Boolean).map(paragraph => el('p', { class: 'section__intro' }, paragraph)),
-    contents
-  )
-)
-
-/**
- * The way to the page from the home page
- * @param {DrawText} text
- * @param {{ name: string, href: string }[]} links
- * @param {string} current The page's own name
- * @returns {HTMLElement}
- */
-const breadcrumbs = (text, links, current) => el('nav', { class: 'breadcrumbs', 'aria-label': text.breadcrumbs }, el('ol', {},
-  links.map(({ name, href }) => el('li', {}, el('a', { href }, name))),
-  el('li', { 'aria-current': 'page' }, current)
-))
 
 /**
  * Links to the draws before and after
@@ -269,47 +228,6 @@ const drawList = (text, game, draws, { label, root }) => table(label, [{ text: t
   }))
 
 /**
- * @typedef {object} PageDetails What the build knows about a page that goes into it
- * @property {string} template templates/draw.html
- * @property {Language} language The current one
- * @property {string} image The preview image's path from the site's root
- */
-
-/**
- * Fills in the template for a draw's or a year's page
- * @param {PageDetails & { title: string, headTitle?: string, description: string, imageAlt: string, path: string, crumbs: { name: string, path: string }[], main: HTMLElement[] }} page
- *   headTitle: a shorter title for search results, if there is one. path: the page's path within its language's folder. crumbs: the pages after the home page, ending with this one.
- * @returns {string}
- */
-const pageHtml = ({ template, language, image, title, headTitle = title, description, imageAlt, path, crumbs, main }) => {
-  const root = language === 'en' ? '../../' : '../../../'
-  const container = staticContainer()
-  for (const element of main) container.append(element, '\n')
-
-  return fill(template, {
-    p: t.page,
-    lang: LOCALES[language],
-    root,
-    manifestPath: `${PREFIXES[language]}${MANIFEST_FILE}`,
-    siteName: t.siteName,
-    title: headTitle,
-    description,
-    socialHtml: headHtml({
-      language,
-      paths: samePath(path),
-      title,
-      description,
-      image,
-      imageAlt,
-      structuredData: [breadcrumbsTo(language, crumbs)]
-    }),
-    languageSwitchHtml: languageSwitchHtml(language, root, samePath(path)),
-    mainHtml: indent(htmlOf(container).trimEnd(), 4),
-    footerHtml: footerHtml(language, root)
-  })
-}
-
-/**
  * Builds a draw's page in the current language
  * @param {Game} game Localized
  * @param {DrawFacts} facts
@@ -319,16 +237,18 @@ const pageHtml = ({ template, language, image, title, headTitle = title, descrip
  */
 export const drawPage = (game, facts, { template, language, image, hasOwnImage, sameNight }) => {
   const text = DRAW_TEXTS[language]
-  const { draw, date, bonus, numbers } = facts
+  const { draw, date, bonus, numbers, atlanticWins } = facts
   const year = Number(date.slice(0, 4))
   const title = text.title(game, facts)
+  // The provinces whose page has a win from this draw
+  const provinces = PROVINCES.filter(province => atlanticWins.some(({ amount, location }) => amount >= MIN_PRIZE && location.province === province))
   const extras = game.selectionDraws.length
     ? [selectionDraws(text, game, draw)]
     : game.extraDraws.map(kind => extraDraws(text, kind, draw))
 
   const main = [
     el('section', { id: 'top', class: 'hero hero--draw', 'aria-labelledby': 'draw-heading' }, el('div', { class: 'container' },
-      breadcrumbs(text, [
+      breadcrumbs(text.breadcrumbs, [
         { name: text.home, href: '../../' },
         { name: game.name, href: '../' },
         { name: String(year), href: `../${year}/` }
@@ -350,7 +270,8 @@ export const drawPage = (game, facts, { template, language, image, hasOwnImage, 
         { name: text.checkTicket(game), href: '../#your-numbers' },
         { name: text.latestLink(game), href: '../' },
         { name: text.yearLink(game, year), href: `../${year}/` },
-        ...sameNight.map(other => ({ name: text.sameNight(other, date), href: `../../${drawPath(other, date)}` }))
+        ...sameNight.map(other => ({ name: text.sameNight(other, date), href: `../../${drawPath(other, date)}` })),
+        ...provinceLinks(provinces, '../../')
       ].map(({ name, href }) => el('li', {}, el('a', { href }, name)))
     ), el('p', { class: 'section__note' }, text.disclaimer))
   ]
@@ -363,7 +284,7 @@ export const drawPage = (game, facts, { template, language, image, hasOwnImage, 
     headTitle: text.shortTitle(game, facts),
     description: text.description(game, facts),
     imageAlt: hasOwnImage ? t.latest.shareText(game, formatLongDate(date), numbers, bonus) : t.gamePage(game).imageAlt,
-    path: drawPath(game, date),
+    paths: samePath(drawPath(game, date)),
     crumbs: [
       { name: game.name, path: `${game.id}/` },
       { name: String(year), path: yearPath(game, year) },
@@ -399,11 +320,11 @@ export const yearPage = (game, facts, { template, language, image, years }) => {
     title,
     description: text.yearDescription(game, facts),
     imageAlt: t.gamePage(game).imageAlt,
-    path: yearPath(game, facts.year),
+    paths: samePath(yearPath(game, facts.year)),
     crumbs: [{ name: game.name, path: `${game.id}/` }, { name: String(facts.year), path: yearPath(game, facts.year) }],
     main: [
       el('section', { id: 'top', class: 'hero hero--draw', 'aria-labelledby': 'year-heading' }, el('div', { class: 'container' },
-        breadcrumbs(text, [{ name: text.home, href: '../../' }, { name: game.name, href: '../' }], String(facts.year)),
+        breadcrumbs(text.breadcrumbs, [{ name: text.home, href: '../../' }, { name: game.name, href: '../' }], String(facts.year)),
         el('h1', { id: 'year-heading', class: 'hero__title' }, unbroken(title, game)),
         text.yearText(game, facts).map(paragraph => el('p', { class: 'hero__intro' }, paragraph)),
         years.length > 1 && el('nav', { class: 'game-tabs', 'aria-label': text.yearNav }, years.map(year =>

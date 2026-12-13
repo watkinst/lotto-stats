@@ -14,7 +14,8 @@
 // without them, so the host keeps serving the last good version.
 //
 // Every past draw with all its results has a page too, and so does each year (see draw-pages.js). Their results are the
-// ones saved in data/ and the ones the proxy has (see draw-history.js).
+// ones saved in data/ and the ones the proxy has (see draw-history.js). Each Atlantic province has a page with the
+// biggest prizes won there in those draws (see province-pages.js).
 //
 // The pages aren't committed: the host runs this on every deploy (`npm run build`), and the proxy asks the host to
 // redeploy after each draw. Run it locally before `npm run dev`, which does so for you.
@@ -22,6 +23,7 @@
 /** @import { Language } from '../public/js/languages.js' */
 /** @import { Draw } from '../public/js/types.js' */
 /** @import { History } from './draw-history.js' */
+/** @import { ProvinceFacts } from './province-wins.js' */
 /** @import { LatestNumbers, NextJackpot } from '../public/js/text/en.js' */
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -42,6 +44,8 @@ import { MANIFEST_FILE, manifest } from './manifest.js'
 import { importedModules } from './module-graph.js'
 import { breadcrumbsTo, escapeHtml, fill, footerHtml, headHtml, indent, languageSwitchHtml, pageUrl, PREFIXES, samePath } from './page-html.js'
 import { previewSvg, renderPng } from './preview-images.js'
+import { gameProvinces, homeProvinces, PROVINCE_TEXTS, provincePage, provincePaths } from './province-pages.js'
+import { provinceFacts, PROVINCES, provinceWins, resultsSince } from './province-wins.js'
 import { SOURCES } from './save-draws.js'
 import { faqData, websiteData } from './structured-data.js'
 
@@ -164,6 +168,7 @@ const gamePage = (template, language, englishGame, results, image, history) => {
   return fill(template, {
     ...resultsHtml(game, results),
     ...pastResults(game, history.draws, yearsOf(history), language),
+    provincesHtml: gameProvinces(),
     t: text,
     p: t.page,
     lang: LOCALES[language],
@@ -354,9 +359,10 @@ const nextDrawHtml = (language, results) => {
  * @param {string} template
  * @param {Language} language
  * @param {Map<Game, Results>} results Each game's, for its next draw
+ * @param {readonly ProvinceFacts[]} provinces
  * @returns {string}
  */
-const homePage = (template, language, results) => {
+const homePage = (template, language, results, provinces) => {
   const games = GAMES.map(game => localizeGame(game, language))
   const root = language === 'en' ? '' : '../'
   const { home } = t
@@ -394,6 +400,9 @@ ${indent(nextDrawHtml(language, /** @type {Results} */ (results.get(GAMES[i]))),
   <h3 class="feature__name">${escapeHtml(feature.name)}</h3>
   <p class="feature__description">${escapeHtml(feature.description)}</p>
 </li>`).join('\n'), 10),
+    provincesNav: PROVINCE_TEXTS[language].homeNav,
+    provincesHeading: PROVINCE_TEXTS[language].homeHeading,
+    provincesHtml: indent(homeProvinces(provinces), 10),
     guidesHtml: indent(GUIDES.map(guide => `<li class="feature">
   <h3 class="feature__name"><a href="${t.prosePages[guide].path}">${escapeHtml(t.prosePages[guide].name)}</a></h3>
   <p class="feature__description">${escapeHtml(t.prosePages[guide].description)}</p>
@@ -490,12 +499,13 @@ ${otherGuides.map(guide => `  <li><a href="${t.prosePages[guide].path}">${escape
  * draw, the last time its content changed, so search engines know to fetch it again after a draw; the home page's,
  * whose cards show each game's next draw, with the latest draw of any game. The other pages have no date, since the
  * build can't tell when their content last changed, and a wrong date is worse than none. A past draw's page is dated with
- * its draw, and a year's with the last draw it lists.
+ * its draw, a year's with the last draw it lists, and a province's with its latest win.
  * @param {Map<Game, Results>} results Each game's results
  * @param {ReadonlyMap<Game, History>} histories Each game's draws with a page
+ * @param {readonly ProvinceFacts[]} provinces
  * @returns {string}
  */
-const sitemap = (results, histories) => {
+const sitemap = (results, histories, provinces) => {
   const latestDraws = GAMES.map(game => results.get(game)?.latest.draw_date.slice(0, 10) ?? '')
   // The dates are YYYY-MM-DD, so the latest sorts last
   const latestOfAll = latestDraws.toSorted().at(-1) || undefined
@@ -510,6 +520,10 @@ const sitemap = (results, histories) => {
     ...PROSE_PAGES.map(page => {
       const paths = prosePaths(page)
       return { paths: { en: paths.en, fr: `fr/${paths.fr}` } }
+    }),
+    ...provinces.map(({ province, newest }) => {
+      const paths = provincePaths(province)
+      return { paths: { en: paths.en, fr: `fr/${paths.fr}` }, lastmod: newest[0].date }
     }),
     ...[...histories].flatMap(([game, { draws }]) => [
       ...yearFacts(game, draws).map(({ year, to }) => ({ path: yearPath(game, year), lastmod: to })),
@@ -530,6 +544,22 @@ const sitemap = (results, histories) => {
 ${entries.join('\n')}
 </urlset>
 `
+}
+
+/**
+ * Gets Twist's draws, the saved ones and the proxy's. If the proxy's can't be loaded, the saved ones are used alone,
+ * so only the latest wins are left out until the next build.
+ * @returns {Promise<Draw[]>}
+ */
+const loadTwistDraws = async () => {
+  const source = SOURCES.find(({ folder }) => folder === 'twist')
+  if (!source) return []
+
+  const live = await getRecentDraws(source).catch(error => {
+    console.warn("Couldn't load the Twist draws, so the provinces' wins have only the saved ones:", error)
+    return /** @type {Draw[]} */ ([])
+  })
+  return drawHistory(source, await readSavedDraws(join(DATA, source.folder)), live, Date.now()).draws
 }
 
 installStaticDocument()
@@ -558,6 +588,21 @@ const HISTORIES = new Map(await Promise.all(GAMES.map(async game => {
   return /** @type {[Game, History]} */ ([game, drawHistory(source, await readSavedDraws(join(DATA, game.id)), [...draws, latest], Date.now())])
 })))
 
+/** @type {Map<Game, Draw[]>} */
+const DRAWS = new Map([...HISTORIES].map(([game, { draws }]) => [game, draws]))
+
+/** Twist's draws, for the provinces' biggest wins */
+const TWIST_DRAWS = await loadTwistDraws()
+
+/**
+ * The biggest wins in each province, in the current language
+ * @returns {ProvinceFacts[]}
+ */
+const biggestWins = () => {
+  const wins = provinceWins(DRAWS, TWIST_DRAWS)
+  return PROVINCES.map(province => provinceFacts(province, wins))
+}
+
 for (const [{ name }, { incomplete, unsaved }] of HISTORIES) {
   for (const { date, missing } of incomplete) console.warn(`No page for the ${name} draw of ${date} yet: it has no ${missing.join(' or ')}`)
   if (unsaved.length) console.warn(`${unsaved.length} ${name} draws since ${unsaved[0]} aren't saved, and the API will drop them soon: run npm run save-draws and commit data/`)
@@ -579,7 +624,17 @@ for (const language of LANGUAGES) {
   setLanguage(language)
   const folder = join(PUBLIC, PREFIXES[language])
 
-  pages.set(join(folder, 'index.html'), homePage(homeTemplate, language, RESULTS))
+  const provinces = biggestWins()
+
+  pages.set(join(folder, 'index.html'), homePage(homeTemplate, language, RESULTS, provinces))
+  for (const facts of provinces) {
+    pages.set(join(folder, provincePaths(facts.province)[language], 'index.html'), provincePage(facts, {
+      template: drawTemplate,
+      image: `images/og/${PREFIXES[language]}home.png`,
+      games: GAMES.map(game => localizeGame(game, language)),
+      since: resultsSince(DRAWS)
+    }))
+  }
   pages.set(join(folder, MANIFEST_FILE), `${JSON.stringify(manifest(language), null, 2)}\n`)
   for (const game of GAMES) {
     const results = /** @type {Results} */ (RESULTS.get(game))
@@ -595,7 +650,7 @@ for (const language of LANGUAGES) {
 
 pages.set(join(PUBLIC, '404.html'), notFoundPage(notFoundTemplate))
 setLanguage('en')
-pages.set(join(PUBLIC, 'sitemap.xml'), sitemap(RESULTS, HISTORIES))
+pages.set(join(PUBLIC, 'sitemap.xml'), sitemap(RESULTS, HISTORIES, biggestWins()))
 
 for (const [path, contents] of pages) {
   await mkdir(dirname(path), { recursive: true })

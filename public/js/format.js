@@ -208,17 +208,25 @@ export const formatTimeUntil = (ms) => {
  * @param {string} name e.g. 'RESTIGOUCHE Co.'
  * @returns {string} e.g. 'Restigouche Co.', or 'St. John’s' for 'ST. JOHN`S'
  */
-const toTitleCase = (name) => name.toLowerCase().replace(/[`']/g, '’').replace(/(^|[\s-])(\p{L})/gu, (_match, separator, letter) => separator + letter.toUpperCase())
+export const toTitleCase = (name) => name.toLowerCase().replace(/[`']/g, '’').replace(/(^|[\s-])(\p{L})/gu, (_match, separator, letter) => separator + letter.toUpperCase())
+
+/**
+ * Whether a ticket was sold online, which some results give as a place, 'www.alc.ca'
+ * @param {AtlanticBreakdown} breakdown
+ * @returns {boolean}
+ */
+export const isOnline = ({ city, online }) => online || city === 'www.alc.ca'
 
 /**
  * Describes where a prize was won
  * @param {AtlanticBreakdown} breakdown
  * @returns {string} e.g. 'Corner Brook, NL' or 'Online, NS', or 'Corner Brook, T.-N.-L.' in French
  */
-export const formatLocation = ({ city, province, online }) => {
+export const formatLocation = (breakdown) => {
+  const { city, province } = breakdown
   const { words } = current
   const provinceName = words.provinces[province] ?? province
 
-  if (online || city === 'www.alc.ca') return `${words.online}, ${provinceName}`
+  if (isOnline(breakdown)) return `${words.online}, ${provinceName}`
   return city ? `${toTitleCase(city)}, ${provinceName}` : provinceName
 }

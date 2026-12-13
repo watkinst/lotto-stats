@@ -260,8 +260,29 @@ input {
   margin-bottom: 0;
 }
 
+/* The four provinces sit 4, 2 or 1 to a row, like the games */
+.features--provinces {
+  grid-template-columns: 1fr;
+  gap: 1.75rem 2rem;
+  margin-bottom: 0;
+}
+
+@media (min-width: 36rem) {
+  .features--provinces {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 62rem) {
+  .features--provinces {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 /* The guide titles are links, but in the text colour with a soft underline, so three of them don't shout */
 .feature__name a {
+  display: inline-block;
+  padding-block: 0.15rem;
   font-weight: 600;
   color: var(--text);
   text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
@@ -1004,6 +1025,7 @@ input {
 }
 
 .ticket {
+  grid-template-columns: minmax(0, 1fr); /* So a long message in the date menu can't widen the page */
   display: grid;
   gap: 1rem;
 }
@@ -1017,7 +1039,8 @@ input {
 }
 
 .select {
-  min-width: 16rem;
+  min-width: min(16rem, 100%);
+  max-width: 100%;
   padding: 0.55rem 2.25rem 0.55rem 0.9rem;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -1285,6 +1308,13 @@ input {
     content: attr(data-label) ' ';
   }
 
+  .table--stack .table__lead[data-label]::before {
+    content: attr(data-label) ' ';
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
   .table--stack .table__row--highlight .table__meta {
     color: var(--gold);
   }
@@ -1336,6 +1366,11 @@ input {
   margin-block: 1.5rem 0;
 }
 
+/* A table of three short columns, kept narrow enough to read across */
+.card--narrow {
+  max-width: 46rem;
+}
+
 .section--draw .responsible-note {
   margin-top: 1.5rem;
 }
@@ -1355,7 +1390,8 @@ input {
 /* A little taller than the text, so they're easy to tap */
 .breadcrumbs a,
 .draw-links a,
-.table__key a {
+.table__key a,
+.table__date a {
   display: inline-block;
   padding-block: 0.25rem;
 }
@@ -1419,6 +1455,22 @@ input {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* The links from a game's winners to each province's, side by side */
+.province-links {
+  margin-top: 1.5rem;
+}
+
+.province-links p {
+  margin: 0 0 0.35rem;
+  color: var(--text-muted);
+}
+
+.province-links .draw-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
 }
 
 .draw-links + .section__note {
@@ -1534,6 +1586,13 @@ input {
   :is(.section--draw, .section--past) .table thead th {
     white-space: normal;
     vertical-align: bottom;
+  }
+}
+
+/* A province's wins have long prize names and places, which wrap on small tablets. The games and dates stay on one line. */
+@media (min-width: 44.01rem) and (max-width: 56rem) {
+  .card--wins .table td:not(.table__date) {
+    white-space: normal;
   }
 }
 
