@@ -1,5 +1,5 @@
-// Makes the PNG icons used when the site is saved to a phone's home screen or installed as an app, from the gold ball
-// in public/favicon.svg:
+// Makes the PNG icons used when the site is saved to a phone's home screen or installed as an app, from the logo in
+// public/favicon.svg, a gold ball with a bar chart on it:
 // - public/apple-touch-icon.png for iPhones and iPads, which fill a transparent background with black, so it has the
 //   site's dark blue behind the ball
 // - public/images/icons/icon-192.png and icon-512.png, the ball alone, for the manifest (see manifest.js)
