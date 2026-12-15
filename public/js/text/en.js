@@ -15,7 +15,7 @@
  * @property {number[]} numbers
  * @property {number | null} bonus
  */
-import { fitDescription, formatCount, formatOdds, formatYears } from '../format.js'
+import { fitDescription, formatCount, formatOdds, formatYears, SITE_NAME, withSiteName } from '../format.js'
 import { tierProbability } from '../lotto.js'
 
 /**
@@ -57,7 +57,7 @@ const jackpotOdds = (game) => formatOdds(tierProbability(game, game.tiers[0]))
 
 export const EN = {
   language: 'English',
-  siteName: 'Lotto Stats',
+  siteName: SITE_NAME,
   tagline: 'Unofficial results, statistics and odds for lotteries sold in Atlantic Canada',
   list,
   allNumbers,
@@ -85,7 +85,7 @@ export const EN = {
     privacy: {
       name: 'Privacy policy',
       path: 'privacy.html',
-      title: 'Privacy policy | Lotto Stats',
+      title: withSiteName('Privacy policy'),
       description: 'How Lotto Stats handles your information, including the numbers saved in your browser and the cookies Google uses to show ads.'
     },
     about: {
@@ -97,19 +97,19 @@ export const EN = {
     odds: {
       name: 'What lottery odds really mean',
       path: 'lottery-odds.html',
-      title: 'What lottery odds really mean | Lotto Stats',
+      title: withSiteName('What lottery odds really mean'),
       description: 'Where lottery odds come from, how to read them, and the odds of winning Lotto Max, Lotto 6/49, Daily Grand and Atlantic 49, with everyday examples.'
     },
     jackpot: {
       name: 'How long would it take to win the jackpot?',
       path: 'how-long-to-win-the-jackpot.html',
-      title: 'How long would it take to win the lottery jackpot? | Lotto Stats',
+      title: withSiteName('How long would it take to win the lottery jackpot?'),
       description: 'How many years it takes, on average, to win the Lotto Max, Lotto 6/49, Daily Grand or Atlantic 49 jackpot, and why it could be far sooner or later.'
     },
     hotCold: {
       name: 'Do hot and cold numbers predict anything?',
       path: 'hot-and-cold-numbers.html',
-      title: 'Hot and cold lottery numbers: do they predict anything? | Lotto Stats',
+      title: withSiteName('Hot and cold lottery numbers: do they predict anything?'),
       description: 'What hot and cold lottery numbers are, why some numbers come up far more often than others over a hundred draws, and why that can’t predict the next draw.'
     }
   },
@@ -124,7 +124,7 @@ export const EN = {
   },
 
   home: {
-    title: 'Atlantic Canada lottery results and statistics | Lotto Stats',
+    title: withSiteName('Atlantic Canada lottery results and statistics'),
     /** @param {readonly Game[]} games */
     description: (games) => `Unofficial winning numbers, odds and statistics for ${list(games.map(game => game.name))}, plus a ticket check and a draw simulator.`,
     imageAlt: 'Lotto Stats: lottery results, odds and statistics for Atlantic Canada',
@@ -159,7 +159,7 @@ export const EN = {
     const ogTitle = jackpotName ? `${game.name} winning numbers and ${jackpotName}` : `${game.name} winning numbers, odds and statistics`
 
     return {
-      title: `${ogTitle} | Lotto Stats`,
+      title: withSiteName(ogTitle),
       description: fitDescription([
         [latest ? `Winning numbers for ${latest.date}: ${drawNumbers(game, latest.numbers, latest.bonus)}.` : `${game.name} winning numbers.`],
         [jackpot ? `Next draw ${jackpot.date}: ${jackpotName}.` : ''],

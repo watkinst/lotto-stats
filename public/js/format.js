@@ -168,6 +168,23 @@ export const formatShortDate = (isoDate) => formatCalendarDate(current.shortDate
  */
 export const formatOdds = (probability) => `1 ${current.words.oddsIn} ${formatCount(Math.round(1 / probability))}`
 
+/** The site's name, which ends a page's title when there's room for it */
+export const SITE_NAME = 'Lotto Stats'
+
+/** The longest title search engines show in full. Bing reports longer ones as too long. */
+export const MAX_TITLE = 70
+
+/**
+ * A page's title, ending with the site's name if that keeps it to MAX_TITLE. Search engines show the site's name
+ * beside each result anyway, so a long title is better left without it than cut short.
+ * @param {string} title e.g. 'Privacy policy'
+ * @returns {string} e.g. 'Privacy policy | Lotto Stats'
+ */
+export const withSiteName = (title) => {
+  const full = `${title} | ${SITE_NAME}`
+  return full.length <= MAX_TITLE ? full : title
+}
+
 /** The longest description search engines show in full. Bing reports longer ones as errors. */
 export const MAX_DESCRIPTION = 160
 

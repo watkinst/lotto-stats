@@ -55,7 +55,8 @@ describe('English text', () => {
     assert.match(page.description, /^Lotto Max winning numbers\. Next draw Fri, Dec 11: \$65 million jackpot\. Unofficial/)
 
     const goldBall = EN.gamePage(LOTTO_649, { amount: '$20 million', date: 'Sat, Dec 12', goldBall: true })
-    assert.equal(goldBall.title, 'Lotto 6/49 winning numbers and $20 million Gold Ball jackpot | Lotto Stats')
+    // Too long to end with the site's name
+    assert.equal(goldBall.title, 'Lotto 6/49 winning numbers and $20 million Gold Ball jackpot')
   })
 
   it('starts the description with the latest numbers', () => {
@@ -167,11 +168,12 @@ describe('French text', () => {
 
   it('puts a growing jackpot in the title and description', () => {
     const lottoMax = FR.gamePage(localizeGame(LOTTO_MAX, 'fr'), { amount: `65 millions${NBSP}$`, date: 'ven. 11 déc.', goldBall: false })
-    assert.equal(lottoMax.title, `Numéros gagnants du Lotto Max et gros lot de 65 millions${NBSP}$ | Lotto Stats`)
+    // Too long to end with the site's name
+    assert.equal(lottoMax.title, `Numéros gagnants du Lotto Max et gros lot de 65 millions${NBSP}$`)
     assert.ok(lottoMax.description.startsWith(`Numéros gagnants du Lotto Max. Prochain tirage le ven. 11 déc.${NBSP}: gros lot de 65 millions${NBSP}$. `))
 
     const goldBall = FR.gamePage(localizeGame(LOTTO_649, 'fr'), { amount: `20 millions${NBSP}$`, date: 'sam. 12 déc.', goldBall: true })
-    assert.equal(goldBall.title, `Numéros gagnants du Lotto 6/49 et Boule d’or de 20 millions${NBSP}$ | Lotto Stats`)
+    assert.equal(goldBall.title, `Numéros gagnants du Lotto 6/49 et Boule d’or de 20 millions${NBSP}$`)
   })
 
   it('has French text for every part of every game', () => {

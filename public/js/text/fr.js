@@ -5,7 +5,7 @@
 /** @import { Game, PrizeDrawType } from '../games.js' */
 /** @import { SimulationResults } from '../simulation.js' */
 /** @import { Text } from './en.js' */
-import { fitDescription, formatCount, formatOdds, formatYears } from '../format.js'
+import { fitDescription, formatCount, formatOdds, formatYears, SITE_NAME, withSiteName } from '../format.js'
 import { tierProbability } from '../lotto.js'
 
 const NBSP = ' '
@@ -65,7 +65,7 @@ const drawNumbers = (game, numbers, bonus) =>
 /** @type {Text} */
 export const FR = {
   language: 'Français',
-  siteName: 'Lotto Stats',
+  siteName: SITE_NAME,
   tagline: 'Résultats, statistiques et probabilités non officiels des loteries vendues au Canada atlantique',
   list,
   allNumbers,
@@ -90,7 +90,7 @@ export const FR = {
     privacy: {
       name: 'Politique de confidentialité',
       path: 'confidentialite.html',
-      title: 'Politique de confidentialité | Lotto Stats',
+      title: withSiteName('Politique de confidentialité'),
       description: 'Comment Lotto Stats traite vos renseignements, dont les numéros enregistrés dans votre navigateur et les témoins utilisés par Google pour ses publicités.'
     },
     about: {
@@ -102,19 +102,19 @@ export const FR = {
     odds: {
       name: 'Ce que veulent vraiment dire les probabilités de la loterie',
       path: 'probabilites-loterie.html',
-      title: 'Ce que veulent vraiment dire les probabilités de la loterie | Lotto Stats',
+      title: withSiteName('Ce que veulent vraiment dire les probabilités de la loterie'),
       description: 'D’où viennent les probabilités de la loterie, comment les lire, et les chances de gagner au Lotto Max, au Lotto 6/49, à Grande Vie et à l’Atlantic 49.'
     },
     jackpot: {
       name: 'Combien de temps faudrait-il pour gagner le gros lot?',
       path: 'combien-de-temps-pour-gagner-le-gros-lot.html',
-      title: 'Combien de temps faudrait-il pour gagner le gros lot? | Lotto Stats',
+      title: withSiteName('Combien de temps faudrait-il pour gagner le gros lot?'),
       description: 'Combien d’années il faut jouer, en moyenne, pour gagner le gros lot du Lotto Max, du Lotto 6/49, de Grande Vie ou de l’Atlantic 49, et pourquoi cela varie.'
     },
     hotCold: {
       name: 'Les numéros chauds et froids prédisent-ils quelque chose?',
       path: 'numeros-chauds-et-froids.html',
-      title: `Numéros chauds et froids${NBSP}: prédisent-ils quelque chose? | Lotto Stats`,
+      title: withSiteName(`Numéros chauds et froids${NBSP}: prédisent-ils quelque chose?`),
       description: 'Ce que sont les numéros chauds et froids, pourquoi certains sortent bien plus souvent que d’autres, et pourquoi cela ne prédit pas le prochain tirage.'
     }
   },
@@ -127,7 +127,7 @@ export const FR = {
   },
 
   home: {
-    title: 'Résultats de loterie au Canada atlantique | Lotto Stats',
+    title: withSiteName('Résultats de loterie au Canada atlantique'),
     description: (games) => `Numéros gagnants, probabilités et statistiques non officiels${NBSP}: ${list(games.map(game => game.name))}. Vérifiez vos billets et essayez le simulateur.`,
     imageAlt: `Lotto Stats${NBSP}: résultats, probabilités et statistiques de loterie au Canada atlantique`,
     gamesNav: 'Jeux',
@@ -157,7 +157,7 @@ export const FR = {
     const jackpotName = jackpot && (jackpot.goldBall ? `gros lot de la Boule d’or de ${jackpot.amount}` : `gros lot de ${jackpot.amount}`)
 
     return {
-      title: `${ogTitle} | Lotto Stats`,
+      title: withSiteName(ogTitle),
       description: fitDescription([
         [latest ? `Numéros gagnants du ${latest.date}${NBSP}: ${drawNumbers(game, latest.numbers, latest.bonus)}.` : `Numéros gagnants ${of(game)}.`],
         jackpot ? [`Prochain tirage le ${jackpot.date}${NBSP}: ${jackpotName}.`, `${jackpot.goldBall ? 'Boule d’or' : 'Gros lot'} du ${jackpot.date}${NBSP}: ${jackpot.amount}.`] : [''],

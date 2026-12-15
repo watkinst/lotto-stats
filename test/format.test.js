@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, describe, it } from 'node:test'
-import { fitDescription, formatDate, formatDayDate, formatLocation, formatLongDate, formatMillions, formatMoney, formatOdds, formatShortDate, formatTimeUntil, formatYears, setFormatLanguage } from '../public/js/format.js'
+import { fitDescription, formatDate, formatDayDate, formatLocation, formatLongDate, formatMillions, formatMoney, formatOdds, formatShortDate, formatTimeUntil, formatYears, MAX_TITLE, setFormatLanguage, withSiteName } from '../public/js/format.js'
 
 describe('formatMoney', () => {
   it('shows cents only when there are some', () => {
@@ -101,6 +101,18 @@ describe('formatYears', () => {
     assert.equal(formatYears(0.25), '0.3')
     assert.equal(formatYears(9.94), '9.9')
     assert.equal(formatYears(79807.7), '79,808')
+  })
+})
+
+describe('withSiteName', () => {
+  it('ends a title with the site name when it fits', () => {
+    assert.equal(withSiteName('Privacy policy'), 'Privacy policy | Lotto Stats')
+  })
+
+  it('leaves the site name off a title it would make too long', () => {
+    const fits = 'a'.repeat(MAX_TITLE - ' | Lotto Stats'.length)
+    assert.equal(withSiteName(fits), `${fits} | Lotto Stats`)
+    assert.equal(withSiteName(`${fits}a`), `${fits}a`)
   })
 })
 

@@ -29,7 +29,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { getLatestDraw, getLatestTwist, getRecentDraws } from '../public/js/api.js'
 import { API_BASE_URL, SITE_URL } from '../public/js/config.js'
-import { formatDate, formatDayDate, formatLongDate, formatMillions, formatShortDate } from '../public/js/format.js'
+import { formatDate, formatDayDate, formatLongDate, formatMillions, formatShortDate, withSiteName } from '../public/js/format.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
 import { LANGUAGES, LOCALES } from '../public/js/languages.js'
 import { setLanguage, t, TEXTS } from '../public/js/text.js'
@@ -444,7 +444,7 @@ ${indent(links.join('\n'), 4)}
     p: t.page,
     lang: LOCALES.en,
     siteName: t.siteName,
-    title: `${LANGUAGES.map(language => TEXTS[language].notFound.heading).join(' · ')} | ${t.siteName}`,
+    title: withSiteName(LANGUAGES.map(language => TEXTS[language].notFound.heading).join(' · ')),
     partsHtml: parts.join('\n\n'),
     footerHtml: footerHtml('en', '/')
   })

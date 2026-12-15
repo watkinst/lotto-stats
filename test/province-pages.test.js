@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { after, before, beforeEach, describe, it } from 'node:test'
-import { MAX_DESCRIPTION } from '../public/js/format.js'
+import { MAX_DESCRIPTION, MAX_TITLE } from '../public/js/format.js'
 import { GAMES, localizeGame } from '../public/js/games.js'
 import { LANGUAGES } from '../public/js/languages.js'
 import { setLanguage } from '../public/js/text.js'
@@ -127,12 +127,15 @@ for (const language of LANGUAGES) {
       }
     })
 
-    it('gives no two pages the same title, description or heading, and keeps descriptions short enough', () => {
+    it('gives no two pages the same title, description or heading, and keeps titles and descriptions short enough', () => {
       const pages = savedPages(language)
       for (const pattern of [/<title>(.*?)<\/title>/, /<meta name="description" content="(.*?)">/, /<h1[^>]*>(.*?)<\/h1>/]) {
         assert.equal(new Set(pages.map(html => first(html, pattern))).size, pages.length)
       }
-      for (const html of pages) assert.ok(first(html, /<meta name="description" content="(.*?)">/).length <= MAX_DESCRIPTION)
+      for (const html of pages) {
+        assert.ok(first(html, /<meta name="description" content="(.*?)">/).length <= MAX_DESCRIPTION)
+        assert.ok(first(html, /<title>(.*?)<\/title>/).replaceAll('&amp;', '&').length <= MAX_TITLE)
+      }
     })
 
     it("links to the province's page in the other language", () => {

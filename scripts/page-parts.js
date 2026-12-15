@@ -2,6 +2,7 @@
 // ones about each province's biggest wins (see province-pages.js). They share templates/draw.html too.
 /** @import { Language } from '../public/js/languages.js' */
 import { el } from '../public/js/dom.js'
+import { withSiteName } from '../public/js/format.js'
 import { LOCALES } from '../public/js/languages.js'
 import { t } from '../public/js/text.js'
 import { MANIFEST_FILE } from './manifest.js'
@@ -80,7 +81,7 @@ export const pageHtml = ({ template, language, image, title, headTitle = title, 
     homeHref,
     manifestPath: `${PREFIXES[language]}${MANIFEST_FILE}`,
     siteName: t.siteName,
-    title: headTitle,
+    title: withSiteName(headTitle),
     description,
     socialHtml: headHtml({
       language,
