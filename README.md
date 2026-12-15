@@ -113,6 +113,7 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `public/js/main.js` | Entry point for a game's page: loads the game's results and connects the parts of the page |
 | `public/js/config.js` | Site URL, proxy URL, request timeout, analytics token and AdSense IDs |
 | `public/js/ads.js` | Fills the ad spots with AdSense ads, or placeholders when running locally |
+| `public/js/page-ads.js` | Fills the ad spot on the pages written from the results |
 | `public/js/games.js` | Each game's rules, prize levels, extra draws and FAQ, in English and French |
 | `public/js/add-ons.js` | The prize levels of Tag and Twist, and each draw's results for them |
 | `public/js/text.js`, `public/js/text/` | The site's text in each language, used both on the pages and when making them |
@@ -161,13 +162,14 @@ If the site moves to another address, change `SITE_URL` in `public/js/config.js`
 To help search engines find the site, add it to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), and submit `sitemap.xml` in each. After each redeploy, the API proxy also tells [IndexNow](https://www.indexnow.org) (Bing and the search engines that use it) which pages changed, going by their `lastmod` dates. It proves the pages are the site's with the key in `public/94f88ca91c4791ebc0f7393524cb0d86.txt`, so keep that file, and if you change the key, change the proxy's `INDEXNOW_KEY` too.
 
 ## Ads
-Each game's page has three spots for Google AdSense ads, placed between sections and away from the number picker and the simulator, so they don't get in the way or invite accidental clicks:
+Each game's page has three spots for Google AdSense ads, and each draw's page has one, placed between sections and away from the number picker, the simulator and the links between pages, so they don't get in the way or invite accidental clicks:
 
 | Spot | Where | Size |
 |---|---|---|
 | `top` | Between the latest draw and "Your numbers" | 728 × 90, or 320 × 100 on phones |
 | `middle` | At the end of the statistics | 728 × 90, or 320 × 100 on phones |
 | `faq` | Beside the FAQ, or below it on phones | 300 × 250 |
+| `draw` | On each draw's page, at the end of the prizes | 728 × 90, or 320 × 100 on phones |
 
 Until AdSense is set up, the spots are hidden, or show as labelled placeholders when running locally. To set it up:
 

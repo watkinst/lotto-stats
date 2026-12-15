@@ -168,6 +168,9 @@ for (const language of LANGUAGES) {
           assert.equal([...only(html, /<section id="prizes".*?<tbody>(.*?)<\/tbody>/).matchAll(/<tr/g)].length, game.tiers.length)
           assert.match(html, /class="tag-chip"/)
           assert.match(html, /"@type":"BreadcrumbList"/)
+          assert.equal([...html.matchAll(/data-ad-spot=/g)].length, 1, 'one ad spot')
+          assert.match(only(html, /<section id="prizes"(.*?)<\/section>/), /data-ad-spot="draw"[^>]* hidden>/)
+          assert.match(html, /<script type="module" src="\.\.\/\.\.\/(\.\.\/)?js\/page-ads\.js"><\/script>/)
         }
       })
     }

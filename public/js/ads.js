@@ -1,5 +1,6 @@
-// Google AdSense ads, in the spots marked data-ad-spot in index.html. The spots sit between sections, away from
-// the number picker and the simulator, so ads don't get in the way of using the page or invite accidental clicks.
+// Google AdSense ads, in the spots marked data-ad-spot on the game pages (templates/game.html) and the draw pages
+// (draw-pages.js). The spots sit between sections, away from the number picker, the simulator and the links between
+// pages, so ads don't get in the way of using the page or invite accidental clicks.
 import { ADSENSE_CLIENT, AD_SLOTS, IS_LOCAL } from './config.js'
 import { el } from './dom.js'
 

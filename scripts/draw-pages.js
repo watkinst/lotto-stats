@@ -228,6 +228,15 @@ const drawList = (text, game, draws, { label, root }) => table(label, [{ text: t
   }))
 
 /**
+ * The page's one ad spot, at the end of the prizes, in the middle of the page and away from the winning numbers and the
+ * links to other pages. It stays hidden until page-ads.js fills it (see ads.js).
+ * @returns {HTMLElement}
+ */
+const adSpot = () => el('div', { class: 'ad-slot ad-slot--section', 'data-ad-spot': 'draw', 'data-ad-size': 'leaderboard', hidden: true },
+  el('p', { class: 'ad-slot__label' }, t.page.advertisement)
+)
+
+/**
  * Builds a draw's page in the current language
  * @param {Game} game Localized
  * @param {DrawFacts} facts
@@ -258,7 +267,10 @@ export const drawPage = (game, facts, { template, language, image, hasOwnImage, 
       drawNav(text, facts)
     )),
     section('jackpot', text.jackpotHeading(game, facts), text.jackpotText(game, facts)),
-    section('prizes', text.prizesHeading(game), [text.prizesIntro(game)], el('div', { class: `card${game.region === 'national' ? ' draw-prizes' : ''}` }, prizesTable(text, game, facts))),
+    section('prizes', text.prizesHeading(game), [text.prizesIntro(game)],
+      el('div', { class: `card${game.region === 'national' ? ' draw-prizes' : ''}` }, prizesTable(text, game, facts)),
+      adSpot()
+    ),
     ...extras.some(Boolean) ? [section('extra-draws', text.extrasHeading(game), [text.extrasIntro(game)], ...extras)] : [],
     section('atlantic-winners', text.atlanticHeading, [text.atlanticText(game, facts)], atlanticTable(text, facts)),
     section('numbers', text.numbersHeading, [text.numbersText(facts)],

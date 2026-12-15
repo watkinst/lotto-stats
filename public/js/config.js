@@ -26,9 +26,10 @@ export const ANALYTICS_TOKEN = '4e3d3186ef8c4825b37b6118c65fb0b3'
 /** e.g. 'ca-pub-1234567890123456' */
 export const ADSENSE_CLIENT = 'ca-pub-4988291228335260'
 
-/** @type {Record<string, string>} Ad unit IDs, e.g. '1234567890', for the spots marked data-ad-spot in index.html */
+/** @type {Record<string, string>} Ad unit IDs, e.g. '1234567890', for the spots marked data-ad-spot on the pages */
 export const AD_SLOTS = {
   top: '', // Leaderboard: 728 × 90, or 320 × 100 on phones
   middle: '', // Leaderboard: 728 × 90, or 320 × 100 on phones
-  faq: '' // Medium rectangle: 300 × 250
+  faq: '', // Medium rectangle: 300 × 250
+  draw: '' // On each draw's page. Leaderboard: 728 × 90, or 320 × 100 on phones
 }
