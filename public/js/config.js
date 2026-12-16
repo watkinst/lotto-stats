@@ -23,6 +23,12 @@ export const REQUEST_TIMEOUT_MS = 60 * 1000
  */
 export const ANALYTICS_TOKEN = '4e3d3186ef8c4825b37b6118c65fb0b3'
 
+/**
+ * The site's Umami website ID, from the tracking code Umami gives for the site (Settings → Websites). It isn't a
+ * secret: it only lets pages report visits. Empty to count nothing.
+ */
+export const UMAMI_WEBSITE_ID = '6f7f8233-ed6a-40ad-8afc-1cd0cc95eb37'
+
 /** e.g. 'ca-pub-1234567890123456' */
 export const ADSENSE_CLIENT = 'ca-pub-4988291228335260'
 
