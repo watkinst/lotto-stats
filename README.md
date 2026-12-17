@@ -3,9 +3,14 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js 26+](https://img.shields.io/badge/node-%3E%3D26-brightgreen.svg)](.nvmrc)
 
-Unofficial results, statistics and odds for lotteries sold in Atlantic Canada: Lotto Max, Lotto 6/49, Daily Grand and Atlantic 49. In English and French. Includes a ticket check and a draw simulator, and is built with plain HTML, CSS and JavaScript: no framework, and nothing to build when it's deployed.
+Unofficial results, statistics and odds for lotteries sold in Atlantic Canada: Lotto Max, Lotto 6/49, Daily Grand and Atlantic 49. In English and French. Includes a ticket check and a draw simulator, and is built with plain HTML, CSS and JavaScript: with no framework or bundler.
 
 **Live site: [lottery.tdub.ca](https://lottery.tdub.ca)** (en français : [lottery.tdub.ca/fr/](https://lottery.tdub.ca/fr/))
+
+<p align="center">
+  <img src="docs/screenshots/desktop.webp" alt="The Lotto Max page on a computer, with the latest winning numbers and the next jackpot" width="70%">
+  <img src="docs/screenshots/phone.webp" alt="The same page on a phone" width="24%">
+</p>
 
 > This is an unofficial project. It is not affiliated with or endorsed by Atlantic Lottery.
 
@@ -19,6 +24,10 @@ The home page links to a page for each game, e.g. `/lotto-649/`, with:
 - **Draw simulator:** plays your numbers in millions of simulated draws until you stop it or they win the jackpot, with the exact odds of each prize alongside. **Share** sends the result with a link that opens the simulator with the same numbers: the device's share sheet where there is one, otherwise the clipboard.
 - **Statistics:** how often each number was drawn, the most and least drawn numbers, and the prizes won.
 - **Atlantic Canada winners:** where in Atlantic Canada the bigger prizes were won.
+
+<p align="center">
+  <img src="docs/screenshots/simulator.webp" alt="The Lotto Max draw simulator after 24 million draws, about 232,000 years of play, without winning the jackpot" width="80%">
+</p>
 
 Every page is also in French, under `/fr/`, e.g. `/fr/lotto-649/`. Each page links to the other language.
 
@@ -73,6 +82,7 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 ### Project structure
 | Path | Contents |
 |---|---|
+| `docs/screenshots/` | The screenshots in this README, taken from a local copy with headless Chrome. Retake them after visible design changes |
 | `templates/` | Templates for the home page, the game pages, the 404 page and the hand-written pages, with placeholders for the text in each language |
 | `templates/prose/` | The About pages', the privacy policies' and the guides' own text, in each language |
 | `scripts/build-pages.js` | Makes the pages and the sitemap from the templates, with the latest results (`npm run build`) |
