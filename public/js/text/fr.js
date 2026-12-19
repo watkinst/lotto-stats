@@ -80,6 +80,7 @@ export const FR = {
     backToSite: 'Retour à Lotto Stats',
     guides: 'Guides',
     moreGuides: 'Autres guides',
+    updated: 'Mis à jour le',
     sourceCode: 'Code source',
     proxy: 'Proxy de l’API de la Société des loteries de l’Atlantique',
     advertisement: 'Publicité',
@@ -116,6 +117,42 @@ export const FR = {
       path: 'numeros-chauds-et-froids.html',
       title: withSiteName(`Numéros chauds et froids${NBSP}: prédisent-ils quelque chose?`),
       description: 'Ce que sont les numéros chauds et froids, pourquoi certains sortent bien plus souvent que d’autres, et pourquoi cela ne prédit pas le prochain tirage.'
+    },
+    compare: {
+      name: `Lotto Max, Lotto 6/49, Grande Vie ou Atlantic 49${NBSP}: à quoi jouer?`,
+      path: 'quelle-loterie-choisir.html',
+      title: withSiteName('Lotto Max, Lotto 6/49, Grande Vie ou Atlantic 49?'),
+      description: 'Les quatre loteries vendues au Canada atlantique côte à côte\u00a0: prix, jours de tirage, lots principaux, probabilités et options, et laquelle choisir.'
+    },
+    claim: {
+      name: 'Comment réclamer un lot de loterie au Canada atlantique',
+      path: 'comment-reclamer-un-lot.html',
+      title: withSiteName('Comment réclamer un lot de loterie au Canada atlantique'),
+      description: `Où réclamer un lot de ${ALC} selon sa valeur, les pièces d’identité à apporter, le délai d’un an et les lots non réclamés.`
+    },
+    quickPick: {
+      name: 'Mise-éclair ou vos propres numéros?',
+      path: 'mise-eclair-ou-vos-numeros.html',
+      title: withSiteName('Mise-éclair ou vos propres numéros de loterie?'),
+      description: 'Pourquoi une Mise-éclair et vos propres numéros ont les mêmes chances, et pourquoi des numéros populaires font plus souvent partager un gros lot.'
+    },
+    draws: {
+      name: 'Comment se font les tirages de loterie?',
+      path: 'comment-se-font-les-tirages.html',
+      title: withSiteName('Comment se font les tirages du Lotto Max et du Lotto 6/49?'),
+      description: 'Comment les tirages du Lotto Max, du Lotto 6/49, de Grande Vie et de l’Atlantic 49 sont faits par ordinateur, et comment vérifier qu’ils sont équitables.'
+    },
+    year: {
+      name: 'Une année de tirages au Canada atlantique',
+      path: 'une-annee-de-tirages.html',
+      title: withSiteName('Une année de tirages de loterie au Canada atlantique'),
+      description: 'À quelle fréquence chaque lot principal a été gagné en un an, comment le gros lot du Lotto Max a grossi, et la part des lots du Canada atlantique.'
+    },
+    taxes: {
+      name: 'Les gains de loterie sont-ils imposables au Canada?',
+      path: 'gains-de-loterie-et-impot.html',
+      title: withSiteName('Les gains de loterie sont-ils imposables au Canada?'),
+      description: 'Pourquoi les lots de loterie ne sont pas imposés au Canada, ce qui l’est une fois que vous avez gagné, et ce qu’il faut savoir sur les dons et les groupes.'
     }
   },
 

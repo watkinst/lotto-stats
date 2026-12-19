@@ -37,6 +37,7 @@ import { renderAtlanticWinners } from '../public/js/views/atlantic.js'
 import { renderLatest } from '../public/js/views/latest.js'
 import { renderFrequency, renderPrizes } from '../public/js/views/statistics.js'
 import { drawFacts, yearFacts } from './draw-facts.js'
+import { GUIDE_UPDATED, GUIDES } from './guides.js'
 import { drawDate, drawHistory, readSavedDraws } from './draw-history.js'
 import { DRAW_TEXTS, drawPage, drawPath, gamesSameNight, pastResults, yearPage, yearPath } from './draw-pages.js'
 import { htmlOf, installStaticDocument, staticContainer, styleOf } from './static-dom.js'
@@ -61,13 +62,17 @@ const DRAWN_IMAGES = 'images/og/draws'
  *  it's new, and the images take the build longer than the pages do. Older draws use their game's fixed image. */
 const DRAWN_IMAGE_DAYS = 14
 
-/** The guides, written by hand in templates/prose/ like the pages below, and listed on the home page */
-const GUIDES = /** @type {const} */ (['odds', 'jackpot', 'hotCold'])
-
 /** The pages written by hand in templates/prose/, one file per language, e.g. about.fr.html */
 const PROSE_PAGES = /** @type {const} */ (['privacy', 'about', ...GUIDES])
 
 /** @typedef {typeof PROSE_PAGES[number]} ProsePage */
+
+/**
+ * Whether a page written by hand is one of the guides
+ * @param {ProsePage} page
+ * @returns {page is import('./guides.js').Guide}
+ */
+const isGuide = (page) => /** @type {readonly string[]} */ (GUIDES).includes(page)
 
 /**
  * A prose page's path in each language, within that language's folder
@@ -463,6 +468,11 @@ const prosePage = (template, article, language, page) => {
   const paths = prosePaths(page)
   const { name, title, description } = t.prosePages[page]
   const otherGuides = GUIDES.filter(guide => guide !== page)
+  const updated = isGuide(page) ? GUIDE_UPDATED[page] : null
+  // A guide says under its heading when it last changed
+  const articleHtml = updated
+    ? article.replace('</h1>\n', `</h1>\n      <p class="prose__updated">${escapeHtml(t.page.updated)} <time datetime="${updated}">${escapeHtml(formatDate(updated))}</time></p>\n`)
+    : article
   // A guide ends with links to the others
   const moreGuidesHtml = otherGuides.length < GUIDES.length ? `
 
@@ -489,7 +499,7 @@ ${otherGuides.map(guide => `  <li><a href="${t.prosePages[guide].path}">${escape
       structuredData: [breadcrumbsTo(language, [{ name, path: paths[language] }])]
     }),
     languageSwitchHtml: languageSwitchHtml(language, root, paths),
-    articleHtml: fill(article, { privacyHref: t.prosePages.privacy.path }).trimEnd() + indent(moreGuidesHtml, 6),
+    articleHtml: fill(articleHtml, { privacyHref: t.prosePages.privacy.path }).trimEnd() + indent(moreGuidesHtml, 6),
     footerHtml: footerHtml(language, root)
   })
 }
@@ -497,9 +507,10 @@ ${otherGuides.map(guide => `  <li><a href="${t.prosePages[guide].path}">${escape
 /**
  * Lists every page for search engines, with each page's other language. A game page's entry is dated with its latest
  * draw, the last time its content changed, so search engines know to fetch it again after a draw; the home page's,
- * whose cards show each game's next draw, with the latest draw of any game. The other pages have no date, since the
- * build can't tell when their content last changed, and a wrong date is worse than none. A past draw's page is dated with
- * its draw, a year's with the last draw it lists, and a province's with its latest win.
+ * whose cards show each game's next draw, with the latest draw of any game. A guide's is dated as it says it was last
+ * changed (see guides.js), a past draw's page with its draw, a year's with the last draw it lists, and a province's with
+ * its latest win. The About pages and the privacy policies have no date, since the build can't tell when their content
+ * last changed, and a wrong date is worse than none.
  * @param {Map<Game, Results>} results Each game's results
  * @param {ReadonlyMap<Game, History>} histories Each game's draws with a page
  * @param {readonly ProvinceFacts[]} provinces
@@ -519,7 +530,7 @@ const sitemap = (results, histories, provinces) => {
     })),
     ...PROSE_PAGES.map(page => {
       const paths = prosePaths(page)
-      return { paths: { en: paths.en, fr: `fr/${paths.fr}` } }
+      return { paths: { en: paths.en, fr: `fr/${paths.fr}` }, lastmod: isGuide(page) ? GUIDE_UPDATED[page] : undefined }
     }),
     ...provinces.map(({ province, newest }) => {
       const paths = provincePaths(province)

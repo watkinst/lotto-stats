@@ -44,7 +44,7 @@ Each game has its own page so that search engines can find it, with the game's n
 - `public/index.html` and `public/fr/index.html`, the home pages
 - `public/<game id>/index.html` and `public/fr/<game id>/index.html` for each game
 - `public/about.html` and `public/fr/a-propos.html`, the About pages, and `public/privacy.html` and `public/fr/confidentialite.html`, the privacy policies
-- three guides, such as `public/lottery-odds.html` and `public/fr/probabilites-loterie.html`, listed on the home page
+- nine guides, such as `public/lottery-odds.html` and `public/fr/probabilites-loterie.html`, listed on the home page
 - `public/404.html`, the page for addresses with nothing at them, in both languages
 - `public/sitemap.xml`, which `public/robots.txt` points search engines to
 
@@ -73,9 +73,9 @@ Visits are counted with [Cloudflare Web Analytics](https://www.cloudflare.com/we
 ### Languages
 All of the site's text is in `public/js/text/en.js` and `public/js/text/fr.js`. The type check makes sure the French has everything the English has. Each game's own text, such as its prize names and FAQ, is in `public/js/games.js`, with the French under `french`. Numbers, money and dates are formatted for each language with the browser's `Intl` formatters.
 
-The About pages, the privacy policies and the guides are written by hand, in `templates/prose/` (for example `about.en.html` and `about.fr.html`), so change both languages when one changes. Each one's name, file name, title and description are under `prosePages` in the text files. The build adds the site's header, footer and the tags for search engines and shared links, and ends each guide with links to the others. To add a guide, write its two files, add it to `prosePages` in both languages and to `GUIDES` in `scripts/build-pages.js`. A table goes in `<div class="table-wrapper" role="region" aria-labelledby="…" tabindex="0">`, named by the heading above it, so it can scroll sideways on a phone and still be reached with the keyboard.
+The About pages, the privacy policies and the guides are written by hand, in `templates/prose/` (for example `about.en.html` and `about.fr.html`), so change both languages when one changes. Each one's name, file name, title and description are under `prosePages` in the text files. The build adds the site's header, footer and the tags for search engines and shared links, and ends each guide with links to the others. To add a guide, write its two files, add it to `prosePages` in both languages and to `GUIDES` in `scripts/guides.js`, with today's date in `GUIDE_UPDATED`. Each guide shows that date under its heading, and the sitemap gives it to search engines, so change it in the same commit whenever you change a guide: a test checks it against the guide's git history. A table goes in `<div class="table-wrapper" role="region" aria-labelledby="…" tabindex="0">`, named by the heading above it (or by `aria-label` if it has none), so it can scroll sideways on a phone and still be reached with the keyboard. Keep tables narrow enough to fit a 360-pixel-wide phone without scrolling, in French too, whose words are longer.
 
-The guides' figures, such as the odds and the average wait for a jackpot, are written into them by hand. A test checks the jackpot odds in the odds guide against the games' rules; if a game's rules change, update the other figures too. Every page's footer ends with a copyright notice, whose years run from 2026 to the year the page was built.
+The guides' figures, such as the odds and the average wait for a jackpot, are written into them by hand. Those in the year guide (`year.en.html` and `year.fr.html`) come from the draws saved in `data/` from late November 2025 to early December 2026, and say so; the claim, draws and tax guides follow Atlantic Lottery's and the Canada Revenue Agency's published rules, which they link to. A test checks the jackpot odds in the odds guide against the games' rules; if a game's rules change, update the other figures too. Every page's footer ends with a copyright notice, whose years run from 2026 to the year the page was built.
 
 The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éclair and so on) follow Loto-Québec's French pages, since Atlantic Lottery's French pages couldn't be checked when they were written. Atlantic 49 keeps its English name. The site's address is `SITE_URL` in `public/js/config.js`, and `public/robots.txt` and the preview images have it too.
 
@@ -86,6 +86,7 @@ The French product names (Grande Vie and its Grand Numéro, Boule d'or, Mise-éc
 | `templates/` | Templates for the home page, the game pages, the 404 page and the hand-written pages, with placeholders for the text in each language |
 | `templates/prose/` | The About pages', the privacy policies' and the guides' own text, in each language |
 | `scripts/build-pages.js` | Makes the pages and the sitemap from the templates, with the latest results (`npm run build`) |
+| `scripts/guides.js` | The guides, in the order the home page lists them, and the date each was last changed |
 | `scripts/structured-data.js` | The structured data (JSON-LD) in each page's head, for search engines |
 | `scripts/static-dom.js` | Lets the page's views run in Node, so the build can render the results |
 | `scripts/check-live.js` | Checks whether the live pages show each game's latest draw |

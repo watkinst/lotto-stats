@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { execFileSync } from 'node:child_process'
 import { describe, it } from 'node:test'
 import { GAMES } from '../public/js/games.js'
 import { tierProbability } from '../public/js/lotto.js'
+import { GUIDE_UPDATED, GUIDES } from '../scripts/guides.js'
 
 const PROSE = join(import.meta.dirname, '..', 'templates', 'prose')
 
@@ -25,4 +27,44 @@ describe('the odds guide', () => {
       for (const game of GAMES) assert.ok(guide.includes(`1 ${language === 'en' ? 'in' : 'sur'} ${jackpotOdds(game)[language]}`), game.name)
     })
   }
+})
+
+/**
+ * Runs git in the repository
+ * @param {string[]} args
+ * @returns {string | null} Its output, trimmed, or null if git isn't there to run
+ */
+const git = (args) => {
+  try {
+    return execFileSync('git', args, { cwd: join(import.meta.dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  } catch {
+    return null
+  }
+}
+
+describe('the guides', () => {
+  it('each have a date they were last updated', () => {
+    for (const guide of GUIDES) assert.match(GUIDE_UPDATED[guide], /^\d{4}-\d{2}-\d{2}$/, guide)
+  })
+
+  it('each have one heading, which their date goes under', async () => {
+    for (const guide of GUIDES) {
+      for (const language of ['en', 'fr']) {
+        const text = await readFile(join(PROSE, `${guide}.${language}.html`), 'utf8')
+        assert.equal(text.split('</h1>\n').length, 2, `${guide}.${language}.html`)
+      }
+    }
+  })
+
+  // A shallow clone, like the one CI checks out, has only the latest commit, so every file would seem to have changed in it
+  const history = git(['rev-parse', '--is-shallow-repository']) === 'false'
+
+  it('are dated no earlier than the last commit that changed them', { skip: history ? false : 'needs the full git history' }, () => {
+    for (const guide of GUIDES) {
+      const files = ['en', 'fr'].map(language => `templates/prose/${guide}.${language}.html`)
+      // The commit date in the committer's time zone, e.g. 2026-12-19. A guide not committed yet has none.
+      const committed = git(['log', '-1', '--format=%cs', '--', ...files])
+      if (committed) assert.ok(GUIDE_UPDATED[guide] >= committed, `${guide} was changed on ${committed}: update its date in scripts/guides.js`)
+    }
+  })
 })

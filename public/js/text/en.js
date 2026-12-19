@@ -73,6 +73,7 @@ export const EN = {
     backToSite: 'Back to Lotto Stats',
     guides: 'Guides',
     moreGuides: 'More guides',
+    updated: 'Updated',
     sourceCode: 'Source code',
     proxy: 'Atlantic Lottery API Proxy',
     advertisement: 'Advertisement',
@@ -111,6 +112,42 @@ export const EN = {
       path: 'hot-and-cold-numbers.html',
       title: withSiteName('Hot and cold lottery numbers: do they predict anything?'),
       description: 'What hot and cold lottery numbers are, why some numbers come up far more often than others over a hundred draws, and why that can’t predict the next draw.'
+    },
+    compare: {
+      name: 'Lotto Max, Lotto 6/49, Daily Grand or Atlantic 49: which to play?',
+      path: 'which-lottery-to-play.html',
+      title: withSiteName('Lotto Max vs Lotto 6/49 vs Daily Grand vs Atlantic 49'),
+      description: 'The four lotteries sold in Atlantic Canada side by side: price, draw days, top prizes, odds and add-ons, and which suits what you’re playing for.'
+    },
+    claim: {
+      name: 'How to claim a lottery prize in Atlantic Canada',
+      path: 'how-to-claim-a-lottery-prize.html',
+      title: withSiteName('How to claim a lottery prize in Atlantic Canada'),
+      description: 'Where to claim an Atlantic Lottery prize of any size, what ID to bring, claiming by mail or as a group, the one-year deadline, and unclaimed prizes.'
+    },
+    quickPick: {
+      name: 'Quick Pick or your own numbers?',
+      path: 'quick-pick-or-your-own-numbers.html',
+      title: withSiteName('Quick Pick or your own lottery numbers?'),
+      description: 'Why a Quick Pick and your own numbers have the same odds, why popular numbers mean sharing a jackpot more often, and which numbers people pick most.'
+    },
+    draws: {
+      name: 'How are the lottery draws run?',
+      path: 'how-lottery-draws-work.html',
+      title: withSiteName('How are Lotto Max and Lotto 6/49 draws run?'),
+      description: 'How the Lotto Max, Lotto 6/49, Daily Grand and Atlantic 49 draws are made with random number generators, who runs them, and how to check they’re fair.'
+    },
+    year: {
+      name: 'A year of lottery draws in Atlantic Canada',
+      path: 'a-year-of-lottery-draws.html',
+      title: withSiteName('A year of lottery draws in Atlantic Canada'),
+      description: 'How often each top prize was won in a year of draws, how Lotto Max’s jackpot grew, and how many prizes Atlantic Canada won, compared with the odds.'
+    },
+    taxes: {
+      name: 'Are lottery winnings taxed in Canada?',
+      path: 'lottery-winnings-and-taxes.html',
+      title: withSiteName('Are lottery winnings taxed in Canada?'),
+      description: 'Why lottery prizes aren’t taxed in Canada, what is taxed once you’ve won, and what to know about gifts, group wins and benefits.'
     }
   },
 
