@@ -81,6 +81,7 @@ export const FR = {
     guides: 'Guides',
     moreGuides: 'Autres guides',
     updated: 'Mis à jour le',
+    contact: 'Pour me joindre',
     sourceCode: 'Code source',
     proxy: 'Proxy de l’API de la Société des loteries de l’Atlantique',
     advertisement: 'Publicité',
@@ -98,7 +99,7 @@ export const FR = {
       name: 'À propos',
       path: 'a-propos.html',
       title: 'À propos de Lotto Stats',
-      description: `Qui fait Lotto Stats, d’où viennent ses résultats de loterie et en quoi il est indépendant de ${ALC}.`
+      description: `Qui fait Lotto Stats, d’où viennent ses résultats de loterie, en quoi il est indépendant de ${ALC} et comment le joindre.`
     },
     odds: {
       name: 'Ce que veulent vraiment dire les probabilités de la loterie',

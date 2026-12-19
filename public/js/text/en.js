@@ -74,6 +74,7 @@ export const EN = {
     guides: 'Guides',
     moreGuides: 'More guides',
     updated: 'Updated',
+    contact: 'Contact',
     sourceCode: 'Source code',
     proxy: 'Atlantic Lottery API Proxy',
     advertisement: 'Advertisement',
@@ -93,7 +94,7 @@ export const EN = {
       name: 'About',
       path: 'about.html',
       title: 'About Lotto Stats',
-      description: 'Who makes Lotto Stats, where its lottery results come from, and how it’s independent of Atlantic Lottery.'
+      description: 'Who makes Lotto Stats, where its lottery results come from, how it’s independent of Atlantic Lottery, and how to get in touch.'
     },
     odds: {
       name: 'What lottery odds really mean',

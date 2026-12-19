@@ -158,6 +158,7 @@ export const footerHtml = (language, root) => {
     <p>
       <a href="${home}#guides">${escapeHtml(t.page.guides)}</a> ·
       <a href="${root}${PREFIXES[language]}${t.prosePages.about.path}">${escapeHtml(t.prosePages.about.name)}</a> ·
+      <a href="${root}${PREFIXES[language]}${t.prosePages.about.path}#contact">${escapeHtml(t.page.contact)}</a> ·
       <a href="${root}${PREFIXES[language]}${t.prosePages.privacy.path}">${escapeHtml(t.prosePages.privacy.name)}</a> ·
       <a href="https://github.com/watkinst/lotto-stats">${escapeHtml(t.page.sourceCode)}</a> ·
       <a href="https://github.com/watkinst/atlantic-lottery-node-proxy-server">${escapeHtml(t.page.proxy)}</a>
